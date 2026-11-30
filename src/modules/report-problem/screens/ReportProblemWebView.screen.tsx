@@ -196,7 +196,10 @@ export const ReportProblemWebViewScreen = ({navigation}: Props) => {
     const shouldAskSavePhone = inputPhone !== storedPhone && !!inputPhone
 
     if (shouldAskSaveEmail || shouldAskSavePhone) {
-      if (!!storedEmail || !!storedPhone) {
+      if (
+        (!!storedEmail && shouldAskSaveEmail) ||
+        (!!storedPhone && shouldAskSavePhone)
+      ) {
         openBottomSheet(ReportProblemBottomsheetVariants.updateDetails)
       } else {
         openBottomSheet(ReportProblemBottomsheetVariants.saveDetails)
