@@ -1,7 +1,7 @@
 import type {ComponentProps} from 'react'
 import type {RegisterOptions} from 'react-hook-form'
 import {TextInputField} from '@/components/ui/forms/input/TextInputField'
-import {validateEmail} from '@/utils/validate'
+import {FieldType} from '@/components/ui/forms/input/types'
 
 type Props<TName extends string> = Pick<
   ComponentProps<typeof TextInputField>,
@@ -13,6 +13,7 @@ type Props<TName extends string> = Pick<
   | 'onSubmitEditing'
   | 'inputInstructions'
   | 'hasClearButton'
+  | 'defaultValue'
 > & {
   name: TName
   rules?: {validate: RegisterOptions['validate']}
@@ -20,7 +21,6 @@ type Props<TName extends string> = Pick<
 
 export const EmailTextInputField = <TName extends string>({
   testID,
-  rules,
   disabled,
   label = 'E-mailadres',
   returnKeyType = 'next',
@@ -31,22 +31,10 @@ export const EmailTextInputField = <TName extends string>({
     autoComplete="email"
     autoCorrect={false}
     disabled={disabled}
+    fieldType={FieldType.email}
     importantForAutofill="yes"
-    inputMode="email"
-    keyboardType="email-address"
     label={label}
     returnKeyType={returnKeyType}
-    rules={{
-      validate: {
-        ...(typeof rules?.validate === 'function'
-          ? {default: rules.validate}
-          : rules?.validate),
-        validateEmail: (value: string) =>
-          props.required || (value.length > 0 && !disabled)
-            ? validateEmail(value)
-            : true,
-      },
-    }}
     testID={testID}
     textContentType="username"
     {...props}

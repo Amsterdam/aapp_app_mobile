@@ -1,0 +1,68 @@
+import {useEffect} from 'react'
+import {useBottomSheet} from '@/components/features/bottom-sheet/hooks/useBottomSheet'
+import {Button} from '@/components/ui/buttons/Button'
+import {Box} from '@/components/ui/containers/Box'
+import {Column} from '@/components/ui/layout/Column'
+import {Paragraph} from '@/components/ui/text/Paragraph'
+import {Title} from '@/components/ui/text/Title'
+import {useNavigation} from '@/hooks/navigation/useNavigation'
+import {useMyAddress} from '@/modules/address/exports/hooks/useMyAddress'
+import {useRemoveMyAddress} from '@/modules/address/exports/hooks/useRemoveMyAddress'
+import {getAddressLineWithCityIfNotAmsterdam} from '@/modules/address/exports/utils/getAddressLineWithCityIfNotAmsterdam'
+import {AddressModalName} from '@/modules/address/routes'
+
+export const PersonalDetailsAddressBottomsheet = () => {
+  const navigation = useNavigation()
+  const address = useMyAddress()
+  const {close} = useBottomSheet()
+  const removeAddress = useRemoveMyAddress(false)
+
+  useEffect(() => {
+    if (!address) {
+      navigation.navigate(AddressModalName.myAddressForm, {
+        showAlertAfterSuccess: false,
+      })
+    }
+  }, [address, navigation])
+
+  if (!address) {
+    return null
+  }
+
+  return (
+    <Box
+      insetBottom="md"
+      insetHorizontal="md">
+      <Column gutter="lg">
+        <Column gutter="xs">
+          <Title
+            level="h5"
+            text="Adres"
+          />
+          <Paragraph>{getAddressLineWithCityIfNotAmsterdam(address)}</Paragraph>
+        </Column>
+        <Column gutter="xl">
+          <Button
+            label="Wijzigen"
+            onPress={() =>
+              navigation.navigate(AddressModalName.myAddressForm, {
+                showAlertAfterSuccess: false,
+              })
+            }
+            testID="PersonalDetailsAddressBottomsheetChangeAddressButton"
+            variant="secondary"
+          />
+          <Button
+            label="Verwijderen"
+            onPress={() => {
+              removeAddress()
+              close()
+            }}
+            testID="PersonalDetailsAddressBottomsheetChangeAddressButton"
+            variant="tertiaryDestructive"
+          />
+        </Column>
+      </Column>
+    </Box>
+  )
+}
