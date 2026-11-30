@@ -105,7 +105,6 @@ export const BoatChargingSessionInfoContainerCharging = () => {
             </Size>
           ) : (
             <Title
-              accessible={false}
               level="h3"
               text={totalCost}
             />
@@ -150,7 +149,6 @@ export const BoatChargingSessionInfoContainerCharging = () => {
               />
             )}
             <Title
-              accessible={false}
               color={
                 sessionLengthStatus === SessionLengthStatus.expiry
                   ? 'negative'
