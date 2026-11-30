@@ -109,7 +109,7 @@ const MenuSection = ({title, navigationItems}: UserMenuSection) => {
               key={item.label}
               {...item}
               onPress={() =>
-                navigate(ModuleSlug.user, {
+                navigate(item.moduleSlug ?? ModuleSlug.user, {
                   screen: item.route,
                 })
               }
