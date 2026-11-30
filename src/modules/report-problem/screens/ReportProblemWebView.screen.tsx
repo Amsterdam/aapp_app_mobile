@@ -102,7 +102,7 @@ export const ReportProblemWebViewScreen = ({navigation}: Props) => {
   const [hasFinishedAtLeastOnce, setHasFinishedAtLeastOnce] = useState(false)
   const {trackCustomEvent} = useTrackEvents()
   const open = useOpenBottomsheetIfSurveyShouldShow('report-problem')
-  const {open: openBottomSheet} = useBottomSheet()
+  const {open: openBottomSheet, isOpen} = useBottomSheet()
   const {item: storedEmail} = useGetSecureItem(SecureItemKey.userEmail)
   const {item: storedPhone} = useGetSecureItem(SecureItemKey.userPhone)
   const {requestPermission} = usePermission(Permissions.camera)
@@ -232,10 +232,10 @@ export const ReportProblemWebViewScreen = ({navigation}: Props) => {
   useAlertBeforeNavigation(navigation, onHandleBackPress, isEndUrl)
 
   useEffect(() => {
-    if (isEndUrl.current) {
+    if (isEndUrl.current && !isOpen) {
       setTimeout(() => open(ReportProblemBottomsheetVariants.survey), 500)
     }
-  }, [open])
+  }, [isOpen, open])
 
   useEffect(() => {
     if (Platform.OS === 'android') {
