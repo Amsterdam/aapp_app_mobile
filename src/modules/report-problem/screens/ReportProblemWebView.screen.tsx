@@ -167,7 +167,7 @@ export const ReportProblemWebViewScreen = ({navigation}: Props) => {
         trackCustomEvent('ReportProblemCloseButton', PiwikAction.buttonPress)
         isEndUrl.current = true
         navigation.getParent()?.goBack()
-      } else if (data.startsWith('{')) {
+      } else {
         try {
           const parsedData = JSON.parse(data) as {
             message?: string
@@ -183,8 +183,6 @@ export const ReportProblemWebViewScreen = ({navigation}: Props) => {
         } catch (error) {
           devLog('Failed to parse WebView message:', data, error)
         }
-      } else {
-        devLog('WebView message:', data)
       }
     },
     [trackCustomEvent, navigation, handleStructuredWebViewMessage],
