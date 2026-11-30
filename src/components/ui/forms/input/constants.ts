@@ -1,6 +1,7 @@
 import type {FieldValues, RegisterOptions} from 'react-hook-form'
 import type {InputModeOptions, KeyboardTypeOptions} from 'react-native'
 import {FieldType} from '@/components/ui/forms/input/types'
+import {validationPatterns} from '@/utils/validate'
 
 const PINCODE_MESSAGE = 'Uw pincode mag alleen uit 4 cijfers bestaan.'
 const TEL_MESSAGE = 'Dit is geen geldig telefoonnummer.'
@@ -8,13 +9,13 @@ const TEL_MESSAGE = 'Dit is geen geldig telefoonnummer.'
 export const fieldTypeRules = {
   [FieldType.email]: {
     pattern: {
-      value: /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/,
+      value: validationPatterns.email,
       message: 'Dit is geen geldig e-mailadres.',
     },
   },
   [FieldType.numeric]: {
     pattern: {
-      value: /^\d+$/,
+      value: validationPatterns.numeric,
       message: 'Alleen cijfers zijn toegestaan.',
     },
   },
@@ -28,7 +29,7 @@ export const fieldTypeRules = {
       message: TEL_MESSAGE,
     },
     pattern: {
-      value: /^[0-9+\-()\s]+$/,
+      value: validationPatterns.tel,
       message: TEL_MESSAGE,
     },
   },
@@ -36,7 +37,7 @@ export const fieldTypeRules = {
   [FieldType.password]: {},
   [FieldType.url]: {
     pattern: {
-      value: /^(https?:\/\/|www\.)[^\s]+\.[^\s]+/i,
+      value: validationPatterns.url,
       message: 'Dit is geen geldig webadres.',
     },
   },
@@ -50,7 +51,7 @@ export const fieldTypeRules = {
       message: PINCODE_MESSAGE,
     },
     pattern: {
-      value: /^\d+$/,
+      value: validationPatterns.numeric,
       message: PINCODE_MESSAGE,
     },
   },

@@ -10,7 +10,7 @@ export const PersonalDetails = () => {
   const {open} = useBottomSheet()
 
   return (
-    <Column gutter="md">
+    <Column gutter="lg">
       <Column gutter="xxs">
         <PersonalDetailsAddressButton />
         <PersonalDetailsEmailButton />

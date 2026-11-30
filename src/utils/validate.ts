@@ -1,5 +1,8 @@
-const validationPatterns = {
+export const validationPatterns = {
   email: /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/,
+  numeric: /^\d+$/,
+  tel: /^[0-9+\-()\s]+$/,
+  url: /^(https?:\/\/|www\.)[^\s]+\.[^\s]+/i,
 } as const
 
 type ValidationPatternKey = keyof typeof validationPatterns

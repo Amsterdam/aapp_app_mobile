@@ -1,4 +1,8 @@
 import type {FC} from 'react'
+import {PersonalDetailsAddressBottomsheet} from '@/modules/user/components/bottomsheet/PersonalDetailsAddressBottomsheet'
+import {PersonalDetailsEmailBottomsheet} from '@/modules/user/components/bottomsheet/PersonalDetailsEmailBottomsheet'
+import {PersonalDetailsPhoneBottomsheet} from '@/modules/user/components/bottomsheet/PersonalDetailsPhoneBottomsheet'
+import {PersonalDetailsPrivacyBottomsheet} from '@/modules/user/components/bottomsheet/PersonalDetailsPrivacyBottomsheet'
 
 export enum PersonalDetailsBottomSheetVariant {
   address = 'address',
@@ -11,8 +15,10 @@ export const bottomsheetVariants: Record<
   PersonalDetailsBottomSheetVariant,
   FC
 > = {
-  [PersonalDetailsBottomSheetVariant.privacy]: () => null, //TODO: create bottomsheet
-  [PersonalDetailsBottomSheetVariant.address]: () => null, //TODO: create bottomsheet
-  [PersonalDetailsBottomSheetVariant.email]: () => null, //TODO: create bottomsheet
-  [PersonalDetailsBottomSheetVariant.phone]: () => null, //TODO: create bottomsheet
+  [PersonalDetailsBottomSheetVariant.privacy]:
+    PersonalDetailsPrivacyBottomsheet,
+  [PersonalDetailsBottomSheetVariant.address]:
+    PersonalDetailsAddressBottomsheet,
+  [PersonalDetailsBottomSheetVariant.email]: PersonalDetailsEmailBottomsheet,
+  [PersonalDetailsBottomSheetVariant.phone]: PersonalDetailsPhoneBottomsheet,
 }
