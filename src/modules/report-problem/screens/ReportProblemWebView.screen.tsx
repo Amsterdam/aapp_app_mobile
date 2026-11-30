@@ -22,12 +22,13 @@ import {useOpenBottomsheetIfSurveyShouldShow} from '@/modules/survey/exports/use
 import {PrefillDetailsBottomSheetContent} from '@/modules/user/exports/PrefillDetailsBottomSheetContent'
 import {SaveDetailsBottomSheetContent} from '@/modules/user/exports/SaveDetailsBottomSheetContent'
 import {UpdateDetailsBottomSheetContent} from '@/modules/user/exports/UpdateDetailsBottomSheetContent'
-import {devLog} from '@/processes/development'
+import {devError, devLog} from '@/processes/development'
 import {
   PiwikAction,
   useTrackEvents,
 } from '@/processes/logging/hooks/useTrackEvents'
 import {Permissions} from '@/types/permissions'
+import {isObjectWithKeys} from '@/utils/isObjectWithKeys'
 import {SecureItemKey} from '@/utils/secureStorage'
 
 type Props = NavigationProps<ReportProblemRouteName.reportProblemWebView>
@@ -65,7 +66,6 @@ const injectedJavaScript = `
   function subscribeToInputChangesIfVisible(selector, handler) {
     const input = document.querySelector(selector);
     if (input) {
-      window.postMessage('Subscribing to input changes for selector: ' + selector);
       input.removeEventListener("input", handler);
       input.addEventListener("input", handler);
     }
@@ -75,7 +75,6 @@ const injectedJavaScript = `
   function detectInputFieldsVisible() {
     // Delay to ensure elements are rendered
     setTimeout(() => {
-      window.postMessage('Checking for inputs');
       const phoneVisible = subscribeToInputChangesIfVisible(phoneSelector, handlePhoneInput)
       const emailVisible = subscribeToInputChangesIfVisible(emailSelector, handleEmailInput)
       if (phoneVisible || emailVisible) {
@@ -129,6 +128,37 @@ export const ReportProblemWebViewScreen = ({navigation}: Props) => {
 
   const form = useForm<FormValues>()
   const {setValue, getValues} = form
+
+  const handleStructuredWebViewMessage = useCallback(
+    (parsedData: {message?: string; type: string}) => {
+      switch (parsedData.type) {
+        case 'phone':
+          setValue('phone', parsedData.message ?? '')
+          break
+        case 'email':
+          setValue('email', parsedData.message ?? '')
+          break
+        case 'inputVisible':
+          if (!askedPrefill && (storedPhone || storedEmail)) {
+            openBottomSheet(ReportProblemBottomsheetVariants.prefillDetails)
+            setAskedPrefill()
+          }
+
+          break
+        default:
+          devError('Unhandled input type:', parsedData.type)
+          break
+      }
+    },
+    [
+      setValue,
+      askedPrefill,
+      storedPhone,
+      storedEmail,
+      setAskedPrefill,
+      openBottomSheet,
+    ],
+  )
   const onMessage = useCallback(
     (event: WebViewMessageEvent) => {
       const {data} = event.nativeEvent
@@ -144,32 +174,11 @@ export const ReportProblemWebViewScreen = ({navigation}: Props) => {
             type?: string
           }
 
-          if ('type' in parsedData && parsedData.type) {
-            switch (parsedData.type) {
-              case 'phone':
-                devLog('Phone input changed:', parsedData.message)
-                setValue('phone', parsedData.message ?? '')
-                break
-              case 'email':
-                devLog('Email input changed:', parsedData.message)
-                setValue('email', parsedData.message ?? '')
-                break
-              case 'inputVisible':
-                devLog('Input fields are visible', {storedPhone, storedEmail})
-
-                if (!askedPrefill) {
-                  devLog('Prefill', {storedPhone, storedEmail})
-                  openBottomSheet(
-                    ReportProblemBottomsheetVariants.prefillDetails,
-                  )
-                }
-
-                setAskedPrefill()
-                break
-              default:
-                devLog('Unhandled input type:', parsedData.type)
-                break
-            }
+          if (
+            isObjectWithKeys(parsedData, {type: 'string'}) &&
+            parsedData.type
+          ) {
+            handleStructuredWebViewMessage(parsedData)
           }
         } catch (error) {
           devLog('Failed to parse WebView message:', data, error)
@@ -178,16 +187,7 @@ export const ReportProblemWebViewScreen = ({navigation}: Props) => {
         devLog('WebView message:', data)
       }
     },
-    [
-      trackCustomEvent,
-      navigation,
-      setValue,
-      storedPhone,
-      storedEmail,
-      askedPrefill,
-      setAskedPrefill,
-      openBottomSheet,
-    ],
+    [trackCustomEvent, navigation, handleStructuredWebViewMessage],
   )
 
   const onEndUrl = useCallback(() => {
@@ -249,14 +249,10 @@ export const ReportProblemWebViewScreen = ({navigation}: Props) => {
       function preFillInputIfFound(selector, value) {
         const input = document.querySelector(selector);
         if (input && value) {
-          window.postMessage('found');
           const nativeInputValueSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
           nativeInputValueSetter.call(input, value);
           input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
           input.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
-          window.postMessage('tel filled: ' + input.value);
-          } else {
-            window.postMessage('Selector not found');
         }
       }
       ${storedPhone ? `preFillInputIfFound('input[type="tel"]', ${JSON.stringify(storedPhone)});` : ''}
