@@ -13,6 +13,7 @@ export const useOnNavigationStateChange = (
   isEndUrl: React.RefObject<boolean>,
   setHasFinishedAtLeastOnce: React.Dispatch<React.SetStateAction<boolean>>,
   trackCustomEvent: (eventName: string, action: PiwikAction) => void,
+  onEndUrl?: () => void,
 ) =>
   useCallback(
     ({url, canGoBack: newCanGoBack}: WebViewNavigation) => {
@@ -29,6 +30,8 @@ export const useOnNavigationStateChange = (
           'ReportProblemFinishedReport',
           PiwikAction.finishedReport,
         )
+
+        onEndUrl?.()
       } else {
         isEndUrl.current = false
       }
@@ -44,5 +47,6 @@ export const useOnNavigationStateChange = (
       reportProblemUrl,
       setHasFinishedAtLeastOnce,
       trackCustomEvent,
+      onEndUrl,
     ],
   )
