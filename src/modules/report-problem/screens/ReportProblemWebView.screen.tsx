@@ -259,8 +259,8 @@ export const ReportProblemWebViewScreen = ({navigation}: Props) => {
             window.postMessage('Selector not found');
         }
       }
-      ${storedPhone ? `preFillInputIfFound('input[type="tel"]', '${storedPhone}');` : ''}
-      ${storedEmail ? `preFillInputIfFound('input[type="email"]', '${storedEmail}');` : ''}
+      ${storedPhone ? `preFillInputIfFound('input[type="tel"]', ${JSON.stringify(storedPhone)});` : ''}
+      ${storedEmail ? `preFillInputIfFound('input[type="email"]', ${JSON.stringify(storedEmail)});` : ''}
       true`,
     )
   }, [storedPhone, storedEmail])
