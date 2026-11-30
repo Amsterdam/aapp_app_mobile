@@ -1,11 +1,14 @@
 import {useBottomSheet} from '@/components/features/bottom-sheet/hooks/useBottomSheet'
 import {NavigationButton} from '@/components/ui/buttons/NavigationButton'
+import {useGetSecureItem} from '@/hooks/secureStorage/useGetSecureItem'
 import {PersonalDetailsBottomSheetVariant} from '@/modules/user/components/bottomsheet/bottomsheetVariants'
-import {useSecureUserPhone} from '@/modules/user/hooks/useSecureUserPhone'
+import {SecureItemKey} from '@/utils/secureStorage'
 
 export const PersonalDetailsPhoneButton = () => {
   const {open} = useBottomSheet()
-  const {secureUserPhone, isLoading} = useSecureUserPhone()
+  const {item: secureUserPhone, isLoading} = useGetSecureItem(
+    SecureItemKey.userPhone,
+  )
 
   return (
     <NavigationButton

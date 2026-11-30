@@ -15,12 +15,12 @@ export const PersonalDetailsAddressBottomsheet = () => {
   const navigation = useNavigation()
   const address = useMyAddress()
   const {close} = useBottomSheet()
-  const removeAddress = useRemoveMyAddress(true)
+  const removeAddress = useRemoveMyAddress(false)
 
   useEffect(() => {
     if (!address) {
       navigation.navigate(AddressModalName.myAddressForm, {
-        showAlertAfterSuccess: true,
+        showAlertAfterSuccess: false,
       })
     }
   }, [address, navigation])
@@ -46,7 +46,7 @@ export const PersonalDetailsAddressBottomsheet = () => {
             label="Wijzigen"
             onPress={() =>
               navigation.navigate(AddressModalName.myAddressForm, {
-                showAlertAfterSuccess: true,
+                showAlertAfterSuccess: false,
               })
             }
             testID="PersonalDetailsAddressBottomsheetChangeAddressButton"

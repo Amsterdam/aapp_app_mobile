@@ -25,7 +25,7 @@ export const PersonalDetailsAddressButton = () => {
         address
           ? open(PersonalDetailsBottomSheetVariant.address)
           : navigation.navigate(AddressModalName.myAddressForm, {
-              showAlertAfterSuccess: true,
+              showAlertAfterSuccess: false,
             })
       }
       testID="PersonalDetailsMyAddressButton"

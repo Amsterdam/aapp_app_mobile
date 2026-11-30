@@ -1,11 +1,14 @@
 import {useBottomSheet} from '@/components/features/bottom-sheet/hooks/useBottomSheet'
 import {NavigationButton} from '@/components/ui/buttons/NavigationButton'
+import {useGetSecureItem} from '@/hooks/secureStorage/useGetSecureItem'
 import {PersonalDetailsBottomSheetVariant} from '@/modules/user/components/bottomsheet/bottomsheetVariants'
-import {useSecureUserEmail} from '@/modules/user/hooks/useSecureUserEmail'
+import {SecureItemKey} from '@/utils/secureStorage'
 
 export const PersonalDetailsEmailButton = () => {
   const {open} = useBottomSheet()
-  const {secureUserEmail, isLoading} = useSecureUserEmail()
+  const {item: secureUserEmail, isLoading} = useGetSecureItem(
+    SecureItemKey.userEmail,
+  )
 
   return (
     <NavigationButton
