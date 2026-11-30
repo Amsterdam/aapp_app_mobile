@@ -133,6 +133,10 @@ const config: StorybookConfig = {
             replacement: require.resolve('./mocks/expo-modules-core'),
           },
           {
+            find: 'expo-secure-store',
+            replacement: require.resolve('./mocks/expo-secure-store'),
+          },
+          {
             find: 'expo-screen-orientation',
             replacement: require.resolve('./mocks/expo-screen-orientation'),
           },

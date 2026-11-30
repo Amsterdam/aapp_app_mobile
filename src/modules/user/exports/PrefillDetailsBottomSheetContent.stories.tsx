@@ -1,24 +1,22 @@
 import type {Meta, StoryObj} from '@storybook/react-native-web-vite'
-import {FormProvider, useForm} from 'react-hook-form'
+import {setItemAsync} from 'expo-secure-store'
 import type {MetaArgs} from '@/storybook/types'
-import {SaveDetailsBottomSheetContent} from './SaveDetailsBottomSheetContent'
+import {SecureItemKey} from '@/utils/secureStorage'
+import {PrefillDetailsBottomSheetContent} from './PrefillDetailsBottomSheetContent'
 
 type Args = {email?: string; phone?: string}
 
 const meta = {
-  component: SaveDetailsBottomSheetContent,
-  render: args => {
-    const form = useForm({
-      values: {
-        phone: args.phone,
-        email: args.email,
-      },
-    })
+  component: PrefillDetailsBottomSheetContent,
+  render: ({phone, email, ...args}) => {
+    void setItemAsync(SecureItemKey.userPhone, phone ?? '')
+    void setItemAsync(SecureItemKey.userEmail, email ?? '')
 
     return (
-      <FormProvider {...form}>
-        <SaveDetailsBottomSheetContent />
-      </FormProvider>
+      <PrefillDetailsBottomSheetContent
+        {...args}
+        key={(phone ?? '') + (email ?? '')}
+      />
     )
   },
   argTypes: {
@@ -29,7 +27,9 @@ const meta = {
       control: {type: 'text'},
     },
   },
-} satisfies Meta<MetaArgs<Args>>
+} satisfies Meta<
+  MetaArgs<Args & Parameters<typeof PrefillDetailsBottomSheetContent>[0]>
+>
 
 export default meta
 
@@ -39,17 +39,20 @@ export const EmailAndPhone: Story = {
   args: {
     phone: '0612345678',
     email: 'test@amsterdam.nl',
+    callback: () => null,
   },
 }
 export const EmailOnly: Story = {
   args: {
     phone: undefined,
     email: 'test@amsterdam.nl',
+    callback: () => null,
   },
 }
 export const PhoneOnly: Story = {
   args: {
     phone: '0612345678',
     email: undefined,
+    callback: () => null,
   },
 }
