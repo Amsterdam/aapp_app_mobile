@@ -34,7 +34,7 @@ export const getProjectSegmentOptions = ({
   if (hasContentToShow(when) || (timeline && !isEmptyObject(timeline))) {
     options.push({
       sections: when,
-      timeline: timeline,
+      timeline,
       testID: 'ConstructionWorkProjectPlanningButton',
       title: ProjectSegmentTitle.planning,
     })
@@ -51,7 +51,7 @@ export const getProjectSegmentOptions = ({
   if (hasContentToShow(contact) || contacts?.length) {
     options.push({
       sections: contact,
-      contacts: contacts,
+      contacts,
       testID: 'ConstructionWorkProjectContactButton',
       title: ProjectSegmentTitle.contact,
     })

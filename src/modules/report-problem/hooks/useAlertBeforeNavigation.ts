@@ -1,4 +1,4 @@
-import {useEffect} from 'react'
+import {useEffect, type RefObject} from 'react'
 import {Alert} from 'react-native'
 import type {StackNavigationProp} from '@/app/navigation/types'
 import {ReportProblemRouteName} from '@/modules/report-problem/routes'
@@ -6,12 +6,12 @@ import {ReportProblemRouteName} from '@/modules/report-problem/routes'
 export const useAlertBeforeNavigation = (
   navigation: StackNavigationProp<ReportProblemRouteName.reportProblemWebView>,
   onHandleBackPress: () => boolean,
-  isInProgress: boolean,
+  isEndUrlRef: RefObject<boolean>,
 ) => {
   useEffect(
     () =>
       navigation.addListener('beforeRemove', e => {
-        if (isInProgress) {
+        if (!isEndUrlRef?.current) {
           // Prevent default behavior of leaving the screen
           e.preventDefault()
 
@@ -35,6 +35,6 @@ export const useAlertBeforeNavigation = (
           }
         }
       }),
-    [isInProgress, navigation, onHandleBackPress],
+    [isEndUrlRef, navigation, onHandleBackPress],
   )
 }
