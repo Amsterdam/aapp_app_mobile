@@ -38,6 +38,7 @@ export const ManageVisitorCreateAccount = () => {
         beschikbaar en stuurt de meldcode en pincode.
       </Paragraph>
       <Button
+        disabled={isLoading || isPressed}
         isError={!!isError}
         isLoading={!!isLoading || !!isPressed}
         label="Nieuw bezoekersaccount"
