@@ -21,7 +21,9 @@ import {useParkingAccount} from '@/modules/parking/slice'
 import {ParkingLicensePlate, ParkingPermitScope} from '@/modules/parking/types'
 import {getDateForCostCalculation} from '@/modules/parking/utils/getDateForCostCalculation'
 import {getReceiptTexts} from '@/modules/parking/utils/getReceiptTexts'
+import {parseError} from '@/modules/parking/utils/parseError'
 import {Dayjs} from '@/utils/datetime/dayjs'
+import {isObjectWithKeys} from '@/utils/isObjectWithKeys'
 
 export const ParkingReceipt = () => {
   const parkingAccount = useParkingAccount()
@@ -34,6 +36,7 @@ export const ParkingReceipt = () => {
     setValue,
     watch,
     formState: {errors},
+    setError,
   } = useFormContext<{
     amount?: number
     endTime?: Dayjs
@@ -67,7 +70,11 @@ export const ParkingReceipt = () => {
     (parking_machine || !currentPermit.can_select_zone) &&
     endTime?.diff(startTime, 'second') > 30
 
-  const {currentData: data, isFetching} = useSessionReceiptQuery(
+  const {
+    currentData: data,
+    isFetching,
+    error,
+  } = useSessionReceiptQuery(
     isAllDataEntered && !isOpen
       ? {
           report_code: currentPermit.report_code.toString(),
@@ -79,6 +86,30 @@ export const ParkingReceipt = () => {
         }
       : skipToken,
   )
+
+  useEffect(() => {
+    if (
+      isObjectWithKeys(error, {data: 'object'}) &&
+      isObjectWithKeys(error.data, {detail: 'string', code: 'string'})
+    ) {
+      const {detail, code} = error.data
+      const {type, message} = parseError(code)
+
+      if (type && message) {
+        setError(type, {
+          type: 'manual',
+          message,
+        })
+      } else {
+        setError('root.serverError', {
+          type: isObjectWithKeys(error, {status: 'string'})
+            ? error?.status
+            : undefined,
+          message: code ?? detail,
+        })
+      }
+    }
+  }, [error, setError])
 
   const cost =
     isEndTimeBeforeOriginal && data?.costs.value
