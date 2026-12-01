@@ -19,25 +19,26 @@ type Props = {
 
 export const ManageVisitorTimeBalance = ({isNegative}: Props) => {
   const currentPermit = useCurrentParkingPermit()
-  const {handleSubmit, watch} =
-    useFormContext<ManageVisitorIncreaseTimeBalanceFormValues>()
+  const {
+    handleSubmit,
+    watch,
+    formState: {isSubmitting},
+  } = useFormContext<ManageVisitorIncreaseTimeBalanceFormValues>()
   const {goBack} = useNavigation()
   const {setAlert} = useAlert()
   const operator = isNegative ? '-' : '+'
 
   const time = watch('time')
 
-  const [updateTimeBalance] = useManageVisitorTimeBalanceMutation()
+  const [updateTimeBalance, {isLoading}] = useManageVisitorTimeBalanceMutation()
 
   const onSubmit = handleSubmit(
-    async ({
-      time: timeFieldValue,
-    }: ManageVisitorIncreaseTimeBalanceFormValues) => {
+    ({time: timeFieldValue}: ManageVisitorIncreaseTimeBalanceFormValues) => {
       if (!timeFieldValue) {
         return
       }
 
-      await updateTimeBalance({
+      return updateTimeBalance({
         report_code: currentPermit.report_code.toString(),
         seconds_to_transfer: isNegative ? -timeFieldValue : timeFieldValue,
       })
@@ -118,6 +119,7 @@ export const ManageVisitorTimeBalance = ({isNegative}: Props) => {
           </Row>
         </SingleSelectable>
         <Button
+          disabled={isSubmitting || isLoading}
           label="Tijdsaldo aanpassen"
           onPress={onSubmit}
           testID="ManageVisitorTimeBalanceSubmitButton"
