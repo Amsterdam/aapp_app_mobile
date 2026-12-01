@@ -9,7 +9,7 @@ import type {InlineLinkProps} from '@/components/ui/text/InlineLink'
 
 export type HtmlLinkRule = {
   /**
-   * A regex pattern to match elements in a html against
+   * A regex pattern to match elements in a html document against
    */
   find: RegExp
   /**
