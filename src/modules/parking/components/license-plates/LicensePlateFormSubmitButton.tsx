@@ -119,6 +119,11 @@ export const LicensePlateFormSubmitButton = ({
 
   return (
     <Button
+      disabled={
+        formState.isSubmitting ||
+        isLoadingAddLicensePlate ||
+        isLoadingEditLicensePlate
+      }
       isError={isErrorAddLicensePlate || isErrorEditLicensePlate}
       isLoading={
         formState.isSubmitting ||

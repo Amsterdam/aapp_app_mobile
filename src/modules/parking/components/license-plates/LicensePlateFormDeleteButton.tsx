@@ -65,6 +65,7 @@ export const LicensePlateFormDeleteButton = ({
 
   return (
     <Button
+      disabled={isLoadingRemoveLicensePlate || isLoadingEditLicensePlate}
       icon={{name: 'trash-bin'}}
       isError={isErrorRemoveLicensePlate}
       isLoading={!!isLoadingRemoveLicensePlate && !isLoadingEditLicensePlate}
