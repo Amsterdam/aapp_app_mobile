@@ -12,7 +12,7 @@ export enum ControlVariant {
 
 export enum MapFocus {
   /**
-   * Focus on the address as associated with the associated module
+   * Focus on the address associated with the module and its locationType
    */
   address = 'address',
   /**
