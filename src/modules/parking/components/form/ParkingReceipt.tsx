@@ -67,8 +67,10 @@ export const ParkingReceipt = () => {
     (parking_machine || !currentPermit.can_select_zone) &&
     endTime?.isAfter(startTime)
 
-  const {data, isLoading} = useSessionReceiptQuery(
-    isAllDataEntered && !isOpen
+  const {currentData: data, isLoading} = useSessionReceiptQuery(
+    isAllDataEntered &&
+      !isOpen &&
+      calculatedStartTime?.toJSON() !== calculatedEndTime?.toJSON()
       ? {
           report_code: currentPermit.report_code.toString(),
           end_date_time: calculatedEndTime?.toJSON(),
