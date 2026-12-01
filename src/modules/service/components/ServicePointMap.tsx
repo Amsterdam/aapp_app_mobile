@@ -94,7 +94,7 @@ export const ServicePointMap = ({
       focusType={focusType}
       initialRegion={addressRegion ?? initialRegion}
       isError={isError}
-      moduleSlug={ModuleSlug.service}
+      moduleSlug={moduleSlug}
       onRegionChangeComplete={setRegion}>
       {!!polygons?.length && (
         <Polygons
