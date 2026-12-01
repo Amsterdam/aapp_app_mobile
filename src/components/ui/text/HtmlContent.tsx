@@ -7,6 +7,7 @@ import RenderHTML, {
   type RenderersProps,
   type TNode,
   type TRenderEngineConfig,
+  TNodeRenderer,
   useInternalRenderer,
   useRendererProps,
 } from '@native-html/render'
@@ -365,27 +366,50 @@ const LiRenderer: CustomBlockRenderer = props => {
       <Row>
         <LiMarker />
         <Column flex={1}>
-          {props.tnode.children.map(child =>
-            child?.tagName ? (
-              <TNodeChildrenRenderer
-                {...props}
-                key={child.nodeIndex}
-                tnode={child}
-              />
-            ) : (
+          {tnode.children.map((child, index) => {
+            if (child.tagName === 'a') {
+              return (
+                <TNodeRenderer
+                  {...props}
+                  key={child.nodeIndex}
+                  renderIndex={index}
+                  renderLength={tnode.children.length}
+                  tnode={child}
+                />
+              )
+            }
+
+            if (child.tagName) {
+              return (
+                <TNodeChildrenRenderer
+                  {...props}
+                  key={child.nodeIndex}
+                  tnode={child}
+                />
+              )
+            }
+
+            const hasLinks = child.children.some(
+              nestedChild => nestedChild.tagName === 'a',
+            )
+
+            return (
               <AccessibleText
                 accessibilityLabel={getTNodeAccessibleLabel(child)}
+                accessible={!hasLinks}
                 key={child.nodeIndex}
                 style={style}>
-                <HideFromAccessibility Element={Text}>
+                <HideFromAccessibility
+                  Element={Text}
+                  hide={!hasLinks}>
                   <TNodeChildrenRenderer
                     {...props}
                     tnode={child}
                   />
                 </HideFromAccessibility>
               </AccessibleText>
-            ),
-          )}
+            )
+          })}
         </Column>
       </Row>
     )

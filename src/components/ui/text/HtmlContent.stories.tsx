@@ -42,6 +42,20 @@ export const WithLinkRules: Story = {
   },
 }
 
+export const ListWithGeneratedLink: Story = {
+  args: {
+    content:
+      '<ul><li>Recyclepunt</li><li>Breng dit afval naar een Recyclepunt in de buurt.</li><li>Bewaar het afval <strong>goed gescheiden</strong> en breng het naar een Recyclepunt.</li><li>Bekijk ook <a href="https://kaart.amsterdam.nl/recyclepunten">de recyclepuntenkaart</a>.</li></ul>',
+    linkRules: [
+      {
+        find: /Recyclepunt/gi,
+        onPress: () => undefined,
+        variant: 'internal',
+      },
+    ],
+  },
+}
+
 export const WithTransformRules: Story = {
   args: {
     content:
