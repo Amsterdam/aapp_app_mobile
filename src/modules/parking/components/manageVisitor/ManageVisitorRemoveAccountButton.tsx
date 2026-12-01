@@ -38,6 +38,7 @@ export const ManageVisitorRemoveAccountButton = () => {
 
   return (
     <Button
+      disabled={isPressed}
       isError={isError}
       isLoading={!!isPressed && !!currentPermit.visitor_account}
       label="Verwijder account"
