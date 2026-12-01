@@ -326,10 +326,6 @@ export type ParkingSessionReceiptEndpointRequestParams = {
   vehicle_id: string
 }
 export type ParkingStartSessionEndpointRequestParams = {
-  balance?: {
-    amount: number
-    currency: string
-  }
   locale?: string
   parking_session: {
     end_date_time?: string
@@ -346,10 +342,6 @@ export type ParkingStartSessionEndpointRequestParams = {
 }
 
 export type ParkingEditSessionEndpointRequestParams = {
-  balance?: {
-    amount: number
-    currency: string
-  }
   locale?: string
   parking_session: {
     end_date_time: string
