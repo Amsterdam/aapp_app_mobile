@@ -1,0 +1,21 @@
+export const parseError = (code: string | undefined) => {
+  let type: 'parking_machine' | 'startTime' | undefined
+  let message: string | undefined
+
+  if (code === 'SSP_PARKING_MACHINE_NOT_IN_ZONE') {
+    type = 'parking_machine'
+    message =
+      'Deze parkeerautomaat ligt buiten het vergunninggebied. Kies een andere automaat.'
+  } else if (code === 'SSP_NOT_FOUND') {
+    type = 'parking_machine'
+    message = 'Deze parkeerautomaat bestaat niet. Kies een andere automaat.'
+  } else if (code === 'SSP_START_TIME_IN_PAST') {
+    type = 'startTime'
+    message = 'Starttijd mag niet in het verleden liggen.'
+  } else if (code === 'SSP_START_TIME_INVALID') {
+    type = 'startTime'
+    message = 'Deze starttijd is niet toegestaan.'
+  }
+
+  return {type, message}
+}

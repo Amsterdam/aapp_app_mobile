@@ -11,6 +11,7 @@ import {ParkingAddMoneyButton} from '@/modules/parking/components/ParkingAddMone
 import {useCurrentParkingPermit} from '@/modules/parking/hooks/useCurrentParkingPermit'
 import {ParkingRouteName} from '@/modules/parking/routes'
 import {useStartSessionMutation} from '@/modules/parking/service'
+import {parseError} from '@/modules/parking/utils/parseError'
 import {useOpenBottomsheetIfSurveyShouldShow} from '@/modules/survey/exports/useOpenBottomsheetIfSurveyShouldShow'
 import {useAlert} from '@/store/slices/alert'
 import {Duration} from '@/types/duration'
@@ -108,27 +109,12 @@ export const ParkingStartSessionButton = () => {
               const detail = error.data?.detail || ''
               const code = error?.data?.code
 
-              if (code === 'SSP_PARKING_MACHINE_NOT_IN_ZONE') {
-                setError('parking_machine', {
+              const {type, message} = parseError(code)
+
+              if (type && message) {
+                setError(type, {
                   type: 'manual',
-                  message:
-                    'Deze parkeerautomaat ligt buiten het vergunninggebied. Kies een andere automaat.',
-                })
-              } else if (code === 'SSP_NOT_FOUND') {
-                setError('parking_machine', {
-                  type: 'manual',
-                  message:
-                    'Deze parkeerautomaat bestaat niet. Kies een andere automaat.',
-                })
-              } else if (code === 'SSP_START_TIME_IN_PAST') {
-                setError('startTime', {
-                  type: 'manual',
-                  message: 'Starttijd mag niet in het verleden liggen.',
-                })
-              } else if (code === 'SSP_START_TIME_INVALID') {
-                setError('startTime', {
-                  type: 'manual',
-                  message: 'Deze starttijd is niet toegestaan.',
+                  message,
                 })
               } else {
                 setError('root.serverError', {

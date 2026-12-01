@@ -60,14 +60,18 @@ export const ParkingActivateLicensePlateButton = () => {
                 message: 'Dit kenteken is al actief',
                 type: 'value',
               })
-
-              return
+            } else if (error.data?.code === 'SSP_VEHICLE_OPEN_CHANGE_PLATE') {
+              setError('licensePlate', {
+                message:
+                  'Er is een open aanvraag voor een wijziging van dit kenteken',
+                type: 'value',
+              })
+            } else {
+              setError('licensePlate', {
+                message: 'Er ging iets fout, probeer het later opnieuw',
+                type: 'value',
+              })
             }
-
-            setError('licensePlate', {
-              message: 'Er ging iets fout, probeer het later opnieuw',
-              type: 'value',
-            })
           },
         )
     },
