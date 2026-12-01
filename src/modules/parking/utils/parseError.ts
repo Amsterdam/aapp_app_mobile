@@ -2,7 +2,10 @@ export const parseError = (code: string | undefined) => {
   let type: 'parking_machine' | 'startTime' | undefined
   let message: string | undefined
 
-  if (code === 'SSP_PARKING_MACHINE_NOT_IN_ZONE') {
+  if (
+    code === 'SSP_PARKING_MACHINE_NOT_IN_ZONE' ||
+    code === 'SSP_PARKING_ZONE_INVALID'
+  ) {
     type = 'parking_machine'
     message =
       'Deze parkeerautomaat ligt buiten het vergunninggebied. Kies een andere automaat.'
