@@ -1,4 +1,4 @@
-import {NavigationButton} from '@/components/ui/buttons/NavigationButton'
+import {InlineLink} from '@/components/ui/text/InlineLink'
 import {useNavigation} from '@/hooks/navigation/useNavigation'
 import {ModuleSlug} from '@/modules/generated/slugs.generated'
 import {ServiceRouteName} from '@/modules/service/routes'
@@ -12,12 +12,9 @@ export const FractionMapNavigationButton = ({
   const navigation = useNavigation()
 
   return (
-    <NavigationButton
-      chevronSize="md"
-      emphasis="default"
-      horizontallyAlign="start"
-      insetHorizontal="no"
-      insetVertical="no"
+    <InlineLink
+      accessibilityLabel="Navigeer naar de kaart met inleverplekken."
+      accessibilityRole="link"
       onPress={() =>
         navigation.navigate(ModuleSlug.service, {
           screen: ServiceRouteName.map,
@@ -25,7 +22,8 @@ export const FractionMapNavigationButton = ({
         })
       }
       testID={`WasteGuideFraction${code}MapNavigationButton`}
-      title="Kaart met inleverplekken in de buurt"
-    />
+      variant="internal">
+      Kaart met inleverplekken in de buurt
+    </InlineLink>
   )
 }

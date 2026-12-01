@@ -4,6 +4,7 @@ import RenderHTML, {
   type CustomTagRendererRecord,
   type Element,
   type MixedStyleDeclaration,
+  type RenderersProps,
   type TNode,
   type TRenderEngineConfig,
   useInternalRenderer,
@@ -26,6 +27,10 @@ import {Column} from '@/components/ui/layout/Column'
 import {Row} from '@/components/ui/layout/Row'
 import {LazyImage} from '@/components/ui/media/LazyImage'
 import {AccessibleText} from '@/components/ui/text/AccessibleText'
+import {
+  createHtmlLinkRules,
+  type HtmlLinkRule,
+} from '@/components/ui/text/createHtmlLinkRules'
 import {InlineLink} from '@/components/ui/text/InlineLink'
 import {ListItemMarker} from '@/components/ui/text/list/ListItemMarker'
 import {OrderedListItemMarker} from '@/components/ui/text/list/OrderedListItemMarker'
@@ -41,12 +46,35 @@ import {getTNodeAccessibleLabel} from '@/utils/accessibility/getTNodeAccessibleL
 type Props = {
   content: string | undefined
   isIntro?: boolean
-  transformRules?: HtmlTransformRule[]
+  /**
+   * Add link rules to provide custom link handling of provided patterns.
+   * @example This example creates an InlineLink for each occurrence of `Marnixstraat`.
+   * ```ts
+   * {
+   *   find: /Marnixstraat/gi,
+   *   onPress: () => handlePress(),
+   *   variant: 'internal',
+   * }
+   * ```
+   */
+  linkRules?: readonly HtmlLinkRule[]
+  /**
+   * Transforms a given pattern into a given replacement. **Not to be used in combination with linkRules (for overlapping matches)**
+   */
+  transformRules?: readonly HtmlTransformRule[]
 } & TestProps
 
 export type HtmlTransformRule = {
   find: RegExp
   replace: string
+}
+
+type HtmlRenderersProps = RenderersProps & {
+  anchor: {
+    // Get a rule associated with a provided link element
+    getLinkRule: ReturnType<typeof createHtmlLinkRules>['getLinkRule']
+    openUrl: ReturnType<typeof useOpenUrl>
+  }
 }
 
 const CAPTION_TAGS = new Set(['figcaption', 'cite', 'sub', 'sup'])
@@ -56,7 +84,7 @@ const CAPTION_TAGS = new Set(['figcaption', 'cite', 'sub', 'sup'])
  */
 const transformContent = (
   content: string,
-  transformRules: HtmlTransformRule[] = [],
+  transformRules: readonly HtmlTransformRule[] = [],
 ) =>
   transformRules.reduce(
     (result, {find, replace}) => result.replace(find, replace),
@@ -114,7 +142,12 @@ const classesStyles: TRenderEngineConfig['classesStyles'] = {
 /**
  * Renders HTML content, applying the typographic design.
  */
-export const HtmlContent = ({content, isIntro, transformRules}: Props) => {
+export const HtmlContent = ({
+  content,
+  isIntro,
+  transformRules,
+  linkRules,
+}: Props) => {
   const [contentWidth, setContentWidth] = useState<number>(0)
   const baseStyle = useThemable(createBaseStyle)
   const styles = useThemable(createStyles(isIntro))
@@ -124,6 +157,22 @@ export const HtmlContent = ({content, isIntro, transformRules}: Props) => {
   const onLayoutChange = useCallback((event: LayoutChangeEvent) => {
     setContentWidth(event.nativeEvent.layout.width)
   }, [])
+
+  const {getLinkRule, onDocument} = useMemo(
+    () => createHtmlLinkRules(linkRules),
+    [linkRules],
+  )
+  const domVisitors = useMemo(
+    () => ({onDocument, onElement: convertParagraphToFigure}),
+    [onDocument],
+  )
+  const rendererProperties = useMemo<Partial<HtmlRenderersProps>>(
+    () => ({
+      img: {enableExperimentalPercentWidth: true},
+      anchor: {getLinkRule, openUrl},
+    }),
+    [getLinkRule, openUrl],
+  )
 
   const html = useMemo(() => {
     if (!content) {
@@ -171,12 +220,9 @@ export const HtmlContent = ({content, isIntro, transformRules}: Props) => {
         baseStyle={baseStyle}
         classesStyles={classesStyles}
         contentWidth={contentWidth}
-        domVisitors={{onElement: convertParagraphToFigure}}
+        domVisitors={domVisitors}
         renderers={renderers}
-        renderersProps={{
-          img: {enableExperimentalPercentWidth: true},
-          anchor: {openUrl},
-        }}
+        renderersProps={rendererProperties}
         source={{
           html,
         }}
@@ -363,14 +409,27 @@ const LiRenderer: CustomBlockRenderer = props => {
 }
 
 const ARenderer: CustomMixedRenderer = props => {
-  const {tnode, TNodeChildrenRenderer} = props
+  const {tnode, TDefaultRenderer, TNodeChildrenRenderer} = props
   const {href} = tnode.attributes
-  const {openUrl} = useRendererProps('anchor') as {
-    openUrl: ReturnType<typeof useOpenUrl>
-  }
+  const {getLinkRule, openUrl} = useRendererProps<HtmlRenderersProps, 'anchor'>(
+    'anchor',
+  )
+  const linkRule = getLinkRule(tnode.domNode)
+
+  const onOpen = useCallback(() => {
+    if (linkRule) {
+      linkRule.onPress()
+    } else {
+      openUrl(href)
+    }
+  }, [href, linkRule, openUrl])
 
   const parentTags = getParentTags(tnode)
   const isInCaption = parentTags.some(tag => CAPTION_TAGS.has(tag))
+
+  if (!linkRule && !href) {
+    return <TDefaultRenderer {...props} />
+  }
 
   return (
     <InlineLink
@@ -384,14 +443,14 @@ const ARenderer: CustomMixedRenderer = props => {
       accessibilityRole="link"
       onAccessibilityAction={event => {
         if (event.nativeEvent.actionName === 'open') {
-          openUrl(href)
+          onOpen()
         }
       }}
-      onPress={() => openUrl(href)}
+      onPress={onOpen}
       phraseVariant={isInCaption ? 'small' : 'body'}
       screenReaderFocusable={true}
       testID="HtmlRendererAInlineLink"
-      variant="external">
+      variant={linkRule?.variant ?? 'external'}>
       <TNodeChildrenRenderer {...props} />
     </InlineLink>
   )
