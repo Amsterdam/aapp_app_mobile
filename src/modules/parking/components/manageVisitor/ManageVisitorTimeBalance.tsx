@@ -33,14 +33,12 @@ export const ManageVisitorTimeBalance = ({isNegative}: Props) => {
   const [updateTimeBalance, {isLoading}] = useManageVisitorTimeBalanceMutation()
 
   const onSubmit = handleSubmit(
-    async ({
-      time: timeFieldValue,
-    }: ManageVisitorIncreaseTimeBalanceFormValues) => {
+    ({time: timeFieldValue}: ManageVisitorIncreaseTimeBalanceFormValues) => {
       if (!timeFieldValue) {
         return
       }
 
-      await updateTimeBalance({
+      return updateTimeBalance({
         report_code: currentPermit.report_code.toString(),
         seconds_to_transfer: isNegative ? -timeFieldValue : timeFieldValue,
       })
