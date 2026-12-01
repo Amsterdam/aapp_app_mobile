@@ -1,7 +1,7 @@
 import {ExternalLinkButton} from '@/components/ui/buttons/ExternalLinkButton'
 import {AlertWarning} from '@/components/ui/feedback/alert/AlertWarning'
 import {Column} from '@/components/ui/layout/Column'
-import {type TestProps} from '@/components/ui/types'
+import type {TestProps} from '@/components/ui/types'
 import {FractionButtonSection} from '@/modules/waste-guide/components/FractionButtonSection'
 import {FractionContent} from '@/modules/waste-guide/components/FractionContent'
 import {FractionMapNavigationButton} from '@/modules/waste-guide/components/FractionMapNavigationButton'
