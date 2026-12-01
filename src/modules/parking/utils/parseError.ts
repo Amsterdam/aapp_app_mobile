@@ -1,5 +1,7 @@
+import type {ParkingSessionFormValues} from '@/modules/parking/components/form/ParkingSessionFormProvider'
+
 export const parseError = (code: string | undefined) => {
-  let type: 'parking_machine' | 'startTime' | undefined
+  let type: keyof ParkingSessionFormValues | undefined
   let message: string | undefined
 
   if (
