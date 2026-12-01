@@ -175,7 +175,9 @@ export const signUpWithOpenIdConnect = async (
       autoSignIn: {
         authFlowType: 'USER_SRP_AUTH',
       },
-      userAttributes: {},
+      userAttributes: {
+        locale: 'nl',
+      },
     },
   })
 }
