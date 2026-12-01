@@ -112,6 +112,7 @@ export const Fraction = ({fraction, testID}: Props) => {
           sectionTitle="Buitenzetten"
           testID={`${testID}OutsideSection`}
         />
+
         <Column>
           <FractionSection
             content={fraction.where}

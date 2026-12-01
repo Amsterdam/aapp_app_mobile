@@ -3,6 +3,7 @@ import {BottomSheet} from '@/components/features/bottom-sheet/BottomSheet'
 import {MapViewSwitchProvider} from '@/components/features/map/providers/MapViewSwitch.provider'
 import {MapFocus} from '@/components/features/map/types'
 import {Screen} from '@/components/features/screen/Screen'
+import {ModuleSlug} from '@/modules/generated/slugs.generated'
 import {usePrideEvents} from '@/modules/pride/hooks/usePrideEvents'
 import {PrideRouteName} from '@/modules/pride/routes'
 import {createBottomsheetVariants} from '@/modules/service/exports/bottomsheetVariants'
@@ -38,6 +39,7 @@ export const PrideDetailsScreen = ({route}: Props) => {
           <ServicePointView
             focusType={MapFocus.amsterdam}
             id={route.params.id}
+            moduleSlug={ModuleSlug.pride}
           />
         </Screen>
       </ServiceMapFiltersProvider>

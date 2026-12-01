@@ -4,6 +4,7 @@ import {useBottomSheet} from '@/components/features/bottom-sheet/hooks/useBottom
 import {MapViewSwitchView} from '@/components/features/map/MapViewSwitchView'
 import type {MapFocus} from '@/components/features/map/types'
 import {useDispatch} from '@/hooks/redux/useDispatch'
+import type {ModuleSlug} from '@/modules/generated/slugs.generated'
 import {ServicePointList} from '@/modules/service/components/ServicePointList'
 import {ServicePointMap} from '@/modules/service/components/ServicePointMap'
 import {ServiceMapBottomSheetVariant} from '@/modules/service/exports/bottomsheetVariants'
@@ -13,6 +14,7 @@ import {setSelectedServicePointId} from '@/modules/service/slice'
 type Props = {
   focusType?: MapFocus
   id: Service['id']
+  moduleSlug: ModuleSlug
 }
 
 export const ServicePointView = (props: Props) => {

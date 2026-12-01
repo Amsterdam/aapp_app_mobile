@@ -12,6 +12,10 @@ export enum ControlVariant {
 
 export enum MapFocus {
   /**
+   * Focus on the address as associated with the associated module
+   */
+  address = 'address',
+  /**
    * Focus on general overview of Amsterdam city centre.
    */
   amsterdam = 'amsterdam',
