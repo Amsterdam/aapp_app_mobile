@@ -11,6 +11,8 @@ import {ParkingAddMoneyButton} from '@/modules/parking/components/ParkingAddMone
 import {useCurrentParkingPermit} from '@/modules/parking/hooks/useCurrentParkingPermit'
 import {ParkingRouteName} from '@/modules/parking/routes'
 import {useStartSessionMutation} from '@/modules/parking/service'
+import {useParkingAccount} from '@/modules/parking/slice'
+import {ParkingPermitScope} from '@/modules/parking/types'
 import {parseError} from '@/modules/parking/utils/parseError'
 import {useOpenBottomsheetIfSurveyShouldShow} from '@/modules/survey/exports/useOpenBottomsheetIfSurveyShouldShow'
 import {useAlert} from '@/store/slices/alert'
@@ -26,6 +28,7 @@ export const ParkingStartSessionButton = () => {
     formState: {isSubmitting, errors},
     setError,
   } = useFormContext<FieldValues>()
+  const parkingAccount = useParkingAccount()
   const {report_code, permit_type} = useCurrentParkingPermit()
   const {setAlert} = useAlert()
   const [startSession, {isLoading}] = useStartSessionMutation()
@@ -49,7 +52,6 @@ export const ParkingStartSessionButton = () => {
     ({
       startTime,
       endTime,
-      amount,
       licensePlate,
       parking_machine,
       parking_machine_favorite,
@@ -58,19 +60,16 @@ export const ParkingStartSessionButton = () => {
 
       // TODO: check if the limit of current active parking sessions is not reached
       if (licensePlate?.vehicle_id) {
-        const paymentData = amount
-          ? {
-              balance: {
-                amount,
-                currency: 'EUR',
-              },
-              redirect: {
-                merchant_return_url:
-                  'amsterdam://parking/start-session-and-increase-balance/return',
-              },
-              locale: 'nl',
-            }
-          : {}
+        const paymentData =
+          parkingAccount?.scope === ParkingPermitScope.visitor
+            ? {
+                redirect: {
+                  merchant_return_url:
+                    'amsterdam://parking/start-session-and-increase-balance/return',
+                },
+                locale: 'nl',
+              }
+            : {}
 
         return startSession({
           parking_session: {
@@ -128,6 +127,7 @@ export const ParkingStartSessionButton = () => {
     },
     [
       clearErrors,
+      parkingAccount?.scope,
       startSession,
       report_code,
       registerDeviceIfPermitted,

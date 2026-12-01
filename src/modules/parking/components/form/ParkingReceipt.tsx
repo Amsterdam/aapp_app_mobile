@@ -33,7 +33,6 @@ export const ParkingReceipt = () => {
     useAccountDetailsQuery()
 
   const {
-    setValue,
     watch,
     formState: {errors},
     setError,
@@ -144,12 +143,6 @@ export const ParkingReceipt = () => {
     accountDetails,
     remainingWalletBalance,
   )
-
-  useEffect(() => {
-    if (parkingAccount?.scope === ParkingPermitScope.visitor) {
-      setValue('amount', data?.costs.value)
-    }
-  }, [parkingAccount, data, setValue])
 
   if (isFetching || isLoadingAccountDetails) {
     return (

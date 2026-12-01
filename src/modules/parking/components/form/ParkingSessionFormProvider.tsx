@@ -1,4 +1,4 @@
-import {ReactNode, useRef} from 'react'
+import {ReactNode, useMemo, useRef} from 'react'
 import {FormProvider, useForm} from 'react-hook-form'
 import {useCurrentParkingPermit} from '@/modules/parking/hooks/useCurrentParkingPermit'
 import {ParkingSessionContext} from '@/modules/parking/hooks/useParkingSession'
@@ -18,10 +18,6 @@ type Props = {
 )
 
 export type ParkingSessionFormValues = {
-  /**
-   * This value is relevant for visitor parking sessions, which requires immediate checkout after submitting start session form.  
-   */
-  amount?: number
   endTime?: Dayjs
   licensePlate?: ParkingLicensePlateBase
   originalEndTime?: Dayjs
@@ -91,10 +87,14 @@ export const ParkingSessionFormProvider = ({
   const startTimeRef = useRef<Dayjs | null>(null)
   const userHasEditedStart = useRef(false)
 
+  const value = useMemo(
+    () => ({startTimeRef, userHasEditedStart}),
+    [startTimeRef, userHasEditedStart],
+  )
+
   return (
     <FormProvider {...form}>
-      <ParkingSessionContext.Provider
-        value={{startTimeRef, userHasEditedStart}}>
+      <ParkingSessionContext.Provider value={value}>
         {children}
       </ParkingSessionContext.Provider>
     </FormProvider>
