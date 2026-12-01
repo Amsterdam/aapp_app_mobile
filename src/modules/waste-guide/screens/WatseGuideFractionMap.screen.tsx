@@ -3,7 +3,6 @@ import {BottomSheet} from '@/components/features/bottom-sheet/BottomSheet'
 import {MapViewSwitchProvider} from '@/components/features/map/providers/MapViewSwitch.provider'
 import {MapFocus} from '@/components/features/map/types'
 import {Screen} from '@/components/features/screen/Screen'
-import {useLocationType} from '@/modules/address/exports/hooks/useLocationType'
 import {ModuleSlug} from '@/modules/generated/slugs.generated'
 import {createBottomsheetVariants} from '@/modules/service/exports/bottomsheetVariants'
 import {ServiceHeaderButton} from '@/modules/service/exports/ServiceHeaderButton'
@@ -14,7 +13,6 @@ import type {WasteGuideRouteName} from '@/modules/waste-guide/routes'
 type Props = NavigationProps<WasteGuideRouteName.wasteGuideFractionMap>
 
 export const WasteGuideFractionMapScreen = ({route}: Props) => {
-  const locationType = useLocationType(ModuleSlug['waste-guide'])
   const {id, title} = route.params
 
   return (
@@ -38,11 +36,7 @@ export const WasteGuideFractionMapScreen = ({route}: Props) => {
           testID="WasteGuideFractionMapScreen"
           withBottomInset={false}>
           <ServicePointView
-            focusType={
-              locationType === 'location'
-                ? MapFocus.userInInitialRegion
-                : MapFocus.address
-            }
+            focusType={MapFocus.address}
             id={id}
             moduleSlug={ModuleSlug['waste-guide']}
           />

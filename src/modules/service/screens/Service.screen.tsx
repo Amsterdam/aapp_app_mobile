@@ -2,7 +2,6 @@ import type {NavigationProps} from '@/app/navigation/types'
 import {BottomSheet} from '@/components/features/bottom-sheet/BottomSheet'
 import {MapViewSwitchProvider} from '@/components/features/map/providers/MapViewSwitch.provider'
 import {Screen} from '@/components/features/screen/Screen'
-import {ModuleSlug} from '@/modules/generated/slugs.generated'
 import {createBottomsheetVariants} from '@/modules/service/exports/bottomsheetVariants'
 import {ServiceHeaderButton} from '@/modules/service/exports/ServiceHeaderButton'
 import {ServiceMapFiltersProvider} from '@/modules/service/exports/ServiceMapFiltersProvider'
@@ -31,10 +30,7 @@ export const ServiceScreen = ({route}: Props) => (
         scroll={false}
         testID="ServiceScreen"
         withBottomInset={false}>
-        <ServicePointView
-          id={route.params.id}
-          moduleSlug={ModuleSlug.service}
-        />
+        <ServicePointView id={route.params.id} />
       </Screen>
     </ServiceMapFiltersProvider>
   </MapViewSwitchProvider>
