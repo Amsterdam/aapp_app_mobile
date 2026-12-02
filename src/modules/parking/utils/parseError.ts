@@ -4,7 +4,10 @@ export const parseError = (code: string | undefined) => {
   let type:
     | Exclude<
         keyof ParkingSessionFormValues,
-        'originalStartTime' | 'originalEndTime' | 'parking_machine_favorite'
+        | 'originalStartTime'
+        | 'originalEndTime'
+        | 'parking_machine_favorite'
+        | 'report_code'
       >
     | undefined
   let message: string | undefined
