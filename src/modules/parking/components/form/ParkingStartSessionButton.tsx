@@ -11,6 +11,9 @@ import {ParkingAddMoneyButton} from '@/modules/parking/components/ParkingAddMone
 import {useCurrentParkingPermit} from '@/modules/parking/hooks/useCurrentParkingPermit'
 import {ParkingRouteName} from '@/modules/parking/routes'
 import {useStartSessionMutation} from '@/modules/parking/service'
+import {useParkingAccount} from '@/modules/parking/slice'
+import {ParkingPermitScope} from '@/modules/parking/types'
+import {parseError} from '@/modules/parking/utils/parseError'
 import {useOpenBottomsheetIfSurveyShouldShow} from '@/modules/survey/exports/useOpenBottomsheetIfSurveyShouldShow'
 import {useAlert} from '@/store/slices/alert'
 import {Duration} from '@/types/duration'
@@ -25,6 +28,7 @@ export const ParkingStartSessionButton = () => {
     formState: {isSubmitting, errors},
     setError,
   } = useFormContext<FieldValues>()
+  const parkingAccount = useParkingAccount()
   const {report_code, permit_type} = useCurrentParkingPermit()
   const {setAlert} = useAlert()
   const [startSession, {isLoading}] = useStartSessionMutation()
@@ -48,7 +52,6 @@ export const ParkingStartSessionButton = () => {
     ({
       startTime,
       endTime,
-      amount,
       licensePlate,
       parking_machine,
       parking_machine_favorite,
@@ -57,19 +60,16 @@ export const ParkingStartSessionButton = () => {
 
       // TODO: check if the limit of current active parking sessions is not reached
       if (licensePlate?.vehicle_id) {
-        const paymentData = amount
-          ? {
-              balance: {
-                amount,
-                currency: 'EUR',
-              },
-              redirect: {
-                merchant_return_url:
-                  'amsterdam://parking/start-session-and-increase-balance/return',
-              },
-              locale: 'nl',
-            }
-          : {}
+        const paymentData =
+          parkingAccount?.scope === ParkingPermitScope.visitor
+            ? {
+                redirect: {
+                  merchant_return_url:
+                    'amsterdam://parking/start-session-and-increase-balance/return',
+                },
+                locale: 'nl',
+              }
+            : {}
 
         return startSession({
           parking_session: {
@@ -108,27 +108,12 @@ export const ParkingStartSessionButton = () => {
               const detail = error.data?.detail || ''
               const code = error?.data?.code
 
-              if (code === 'SSP_PARKING_MACHINE_NOT_IN_ZONE') {
-                setError('parking_machine', {
+              const {type, message} = parseError(code)
+
+              if (type && message) {
+                setError(type, {
                   type: 'manual',
-                  message:
-                    'Deze parkeerautomaat ligt buiten het vergunninggebied. Kies een andere automaat.',
-                })
-              } else if (code === 'SSP_NOT_FOUND') {
-                setError('parking_machine', {
-                  type: 'manual',
-                  message:
-                    'Deze parkeerautomaat bestaat niet. Kies een andere automaat.',
-                })
-              } else if (code === 'SSP_START_TIME_IN_PAST') {
-                setError('startTime', {
-                  type: 'manual',
-                  message: 'Starttijd mag niet in het verleden liggen.',
-                })
-              } else if (code === 'SSP_START_TIME_INVALID') {
-                setError('startTime', {
-                  type: 'manual',
-                  message: 'Deze starttijd is niet toegestaan.',
+                  message,
                 })
               } else {
                 setError('root.serverError', {
@@ -142,6 +127,7 @@ export const ParkingStartSessionButton = () => {
     },
     [
       clearErrors,
+      parkingAccount?.scope,
       startSession,
       report_code,
       registerDeviceIfPermitted,

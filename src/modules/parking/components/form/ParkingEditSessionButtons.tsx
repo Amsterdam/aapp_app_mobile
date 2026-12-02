@@ -7,6 +7,8 @@ import {useNavigation} from '@/hooks/navigation/useNavigation'
 import {alerts} from '@/modules/parking/alerts'
 import type {ParkingSessionFormValues} from '@/modules/parking/components/form/ParkingSessionFormProvider'
 import {useEditSessionMutation} from '@/modules/parking/service'
+import {useParkingAccount} from '@/modules/parking/slice'
+import {ParkingPermitScope} from '@/modules/parking/types'
 import {useAlert} from '@/store/slices/alert'
 import type {NonOptional} from '@/types/utils'
 
@@ -22,6 +24,7 @@ export const ParkingEditSessionButtons = () => {
   const navigation = useNavigation()
   const openWebUrl = useOpenWebUrl()
   const {setAlert} = useAlert()
+  const parkingAccount = useParkingAccount()
 
   const onSubmit = useCallback(
     ({
@@ -29,7 +32,6 @@ export const ParkingEditSessionButtons = () => {
       endTime,
       report_code,
       ps_right_id,
-      amount,
       licensePlate: {vehicle_id},
     }: FieldValues) => {
       if (endTime && startTime.isBefore(endTime)) {
@@ -41,12 +43,8 @@ export const ParkingEditSessionButtons = () => {
             end_date_time: endTime.toJSON(),
             start_date_time: startTime.toJSON(),
           },
-          ...(amount
+          ...(parkingAccount?.scope === ParkingPermitScope.visitor
             ? {
-                balance: {
-                  amount,
-                  currency: 'EUR',
-                },
                 redirect: {
                   merchant_return_url:
                     'amsterdam://parking/adjust-session-and-increase-balance/return',
@@ -79,7 +77,7 @@ export const ParkingEditSessionButtons = () => {
           )
       }
     },
-    [editSession, navigation, openWebUrl, setAlert],
+    [editSession, parkingAccount?.scope, navigation, openWebUrl, setAlert],
   )
 
   return (
