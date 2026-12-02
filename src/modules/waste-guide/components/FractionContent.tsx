@@ -18,7 +18,7 @@ export const FractionContent = memo(({content, testID}: Props) => {
   const linkRules = useMemo<HtmlLinkRule[]>(
     () => [
       {
-        find: /Recyclepunt/gi,
+        find: /\bRecyclepunt\b/gi,
         onPress: () => {
           navigation.navigate(WasteGuideRouteName.wasteGuideRecyclePoints)
         },

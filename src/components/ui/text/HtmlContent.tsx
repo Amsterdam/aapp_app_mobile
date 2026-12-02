@@ -53,6 +53,10 @@ type Props = {
   isIntro?: boolean
   /**
    * Add link rules to provide custom link handling of provided patterns.
+   * Existing anchors are matched by visible text, not their URL. Matching
+   * anchors are unwrapped into plain text and links around only the matches
+   * (or their replacements). Unmatched anchors and anchors with non-text
+   * content remain unchanged.
    * @example This example creates an InlineLink for each occurrence of `Marnixstraat`.
    * ```ts
    * {

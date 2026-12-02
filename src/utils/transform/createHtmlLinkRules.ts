@@ -9,7 +9,7 @@ import type {InlineLinkProps} from '@/components/ui/text/InlineLink'
 
 export type HtmlLinkRule = {
   /**
-   * A regex pattern to match elements in a html document against
+   * A regex pattern to match text, including the visible text of existing anchors.
    */
   find: RegExp
   /**
@@ -26,8 +26,7 @@ export type HtmlLinkRule = {
   variant: InlineLinkProps['variant']
 }
 
-const SKIPPED_TAGS = new Set([
-  'a', // to avoid nesting links
+export const SKIPPED_TAGS = new Set([
   'head',
   'script',
   'style',
@@ -35,8 +34,38 @@ const SKIPPED_TAGS = new Set([
   'title',
 ])
 
+const getTextContent = (element: Element): string =>
+  element.children
+    .map(child => {
+      if (isDomText(child)) {
+        return child.data
+      }
+
+      return child instanceof Element ? getTextContent(child) : ''
+    })
+    .join('')
+
+const hasNonTextContent = (element: Element): boolean =>
+  element.children.some(
+    child =>
+      !isDomText(child) &&
+      (!(child instanceof Element) ||
+        child.children.length === 0 ||
+        hasNonTextContent(child)),
+  )
+
+const findMatches = (text: string, pattern: RegExp) =>
+  text.matchAll(
+    new RegExp(
+      pattern.source,
+      pattern.global ? pattern.flags : `${pattern.flags}g`,
+    ),
+  )
+
 /**
- * Creates document-visitor callbacks that turn matching text into link elements.
+ * Turns matching text into links, unwrapping existing anchors when their label
+ * matches. Unmatched label text becomes plain text; only matches become links.
+ * Anchors without matches or with non-text content remain unchanged.
  * Pass `onDocument` to the HTML renderer and use `getLinkRule` to retrieve a
  * generated link's rule when handling its press.
  */
@@ -58,8 +87,7 @@ export const createHtmlLinkRules = (
   // Splits a Text into ChildNodes, separating targeted patterns from regular Text entries based on the provided rule.
   const splitText = (text: Text, rule: HtmlLinkRule) => {
     const children: NodeWithChildren['children'] = []
-    const flags = rule.find.global ? rule.find.flags : `${rule.find.flags}g`
-    const matches = text.data.matchAll(new RegExp(rule.find.source, flags))
+    const matches = findMatches(text.data, rule.find)
     let offset = 0 // Keeps track of location of match in text
 
     // Loop over matches in text
@@ -101,18 +129,33 @@ export const createHtmlLinkRules = (
     return children
   }
 
+  const applyRules = (text: Text) =>
+    rules.reduce<NodeWithChildren['children']>(
+      (children, rule) =>
+        children.flatMap(node =>
+          isDomText(node) ? splitText(node, rule) : [node],
+        ),
+      [text],
+    )
+
   // Walks through the HTML document and applies the link rules to its text.
   // When text matches a rule, the surrounding code splits it into normal text and a link element.
   const visit = (parent: Document | Element) => {
     parent.children = parent.children.flatMap(child => {
       if (isDomText(child)) {
-        return rules.reduce<NodeWithChildren['children']>(
-          (children, rule) =>
-            children.flatMap(node =>
-              isDomText(node) ? splitText(node, rule) : [node],
-            ),
-          [child],
-        )
+        return applyRules(child)
+      }
+
+      if (child instanceof Element && child.name === 'a') {
+        if (hasNonTextContent(child)) {
+          return [child]
+        }
+
+        const children = applyRules(new Text(getTextContent(child)))
+
+        return children.some(node => node instanceof Element)
+          ? children
+          : [child]
       }
 
       if (child instanceof Element && !SKIPPED_TAGS.has(child.name)) {
