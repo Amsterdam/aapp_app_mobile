@@ -32,6 +32,7 @@ export const ParkingSessionsListVisitor = ({
     <ParkingSessionsFlatList
       isLoading={isLoading}
       sessions={parkingSessions}
+      sortAscending={sortAscending}
       {...rest}
     />
   )

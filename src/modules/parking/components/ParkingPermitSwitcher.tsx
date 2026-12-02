@@ -41,7 +41,7 @@ export const ParkingPermitSwitcher = () => {
           accessibilityLabel={`${title} ${secureAccount?.name ?? ''}, ${parkingAccount ? 'Meldcode ' + parkingAccount.reportCode : ''}`}>
           <Column gutter="xs">
             <Title
-              level="h4"
+              level="h5"
               testID="ParkingPermitSwitcherTitle"
               text={title}
             />
