@@ -42,6 +42,11 @@ export const ParkingActivateLicensePlateButton = () => {
           session => session.vehicle_id === licensePlate.vehicle_id,
         )
       ) {
+        setError('licensePlate', {
+          message: 'Dit kenteken is al actief',
+          type: 'value',
+        })
+
         return
       }
 
