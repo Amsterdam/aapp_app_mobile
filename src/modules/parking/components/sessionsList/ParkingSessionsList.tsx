@@ -56,6 +56,7 @@ export const ParkingSessionsList = ({
       isLoading={isLoading}
       onViewableItemsChanged={onViewableItemsChanged}
       sessions={data}
+      sortAscending={sortAscending}
       {...rest}
     />
   )
