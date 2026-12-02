@@ -82,6 +82,7 @@ export const useMapControlsLocationButton = (moduleSlug: ModuleSlug) => {
     // This effect is responsible for immediately animating to the user's location when the button is pressed and locationType first switches to 'location'.
     if (
       locationType !== 'location' ||
+      isFetching ||
       animateToUserRef.current === false ||
       !address?.coordinates
     ) {
@@ -90,15 +91,15 @@ export const useMapControlsLocationButton = (moduleSlug: ModuleSlug) => {
 
     map?.animateToRegion(
       {
-        latitude: address.coordinates!.lat,
-        longitude: address.coordinates!.lon,
+        latitude: address.coordinates.lat,
+        longitude: address.coordinates.lon,
         latitudeDelta: 0.01,
         longitudeDelta: 0.01,
       },
       500,
     )
     animateToUserRef.current = false
-  }, [address, locationType, map])
+  }, [address, locationType, map, isFetching])
 
   const icon = getIconLocation(isSetLocation, isFetching)
 
