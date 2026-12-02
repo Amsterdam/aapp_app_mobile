@@ -27,7 +27,7 @@ export type HtmlLinkRule = {
 }
 
 const SKIPPED_TAGS = new Set([
-  'a',
+  'a', // to avoid nesting links
   'head',
   'script',
   'style',
@@ -35,6 +35,11 @@ const SKIPPED_TAGS = new Set([
   'title',
 ])
 
+/**
+ * Creates document-visitor callbacks that turn matching text into link elements.
+ * Pass `onDocument` to the HTML renderer and use `getLinkRule` to retrieve a
+ * generated link's rule when handling its press.
+ */
 export const createHtmlLinkRules = (
   rules: ReadonlyArray<HtmlLinkRule> = [],
 ): {
@@ -70,7 +75,7 @@ export const createHtmlLinkRules = (
 
       const {replace} = rule
 
-      const label = new Text(replace || match[0]) // The text node is build using the matched pattern OR an optional replacement string
+      const label = new Text(replace ?? match[0]) // The text node is build using the matched pattern OR an optional replacement string
       const anchor = new Element('a', {}, [label]) // An anchor element is defined with label as child
 
       label.parent = anchor // The label is attached to an anchor element

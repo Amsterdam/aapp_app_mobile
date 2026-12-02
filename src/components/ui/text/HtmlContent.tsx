@@ -28,14 +28,10 @@ import {Column} from '@/components/ui/layout/Column'
 import {Row} from '@/components/ui/layout/Row'
 import {LazyImage} from '@/components/ui/media/LazyImage'
 import {AccessibleText} from '@/components/ui/text/AccessibleText'
-import {
-  createHtmlLinkRules,
-  type HtmlLinkRule,
-} from '@/components/ui/text/createHtmlLinkRules'
 import {InlineLink} from '@/components/ui/text/InlineLink'
 import {ListItemMarker} from '@/components/ui/text/list/ListItemMarker'
 import {OrderedListItemMarker} from '@/components/ui/text/list/OrderedListItemMarker'
-import {type TestProps} from '@/components/ui/types'
+import type {TestProps} from '@/components/ui/types'
 import {useOpenUrl} from '@/hooks/linking/useOpenUrl'
 import {useDeviceContext} from '@/hooks/useDeviceContext'
 import {useDynamicImageAspectRatio} from '@/hooks/useDynamicImageAspectRatio'
@@ -43,6 +39,14 @@ import {Theme} from '@/themes/themes'
 import {TextTokens} from '@/themes/tokens/text'
 import {useThemable} from '@/themes/useThemable'
 import {getTNodeAccessibleLabel} from '@/utils/accessibility/getTNodeAccessibleLabel'
+import {
+  createHtmlLinkRules,
+  type HtmlLinkRule,
+} from '@/utils/transform/createHtmlLinkRules'
+import {
+  transformStringContent,
+  type TransformRule,
+} from '@/utils/transform/transformStringContent'
 
 type Props = {
   content: string | undefined
@@ -62,13 +66,8 @@ type Props = {
   /**
    * Transforms a given pattern into a given replacement. **Not to be used in combination with linkRules (for overlapping matches)**
    */
-  transformRules?: readonly HtmlTransformRule[]
+  transformRules?: readonly TransformRule[]
 } & TestProps
-
-export type HtmlTransformRule = {
-  find: RegExp
-  replace: string
-}
 
 type HtmlRenderersProps = RenderersProps & {
   anchor: {
@@ -79,18 +78,6 @@ type HtmlRenderersProps = RenderersProps & {
 }
 
 const CAPTION_TAGS = new Set(['figcaption', 'cite', 'sub', 'sup'])
-
-/**
- * Applies all transform rules to the content.
- */
-const transformContent = (
-  content: string,
-  transformRules: readonly HtmlTransformRule[] = [],
-) =>
-  transformRules.reduce(
-    (result, {find, replace}) => result.replace(find, replace),
-    content,
-  )
 
 /**
  * Convert a parent <p> tag into a <figure> tag if its children contains an <img> tag.
@@ -180,7 +167,7 @@ export const HtmlContent = ({
       return
     }
 
-    const transformedContent = transformContent(content, transformRules)
+    const transformedContent = transformStringContent(content, transformRules)
 
     return transformedContent
   }, [content, transformRules])

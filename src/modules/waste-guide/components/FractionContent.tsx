@@ -1,10 +1,10 @@
 import {memo, useMemo} from 'react'
-import {type HtmlLinkRule} from '@/components/ui/text/createHtmlLinkRules'
 import {HtmlContent} from '@/components/ui/text/HtmlContent'
 import {Phrase} from '@/components/ui/text/Phrase'
-import {type TestProps} from '@/components/ui/types'
+import type {TestProps} from '@/components/ui/types'
 import {useNavigation} from '@/hooks/navigation/useNavigation'
 import {WasteGuideRouteName} from '@/modules/waste-guide/routes'
+import type {HtmlLinkRule} from '@/utils/transform/createHtmlLinkRules'
 
 type Props = {
   content: string | null
