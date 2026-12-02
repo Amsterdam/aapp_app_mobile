@@ -83,7 +83,7 @@ export const useMapControlsLocationButton = (moduleSlug: ModuleSlug) => {
     if (
       locationType !== 'location' ||
       animateToUserRef.current === false ||
-      !address
+      !address?.coordinates
     ) {
       return
     }
