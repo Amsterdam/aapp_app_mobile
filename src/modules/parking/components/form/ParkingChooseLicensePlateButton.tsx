@@ -40,7 +40,7 @@ export const ParkingChooseLicensePlateButton = () => {
         validate: newVehicle => {
           if (activeParkingSessions?.length) {
             return (
-              activeParkingSessions?.some(
+              !activeParkingSessions?.some(
                 session => session.vehicle_id === newVehicle?.vehicle_id,
               ) || 'Dit kenteken is al actief'
             )
