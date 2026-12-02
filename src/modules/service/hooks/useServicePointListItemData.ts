@@ -12,8 +12,9 @@ import {getFormattedDistanceToPoint} from '@/utils/transform/getFormattedDistanc
 export const useServicePointListItemData = (
   servicePoint: ServicePointFeature,
   listProperty: ServiceMapResponse['list_property'],
+  moduleSlug: ModuleSlug,
 ) => {
-  const {address} = useSelectedAddress(ModuleSlug.service)
+  const {address} = useSelectedAddress(moduleSlug)
 
   const distanceToPoint = useMemo(
     () =>

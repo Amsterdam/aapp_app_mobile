@@ -4,6 +4,7 @@ import {Column} from '@/components/ui/layout/Column'
 import {Row} from '@/components/ui/layout/Row'
 import {Paragraph} from '@/components/ui/text/Paragraph'
 import {Title} from '@/components/ui/text/Title'
+import {ModuleSlug} from '@/modules/generated/slugs.generated'
 import {ServicePointCustomIcon} from '@/modules/service/components/ServicePointCustomIcon'
 import type {
   ServiceMapResponse,
@@ -15,6 +16,7 @@ import {useServicePointListItemData} from '@/modules/service/hooks/useServicePoi
 type Props = {
   icon?: ServiceMapResponseIcon
   listProperty: ServiceMapResponse['list_property']
+  moduleSlug: ModuleSlug
   onPress: (servicePointId: ServicePointFeature['id']) => void
   servicePoint: ServicePointFeature
 }
@@ -24,9 +26,10 @@ export const ServicePointListItem = ({
   servicePoint,
   onPress,
   icon,
+  moduleSlug,
 }: Props) => {
   const {accessibilityLabel, listPropertyValue, distanceToPoint} =
-    useServicePointListItemData(servicePoint, listProperty)
+    useServicePointListItemData(servicePoint, listProperty, moduleSlug)
 
   return (
     <Box insetHorizontal="md">

@@ -159,6 +159,7 @@ export const ServicePointList = ({
               : undefined
           }
           listProperty={service.list_property}
+          moduleSlug={moduleSlug}
           onPress={onMapElementPress}
           servicePoint={servicePoint}
         />

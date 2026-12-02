@@ -1,4 +1,4 @@
-import {useCallback} from 'react'
+import {useCallback, useEffect, useRef} from 'react'
 import {useMap} from '@/components/features/map/hooks/useMap'
 import type {IconProps} from '@/components/ui/media/Icon'
 import {usePermission} from '@/hooks/permissions/usePermission'
@@ -27,6 +27,7 @@ const getIconLocation = (
 export const useMapControlsLocationButton = (moduleSlug: ModuleSlug) => {
   const {locationType, isFetching, address} = useSelectedAddress(moduleSlug)
   const setLocationType = useSetLocationType(moduleSlug)
+  const animateToUserRef = useRef(false)
 
   const {map} = useMap()
   const {requestPermission: requestLocationPermission} = usePermission(
@@ -66,6 +67,7 @@ export const useMapControlsLocationButton = (moduleSlug: ModuleSlug) => {
     }
 
     setLocationType('location')
+    animateToUserRef.current = true
   }, [
     address,
     isSetLocation,
@@ -75,6 +77,28 @@ export const useMapControlsLocationButton = (moduleSlug: ModuleSlug) => {
     requestLocationPermission,
     setLocationType,
   ])
+
+  useEffect(() => {
+    // This effect is responsible for immediately animating to the user's location when the button is pressed and locationType first switches to 'location'.
+    if (
+      locationType !== 'location' ||
+      animateToUserRef.current === false ||
+      !address
+    ) {
+      return
+    }
+
+    map?.animateToRegion(
+      {
+        latitude: address.coordinates!.lat,
+        longitude: address.coordinates!.lon,
+        latitudeDelta: 0.01,
+        longitudeDelta: 0.01,
+      },
+      500,
+    )
+    animateToUserRef.current = false
+  }, [address, locationType, map])
 
   const icon = getIconLocation(isSetLocation, isFetching)
 

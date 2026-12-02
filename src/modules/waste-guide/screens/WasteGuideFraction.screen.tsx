@@ -1,9 +1,11 @@
+import {useIsFocused} from '@react-navigation/native'
 import {useEffect, useLayoutEffect} from 'react'
 import {NavigationProps} from '@/app/navigation/types'
 import {Screen} from '@/components/features/screen/Screen'
 import {Box} from '@/components/ui/containers/Box'
 import {PleaseWait} from '@/components/ui/feedback/PleaseWait'
 import {Column} from '@/components/ui/layout/Column'
+import {ModuleSlug} from '@/modules/generated/slugs.generated'
 import {Survey} from '@/modules/survey/exports/Survey'
 import {Fraction} from '@/modules/waste-guide/components/Fraction'
 import {useGetWasteGuide} from '@/modules/waste-guide/hooks/useGetWasteGuide'
@@ -13,31 +15,32 @@ type Props = NavigationProps<WasteGuideRouteName.wasteGuideFraction>
 
 export const WasteGuideFractionScreen = ({navigation, route}: Props) => {
   const {fractionCode} = route.params
+  const isFocused = useIsFocused()
   const {wasteGuide, hasValidAddress, isLoading} = useGetWasteGuide()
-
-  useEffect(() => {
-    if (!hasValidAddress) {
-      navigation.replace(WasteGuideRouteName.wasteGuide)
-    }
-  }, [hasValidAddress, navigation])
 
   const fraction = wasteGuide?.waste_types.find(
     wasteType => wasteType.code.toLowerCase() === fractionCode.toLowerCase(),
   )
 
-  useLayoutEffect(() => {
-    if (isLoading) {
-      return
+  useEffect(() => {
+    if (isFocused && !isLoading && (!fraction || !hasValidAddress)) {
+      if (navigation.getState().routes.length === 1) {
+        // If arriving from deeplink we navigate to the root of the Stack
+        navigation.replace(ModuleSlug['waste-guide'])
+      } else {
+        // Pop to the root of the stack is no valid address or fraction while while navigating through module.
+        navigation.popToTop()
+      }
     }
+  }, [hasValidAddress, fraction, navigation, isLoading, isFocused])
 
-    if (!fraction) {
-      navigation.replace(WasteGuideRouteName.wasteGuide)
-    } else {
+  useLayoutEffect(() => {
+    if (fraction) {
       navigation.setOptions({
         headerTitle: fraction.label,
       })
     }
-  }, [fraction, isLoading, navigation])
+  }, [fraction, navigation])
 
   if (isLoading) {
     return <PleaseWait testID="WasteGuideFractionScreenPleaseWait" />

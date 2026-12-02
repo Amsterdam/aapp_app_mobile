@@ -45,7 +45,7 @@ export const ServicePointMap = ({
   } = useServiceQuery(serviceId || skipToken)
   const {
     data: {lineStrings, polygons, points},
-  } = useGetMapData(service, serviceId, onMapElementPress)
+  } = useGetMapData(service, serviceId, onMapElementPress, moduleSlug)
 
   const {icons_to_include, data} = service || {}
 
@@ -134,7 +134,7 @@ export const ServicePointMap = ({
             : HIGH_DATA_COUNT_CLUSTER_OPTIONS
         }
         data={points}
-        mapIdentifier={`${ModuleSlug.service}.${serviceId}`}
+        mapIdentifier={`${moduleSlug}.${serviceId}`}
         region={region}
         shouldGroup
       />
