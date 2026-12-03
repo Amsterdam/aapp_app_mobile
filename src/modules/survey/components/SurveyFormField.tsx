@@ -11,7 +11,7 @@ import {
 } from '@/modules/survey/constants'
 import {QuestionType, type Question} from '@/modules/survey/types'
 
-const REQUIRED_MESSAGE = 'Dit veld is verplicht'
+const REQUIRED_MESSAGE = 'Dit verplichte veld is niet ingevuld'
 
 export type SurveyFormFieldProps = {
   index: number
