@@ -5,7 +5,7 @@ import {MapBase} from '@/components/features/map/MapBase'
 import type {Theme} from '@/themes/themes'
 import {useThemable} from '@/themes/useThemable'
 
-type MiniMapProps = Pick<
+type Props = Pick<
   ComponentProps<typeof MapBase>,
   'moduleSlug' | 'initialRegion' | 'focusType' | 'onRegionChangeComplete'
 > & {
@@ -32,7 +32,7 @@ const getInteractiveConfig: (
 export const InlineMap = ({
   isInteractive = false,
   ...mapProps
-}: PropsWithChildren<MiniMapProps>) => {
+}: PropsWithChildren<Props>) => {
   const styles = useThemable(createStyles)
 
   return (

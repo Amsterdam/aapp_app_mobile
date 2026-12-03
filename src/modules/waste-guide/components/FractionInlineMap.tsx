@@ -74,7 +74,6 @@ export const FractionInlineMap = (fraction: WasteType) => {
         accessibilityLabel="Kaart met inleverplekken in de buurt"
         accessibilityRole="link"
         disabled={isLoading}
-
         onPress={() =>
           navigation.navigate(WasteGuideRouteName.wasteGuideFractionMap, {
             id: service_map_id,

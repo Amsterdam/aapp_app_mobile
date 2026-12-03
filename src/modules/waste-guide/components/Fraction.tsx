@@ -1,4 +1,3 @@
-import {MapFiltersProvider} from '@/components/features/map/providers/MapFilters.provider'
 import {ExternalLinkButton} from '@/components/ui/buttons/ExternalLinkButton'
 import {AlertWarning} from '@/components/ui/feedback/alert/AlertWarning'
 import {Column} from '@/components/ui/layout/Column'
@@ -125,9 +124,7 @@ export const Fraction = ({fraction, testID}: Props) => {
           {!!fraction.service_map_id && (
             <Column gutter="md">
               <FractionMapNavigationButton {...fraction} />
-              <MapFiltersProvider>
-                <FractionInlineMap {...fraction} />
-              </MapFiltersProvider>
+              <FractionInlineMap {...fraction} />
             </Column>
           )}
         </Column>
