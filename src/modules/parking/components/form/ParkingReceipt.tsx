@@ -46,14 +46,7 @@ export const ParkingReceipt = () => {
     startTime: Dayjs
   }>()
 
-  const {
-    endTime,
-    originalEndTime,
-    licensePlate,
-    parking_machine,
-    ps_right_id,
-    startTime,
-  } = watch()
+  const {endTime, originalEndTime, parking_machine, startTime} = watch()
 
   const {isEndTimeBeforeOriginal, calculatedEndTime, calculatedStartTime} =
     getDateForCostCalculation({
@@ -80,8 +73,6 @@ export const ParkingReceipt = () => {
           end_date_time: calculatedEndTime?.toJSON(),
           parking_machine,
           start_date_time: calculatedStartTime?.toJSON(),
-          vehicle_id: licensePlate?.vehicle_id ?? '111111',
-          ps_right_id,
         }
       : skipToken,
   )
@@ -119,6 +110,7 @@ export const ParkingReceipt = () => {
     accountDetails,
     startTime,
     endTime,
+    data?.calculated_time,
     originalEndTime,
     parking_machine,
     cost,

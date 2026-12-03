@@ -10,6 +10,7 @@ export const useGetRemainingBalance = (
   parkingAccount: ParkingAccountDetails | undefined,
   startTime?: Dayjs,
   endTime?: Dayjs,
+  calculatedTime?: number,
   originalEndTime?: Dayjs,
   parkingMachineId?: string,
   cost?: number,
@@ -28,6 +29,7 @@ export const useGetRemainingBalance = (
           currentPermit.time_balance,
           startTime,
           endTime,
+          undefined,
           parkingMachine,
           currentPermit.can_select_zone,
         ) ?? 0) -
@@ -35,6 +37,7 @@ export const useGetRemainingBalance = (
           0,
           startTime,
           originalEndTime,
+          undefined,
           parkingMachine,
           currentPermit.can_select_zone,
         ) ?? 0)
@@ -44,11 +47,13 @@ export const useGetRemainingBalance = (
         currentPermit.time_balance,
         startTime,
         endTime,
+        calculatedTime,
         parkingMachine,
         currentPermit.can_select_zone,
       )
     }
   }, [
+    calculatedTime,
     currentPermit.can_select_zone,
     currentPermit.time_balance,
     endTime,

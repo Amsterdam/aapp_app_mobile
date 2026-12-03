@@ -22,19 +22,47 @@ describe('getRemainingTimeBalance', () => {
 
   it('returns undefined if timeBalance is undefined', () => {
     expect(
-      getRemainingTimeBalance(undefined, dayjs(), dayjs(), paymentZone, true),
+      getRemainingTimeBalance(
+        undefined,
+        dayjs(),
+        dayjs(),
+        undefined,
+        paymentZone,
+        true,
+      ),
     ).toBeUndefined()
   })
 
   it('returns timeBalance if startTime or endTime or paymentZone is missing', () => {
     expect(
-      getRemainingTimeBalance(1000, undefined, dayjs(), paymentZone, true),
+      getRemainingTimeBalance(
+        1000,
+        undefined,
+        dayjs(),
+        undefined,
+        paymentZone,
+        true,
+      ),
     ).toBe(1000)
     expect(
-      getRemainingTimeBalance(1000, dayjs(), undefined, paymentZone, true),
+      getRemainingTimeBalance(
+        1000,
+        dayjs(),
+        undefined,
+        undefined,
+        paymentZone,
+        true,
+      ),
     ).toBe(1000)
     expect(
-      getRemainingTimeBalance(1000, dayjs(), dayjs(), undefined, true),
+      getRemainingTimeBalance(
+        1000,
+        dayjs(),
+        dayjs(),
+        undefined,
+        undefined,
+        true,
+      ),
     ).toBe(1000)
   })
 
@@ -43,9 +71,9 @@ describe('getRemainingTimeBalance', () => {
     const end = dayjs('2023-10-30T12:00:00')
 
     // 2 hours = 7200 seconds
-    expect(getRemainingTimeBalance(10000, start, end, paymentZone, true)).toBe(
-      10000 - 7200,
-    )
+    expect(
+      getRemainingTimeBalance(10000, start, end, undefined, paymentZone, true),
+    ).toBe(10000 - 7200)
   })
 
   it('clamps session start to allowed start', () => {
@@ -53,9 +81,9 @@ describe('getRemainingTimeBalance', () => {
     const end = dayjs('2023-10-30T10:00:00')
 
     // Only 1 hour (09:00-10:00) is allowed
-    expect(getRemainingTimeBalance(10000, start, end, paymentZone, true)).toBe(
-      10000 - 3600,
-    )
+    expect(
+      getRemainingTimeBalance(10000, start, end, undefined, paymentZone, true),
+    ).toBe(10000 - 3600)
   })
 
   it('clamps session end to allowed end', () => {
@@ -63,27 +91,27 @@ describe('getRemainingTimeBalance', () => {
     const end = dayjs('2023-10-30T18:00:00') // after allowed end
 
     // Only 1 hour (16:00-17:00) is allowed
-    expect(getRemainingTimeBalance(10000, start, end, paymentZone, true)).toBe(
-      10000 - 3600,
-    )
+    expect(
+      getRemainingTimeBalance(10000, start, end, undefined, paymentZone, true),
+    ).toBe(10000 - 3600)
   })
 
   it('returns timeBalance if session is completely outside allowed hours', () => {
     const start = dayjs('2023-10-30T07:00:00')
     const end = dayjs('2023-10-30T08:00:00')
 
-    expect(getRemainingTimeBalance(10000, start, end, paymentZone, true)).toBe(
-      10000,
-    )
+    expect(
+      getRemainingTimeBalance(10000, start, end, undefined, paymentZone, true),
+    ).toBe(10000)
   })
 
   it('returns correct remaining time for different weekday', () => {
     const start = dayjs('2023-10-31T09:00:00') // Tuesday
     const end = dayjs('2023-10-31T11:00:00')
 
-    expect(getRemainingTimeBalance(10000, start, end, paymentZone, true)).toBe(
-      10000 - 7200,
-    )
+    expect(
+      getRemainingTimeBalance(10000, start, end, undefined, paymentZone, true),
+    ).toBe(10000 - 7200)
   })
 
   it('returns undefined if no PaymentZoneDay for the weekday', () => {
@@ -91,7 +119,7 @@ describe('getRemainingTimeBalance', () => {
     const end = dayjs('2023-11-01T12:00:00')
 
     expect(
-      getRemainingTimeBalance(10000, start, end, paymentZone, true),
+      getRemainingTimeBalance(10000, start, end, undefined, paymentZone, true),
     ).toBeUndefined()
   })
 
@@ -100,8 +128,8 @@ describe('getRemainingTimeBalance', () => {
     const end = dayjs('2023-10-30T12:00:00')
 
     // 2 hours = 7200 seconds
-    expect(getRemainingTimeBalance(10000, start, end, undefined, false)).toBe(
-      10000 - 7200,
-    )
+    expect(
+      getRemainingTimeBalance(10000, start, end, undefined, undefined, false),
+    ).toBe(10000 - 7200)
   })
 })

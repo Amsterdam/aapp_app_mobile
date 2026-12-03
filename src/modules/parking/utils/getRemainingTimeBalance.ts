@@ -7,6 +7,7 @@ export const getRemainingTimeBalance = (
   timeBalance: number | undefined,
   startTime: Dayjs | undefined,
   endTime: Dayjs | undefined,
+  calculatedTime: number | undefined,
   paymentZone: PaymentZone | undefined,
   canSelectZone: boolean = true,
 ) => {
@@ -16,7 +17,9 @@ export const getRemainingTimeBalance = (
     return
   }
 
-  if (startTime && endTime && paymentZone) {
+  if (calculatedTime !== undefined) {
+    remainingTimeBalance = timeBalance - calculatedTime
+  } else if (startTime && endTime && paymentZone) {
     // Get the weekday number for the start time
     const weekday = startTime.day()
     // Find the PaymentZoneDay for this weekday

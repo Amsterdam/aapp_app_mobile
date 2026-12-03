@@ -305,6 +305,7 @@ export enum ParkingOrderType {
 export type ParkingTransactionsEndpointResponse = Paginated<ParkingTransaction>
 
 export type ParkingSessionReceiptEndpointResponse = {
+  calculated_time: number
   costs: {
     currency: string
     value: number
@@ -314,17 +315,15 @@ export type ParkingSessionReceiptEndpointResponse = {
     value: number
   }
   parking_time: number
-  remaining_time: number
 }
 
 export type ParkingSessionReceiptEndpointRequestParams = {
   end_date_time: string
   parking_machine?: string
-  ps_right_id?: number
   report_code: string
   start_date_time: string
-  vehicle_id: string
 }
+
 export type ParkingStartSessionEndpointRequestParams = {
   locale?: string
   parking_session: {
