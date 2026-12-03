@@ -36,12 +36,19 @@ import {sortByDistanceToAddress} from '@/utils/sort/sortByDistanceToAddress'
 
 type Props = {
   id: Service['id']
+  moduleSlug: ModuleSlug
   onMapElementPress: (id: ServicePointFeature['id']) => void
 }
 
-export const ServicePointList = ({id: serviceId, onMapElementPress}: Props) => {
+export const ServicePointList = ({
+  id: serviceId,
+  onMapElementPress,
+  moduleSlug,
+}: Props) => {
   const insets = useSafeAreaInsets()
   const styles = useThemable(createStyles(insets))
+  const {address} = useSelectedAddress(moduleSlug)
+
   const {
     data: service,
     isLoading,
@@ -67,8 +74,6 @@ export const ServicePointList = ({id: serviceId, onMapElementPress}: Props) => {
     features: pointFeatures,
     conditionType: layers?.length ? ConditionType.or : ConditionType.and,
   })
-
-  const {address} = useSelectedAddress(ModuleSlug.service)
 
   const servicePointsByDistance = useMemo(() => {
     if (!filteredFeatures?.length) {
@@ -133,7 +138,7 @@ export const ServicePointList = ({id: serviceId, onMapElementPress}: Props) => {
           <Box insetHorizontal="md">
             <Column gutter="lg">
               <AddressSwitch
-                moduleSlug={ModuleSlug.service}
+                moduleSlug={moduleSlug}
                 testID="ServicePointListAddressSwitch"
               />
 
@@ -154,6 +159,7 @@ export const ServicePointList = ({id: serviceId, onMapElementPress}: Props) => {
               : undefined
           }
           listProperty={service.list_property}
+          moduleSlug={moduleSlug}
           onPress={onMapElementPress}
           servicePoint={servicePoint}
         />

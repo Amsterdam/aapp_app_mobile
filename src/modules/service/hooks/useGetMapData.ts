@@ -19,6 +19,7 @@ export const useGetMapData = (
   service: ServiceMapResponse | undefined,
   serviceId: Service['id'],
   onMapElementPress: (id: Feature['id']) => void,
+  moduleSlug: ModuleSlug,
 ) => {
   const {data: geojson, icons_to_include: icons} = service || {}
   const selectedServicePointId = useSelector(state =>
@@ -26,7 +27,7 @@ export const useGetMapData = (
   )
 
   useSetMapSelection(
-    `${ModuleSlug.service}.${serviceId}`,
+    `${moduleSlug}.${serviceId}`,
     selectedServicePointId,
     ServiceMapBottomSheetVariant.servicePointDetails,
   )

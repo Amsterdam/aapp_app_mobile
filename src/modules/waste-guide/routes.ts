@@ -1,3 +1,4 @@
+import type {Service} from '@/modules/service/exports/types'
 import {type FractionCode} from '@/modules/waste-guide/types'
 
 export enum WasteGuideRouteName {
@@ -5,6 +6,7 @@ export enum WasteGuideRouteName {
   wasteGuideCalendar = 'WasteGuideCalendar',
   wasteGuideFeedback = 'WasteGuideFeedback',
   wasteGuideFraction = 'WasteGuideFraction',
+  wasteGuideFractionMap = 'WasteGuideFractionMap',
   wasteGuideRecyclePointMap = 'WasteGuideRecyclePointMap',
   wasteGuideRecyclePoints = 'WasteGuideRecyclePoints',
 }
@@ -18,4 +20,8 @@ export type ModuleStackParams = {
   }
   [WasteGuideRouteName.wasteGuideRecyclePoints]: undefined
   [WasteGuideRouteName.wasteGuideRecyclePointMap]: undefined
+  [WasteGuideRouteName.wasteGuideFractionMap]: {
+    id: Service['id']
+    title: string
+  }
 }

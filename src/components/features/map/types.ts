@@ -12,6 +12,11 @@ export enum ControlVariant {
 
 export enum MapFocus {
   /**
+   * When selected, the address (defined by locationType) is retrieved, as associated with the provided module.
+   * The address is passed as `initialRegion` to the map.
+   */
+  address = 'address',
+  /**
    * Focus on general overview of Amsterdam city centre.
    */
   amsterdam = 'amsterdam',

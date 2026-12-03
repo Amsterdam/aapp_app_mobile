@@ -10,6 +10,7 @@ import {WasteGuideFeedbackScreen} from '@/modules/waste-guide/screens/WasteGuide
 import {WasteGuideFractionScreen} from '@/modules/waste-guide/screens/WasteGuideFraction.screen'
 import {WasteGuideRecyclePointMapScreen} from '@/modules/waste-guide/screens/WasteGuideRecyclePointMap.screen'
 import {WasteGuideRecyclePointsScreen} from '@/modules/waste-guide/screens/WasteGuideRecyclePoints.screen'
+import {WasteGuideFractionMapScreen} from '@/modules/waste-guide/screens/WatseGuideFractionMap.screen'
 
 export const screenConfig: StackNavigationRoutes<
   ModuleStackParams,
@@ -55,6 +56,13 @@ export const screenConfig: StackNavigationRoutes<
     options: {
       headerShown: false,
       headerTitle: 'Recyclepunt',
+    },
+  },
+  [WasteGuideRouteName.wasteGuideFractionMap]: {
+    component: WasteGuideFractionMapScreen,
+    name: WasteGuideRouteName.wasteGuideFractionMap,
+    options: {
+      headerShown: false,
     },
   },
 }
