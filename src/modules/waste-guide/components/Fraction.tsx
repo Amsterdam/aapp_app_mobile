@@ -4,6 +4,7 @@ import {Column} from '@/components/ui/layout/Column'
 import type {TestProps} from '@/components/ui/types'
 import {FractionButtonSection} from '@/modules/waste-guide/components/FractionButtonSection'
 import {FractionContent} from '@/modules/waste-guide/components/FractionContent'
+import {FractionInlineMap} from '@/modules/waste-guide/components/FractionInlineMap'
 import {FractionMapNavigationButton} from '@/modules/waste-guide/components/FractionMapNavigationButton'
 import {FractionSection} from '@/modules/waste-guide/components/FractionSection'
 import {NavigationButtonToWasteCalendar} from '@/modules/waste-guide/components/NavigationButtonToWasteCalendar'
@@ -121,7 +122,10 @@ export const Fraction = ({fraction, testID}: Props) => {
             url={containerMapUrl}
           />
           {!!fraction.service_map_id && (
-            <FractionMapNavigationButton {...fraction} />
+            <Column gutter="md">
+              <FractionMapNavigationButton {...fraction} />
+              <FractionInlineMap {...fraction} />
+            </Column>
           )}
         </Column>
 
