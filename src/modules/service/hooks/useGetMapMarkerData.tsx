@@ -4,9 +4,7 @@ import {
   useGetFilteredFeatures,
 } from '@/components/features/map/hooks/useGetFilteredFeatures'
 import {useMapFilters} from '@/components/features/map/hooks/useMapFilters'
-import {MapMarkerVariant} from '@/components/features/map/marker/MapMarkerVariants'
-import type {MarkerProperties} from '@/components/features/map/types'
-import {ServicePointCustomMarker} from '@/modules/service/components/ServicePointCustomMarker'
+import {convertPointToCustomPointFeature} from '@/components/features/map/utils/convertPointToCustomFeature'
 import type {
   ServicePointFeature,
   ServiceMapResponse,
@@ -26,23 +24,13 @@ export const useGetMapMarkerData = (
 
   return useMemo(
     () =>
-      filteredFeatures?.map(({id, properties, ...feature}, index) => {
-        const {aapp_icon_type, ...restProperties} = properties
-        const iconProps =
-          aapp_icon_type && icons
-            ? {Icon: <ServicePointCustomMarker icon={icons[aapp_icon_type]} />}
-            : {variant: MapMarkerVariant.pin}
-
-        return {
-          ...feature,
-          properties: {
-            id: id || `${restProperties.aapp_title}-${index}`,
-            ...restProperties,
-            ...iconProps,
-            onMarkerPress: () => onMarkerPress(id),
-          } satisfies MarkerProperties,
-        }
-      }),
+      filteredFeatures?.map(
+        convertPointToCustomPointFeature(
+          icons,
+          'ServicePointCustomMarker',
+          onMarkerPress,
+        ),
+      ),
     [filteredFeatures, onMarkerPress, icons],
   )
 }

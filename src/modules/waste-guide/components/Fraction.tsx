@@ -1,11 +1,12 @@
+import {MapFiltersProvider} from '@/components/features/map/providers/MapFilters.provider'
 import {ExternalLinkButton} from '@/components/ui/buttons/ExternalLinkButton'
 import {AlertWarning} from '@/components/ui/feedback/alert/AlertWarning'
 import {Column} from '@/components/ui/layout/Column'
 import type {TestProps} from '@/components/ui/types'
 import {FractionButtonSection} from '@/modules/waste-guide/components/FractionButtonSection'
 import {FractionContent} from '@/modules/waste-guide/components/FractionContent'
+import {FractionInlineMap} from '@/modules/waste-guide/components/FractionInlineMap'
 import {FractionMapNavigationButton} from '@/modules/waste-guide/components/FractionMapNavigationButton'
-import {FractionMiniMap} from '@/modules/waste-guide/components/FractionMiniMap'
 import {FractionSection} from '@/modules/waste-guide/components/FractionSection'
 import {NavigationButtonToWasteCalendar} from '@/modules/waste-guide/components/NavigationButtonToWasteCalendar'
 import {WasteCardButton} from '@/modules/waste-guide/components/waste-card/WasteCardButton'
@@ -124,7 +125,9 @@ export const Fraction = ({fraction, testID}: Props) => {
           {!!fraction.service_map_id && (
             <Column gutter="md">
               <FractionMapNavigationButton {...fraction} />
-              <FractionMiniMap {...fraction} />
+              <MapFiltersProvider>
+                <FractionInlineMap {...fraction} />
+              </MapFiltersProvider>
             </Column>
           )}
         </Column>

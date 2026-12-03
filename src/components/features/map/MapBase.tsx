@@ -152,50 +152,6 @@ export const MapBase = ({
   )
 }
 
-type MiniMapProps = Pick<
-  Props,
-  'moduleSlug' | 'initialRegion' | 'focusType'
-> & {
-  isError?: boolean
-  /**
-   * @default false
-   */
-  isInteractive?: boolean
-  isLoading: boolean
-}
-
-const getInteractiveConfig: (
-  isInteractive?: boolean,
-) => Partial<MapViewProps> = isInteractive => ({
-  zoomEnabled: isInteractive,
-  pitchEnabled: isInteractive,
-  rotateEnabled: isInteractive,
-  scrollEnabled: isInteractive,
-  zoomTapEnabled: isInteractive,
-  poiClickEnabled: isInteractive,
-  scrollDuringRotateOrZoomEnabled: isInteractive,
-})
-
-export const MiniMapBase = ({
-  isInteractive = false,
-  ...mapProps
-}: PropsWithChildren<MiniMapProps>) => {
-  const styles = useThemable(createStyles)
-
-  return (
-    <MapBase
-      {...mapProps}
-      {...getInteractiveConfig(isInteractive)}
-      cacheEnabled
-      loadingEnabled
-      onTouchEnd={undefined}
-      style={styles.miniMap}
-      toolbarEnabled={false}
-      userLocationCalloutEnabled={false}
-    />
-  )
-}
-
 const createStyles = ({size}: Theme) =>
   StyleSheet.create({
     container: {
@@ -214,10 +170,5 @@ const createStyles = ({size}: Theme) =>
       position: 'absolute',
       paddingVertical: size.spacing.smd,
       zIndex: 1,
-    },
-
-    miniMap: {
-      width: '100%',
-      aspectRatio: 3 / 1,
     },
   })
