@@ -37,7 +37,16 @@ export const ParkingActivateLicensePlateButton = () => {
 
   const onSubmit = useCallback(
     ({licensePlate}: FieldValues) => {
-      if (activeParkingSessions?.[0].vehicle_id === licensePlate.vehicle_id) {
+      if (
+        activeParkingSessions?.some(
+          session => session.vehicle_id === licensePlate.vehicle_id,
+        )
+      ) {
+        setError('licensePlate', {
+          message: 'Dit kenteken is al actief',
+          type: 'value',
+        })
+
         return
       }
 
