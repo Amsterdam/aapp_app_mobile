@@ -82,7 +82,10 @@ export const LicensePlateFormSubmitButton = ({
       licensePlate => licensePlate.vehicle_id === vehicle_id,
     )
 
-    if (duplicateLicensePlate?.id && !prefilledLicensePlate) {
+    if (
+      duplicateLicensePlate?.id &&
+      prefilledLicensePlate?.id !== duplicateLicensePlate?.id
+    ) {
       setAlert({
         ...alerts.saveLicensePlateDuplicateWarning,
         navigateTo: {
