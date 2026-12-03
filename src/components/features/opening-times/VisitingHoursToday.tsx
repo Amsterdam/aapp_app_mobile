@@ -1,6 +1,7 @@
 import {Column} from '@/components/ui/layout/Column'
 import {Paragraph} from '@/components/ui/text/Paragraph'
 import {Phrase} from '@/components/ui/text/Phrase'
+import type {TestProps} from '@/components/ui/types'
 import type {VisitingHour, ExceptionDate} from '@/types/openingTimes'
 import {getNextOpening} from '@/utils/openingTimes/getNextOpening'
 import {getVisitingHoursTodayStatus} from '@/utils/openingTimes/getVisitingHoursTodayStatus'
@@ -8,11 +9,12 @@ import {getVisitingHoursTodayStatus} from '@/utils/openingTimes/getVisitingHours
 type Props = {
   visitingHours: VisitingHour[]
   visitingHoursExceptions: ExceptionDate[]
-}
+} & TestProps
 
 export const VisitingHoursToday = ({
   visitingHours,
   visitingHoursExceptions,
+  testID,
 }: Props) => {
   const {closingTime, status} = getVisitingHoursTodayStatus(
     visitingHours,
@@ -27,7 +29,7 @@ export const VisitingHoursToday = ({
         <Phrase
           color="negative"
           emphasis="strong"
-          testID="ContactVisitingHoursTodayClosedLabel">
+          testID={`${testID}ClosedLabel`}>
           Gesloten
         </Phrase>
         {!!next && (
@@ -44,7 +46,7 @@ export const VisitingHoursToday = ({
       <Phrase
         color="confirm"
         emphasis="strong"
-        testID="ContactVisitingHoursTodayOpenLabel">
+        testID={`${testID}OpenLabel`}>
         Open tot {closingTime} uur
       </Phrase>
       {status === 'open-exception' && (
