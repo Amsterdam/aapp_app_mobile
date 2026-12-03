@@ -1,18 +1,18 @@
-import {Button} from '@/components/ui/buttons/Button'
+import {useBottomSheet} from '@/components/features/bottom-sheet/hooks/useBottomSheet'
 import {PleaseWait} from '@/components/ui/feedback/PleaseWait'
 import {SomethingWentWrong} from '@/components/ui/feedback/SomethingWentWrong'
 import {Column} from '@/components/ui/layout/Column'
-import {List} from '@/components/ui/text/list/List'
+import {InlineLink} from '@/components/ui/text/InlineLink'
 import {Title} from '@/components/ui/text/Title'
-import {useNavigation} from '@/hooks/navigation/useNavigation'
+import {VisitingHours} from '@/modules/contact/components/city-offices/VisitingHours'
+import {VisitingHoursExceptions} from '@/modules/contact/components/city-offices/VisitingHoursExceptions'
+import {VisitingHoursToday} from '@/modules/contact/components/city-offices/VisitingHoursToday'
 import {WasteGuideRecyclePointTopTaskButton} from '@/modules/waste-guide/components/recyclepoints/WasteGuideRecyclePointTopTaskButton'
 import {useGetActiveRecyclePoint} from '@/modules/waste-guide/hooks/useGetActiveRecyclePoint'
-import {WasteGuideRouteName} from '@/modules/waste-guide/routes'
-import {getGroupedOpeningHours} from '@/utils/openingTimes/getGroupedOpeningHours'
 
 export const WasteGuideRecyclePoint = () => {
-  const {navigate} = useNavigation()
   const {activeRecyclePoint, isLoading} = useGetActiveRecyclePoint()
+  const {open: openBottomSheet} = useBottomSheet()
 
   if (isLoading) {
     return (
@@ -33,28 +33,27 @@ export const WasteGuideRecyclePoint = () => {
 
   return (
     <Column gutter="lg">
+      <Column gutter="sm">
+        <Title
+          level="h1"
+          text={`${activeRecyclePoint.name}${activeRecyclePoint.commercialWaste ? '' : ' (geen bedrijfsafval)'}`}
+        />
+        <InlineLink
+          onPress={() => openBottomSheet()}
+          testID="WasteGuideRecyclePointsContextSwitchButton"
+          variant="disclosure">
+          Kies een ander recyclepunt
+        </InlineLink>
+      </Column>
       <WasteGuideRecyclePointTopTaskButton recyclePoint={activeRecyclePoint} />
-      {openingHours.regular.length > 0 && (
-        <Column gutter="md">
-          <Title
-            level="h4"
-            testID="WasteGuideRecyclePointsOpeningHoursTitle"
-            text="Openingstijden"
-          />
-          <List
-            items={getGroupedOpeningHours(openingHours.regular)}
-            testID="WasteGuideRecyclePointsVisitingHoursList"
-          />
-        </Column>
-      )}
-      <Button
-        label="Bekijk op de kaart"
-        onPress={() => {
-          navigate(WasteGuideRouteName.wasteGuideRecyclePointMap)
-        }}
-        testID="WasteGuideRecyclePointsSeeMapButton"
-        variant="secondary"
+      <VisitingHoursToday
+        visitingHours={openingHours.regular}
+        visitingHoursExceptions={openingHours.exceptions}
       />
+      <VisitingHoursExceptions
+        visitingHoursExceptions={openingHours.exceptions}
+      />
+      <VisitingHours visitingHours={openingHours.regular} />
     </Column>
   )
 }

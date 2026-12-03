@@ -8,7 +8,7 @@ import {getGroupedOpeningHours} from '@/utils/openingTimes/getGroupedOpeningHour
 
 type Props = {
   visitingHours: VisitingHour[]
-  visitingHoursContent: CityOffice['visitingHoursContent']
+  visitingHoursContent?: CityOffice['visitingHoursContent']
 }
 
 export const VisitingHours = ({visitingHours, visitingHoursContent}: Props) => {
