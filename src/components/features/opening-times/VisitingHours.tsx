@@ -2,21 +2,26 @@ import {Column} from '@/components/ui/layout/Column'
 import {HtmlContent} from '@/components/ui/text/HtmlContent'
 import {List} from '@/components/ui/text/list/List'
 import {Title} from '@/components/ui/text/Title'
+import type {TestProps} from '@/components/ui/types'
 import type {CityOffice} from '@/modules/contact/types'
 import type {VisitingHour} from '@/types/openingTimes'
 import {getGroupedOpeningHours} from '@/utils/openingTimes/getGroupedOpeningHours'
 
 type Props = {
   visitingHours: VisitingHour[]
-  visitingHoursContent: CityOffice['visitingHoursContent']
-}
+  visitingHoursContent?: CityOffice['visitingHoursContent']
+} & TestProps
 
-export const VisitingHours = ({visitingHours, visitingHoursContent}: Props) => {
+export const VisitingHours = ({
+  visitingHours,
+  visitingHoursContent,
+  testID,
+}: Props) => {
   if (visitingHoursContent) {
     return (
       <HtmlContent
         content={visitingHoursContent}
-        testID="ContactVisitingHoursHtml"
+        testID={`${testID}Html`}
       />
     )
   }
@@ -27,12 +32,12 @@ export const VisitingHours = ({visitingHours, visitingHoursContent}: Props) => {
     <Column gutter="md">
       <Title
         level="h3"
-        testID="ContactVisitingHoursTitle"
+        testID={`${testID}Title`}
         text="Openingstijden"
       />
       <List
         items={items}
-        testID="ContactVisitingHoursGroupedList"
+        testID={`${testID}GroupedList`}
       />
     </Column>
   )
