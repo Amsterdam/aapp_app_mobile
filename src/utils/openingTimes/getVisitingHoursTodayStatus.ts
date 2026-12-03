@@ -32,8 +32,8 @@ const getTodayRegularOpeningAndClosing = (
   visitingHours: VisitingHour[],
   now = dayjs(),
 ): OpeningAndClosing | null => {
-  const today = now.day() === 0 ? 7 : now.day()
-  const regular = visitingHours.find(h => h.dayOfWeek === today)
+  const today = now.day()
+  const regular = visitingHours.find(h => h.dayOfWeek % 7 === today)
 
   if (regular) {
     return {opening: regular.opening, closing: regular.closing}

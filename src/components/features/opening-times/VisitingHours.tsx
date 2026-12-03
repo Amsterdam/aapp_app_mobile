@@ -26,6 +26,10 @@ export const VisitingHours = ({
     )
   }
 
+  if (!visitingHours || visitingHours.length === 0) {
+    return null
+  }
+
   const items = getGroupedOpeningHours(visitingHours)
 
   return (
