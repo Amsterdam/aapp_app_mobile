@@ -90,7 +90,7 @@ export const getNextOpening = (
     }
 
     // 2. Check regular hours, but only if no closed-all-day exception
-    const regular = visitingHours.find(h => h.dayOfWeek === check.day())
+    const regular = visitingHours.find(h => h.dayOfWeek % 7 === check.day())
 
     if (regular) {
       const result = checkAndReturnOpening(check, now, regular.opening)
