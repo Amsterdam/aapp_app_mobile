@@ -1,12 +1,13 @@
 import {useCallback} from 'react'
 import {useWindowDimensions} from 'react-native'
-import {useClusterer, type Supercluster} from 'react-native-clusterer'
+import type {Supercluster} from 'react-native-clusterer'
 import type {MapMarkerProps, Region} from 'react-native-maps'
 import {ClusterSwitch} from '@/components/features/map/clusters/ClusterSwitch'
 import {
   AMSTERDAM_REGION,
   DEFAULT_CLUSTER_OPTIONS,
 } from '@/components/features/map/constants'
+import {useClusteredPoints} from '@/components/features/map/hooks/useClusteredPoints'
 import {useFilterOutPointsOutsideNetherlands} from '@/components/features/map/hooks/useFilterOutPointsOutsideNetherlands'
 import type {MapIdentifier} from '@/components/features/map/MapSelectionContext'
 import type {
@@ -46,7 +47,7 @@ export const Clusterer = ({
   const dimensions = useWindowDimensions()
   const filteredData = useFilterOutPointsOutsideNetherlands(data)
 
-  const [points, supercluster] = useClusterer(
+  const [points, supercluster] = useClusteredPoints(
     filteredData,
     mapDimensions || dimensions,
     region,

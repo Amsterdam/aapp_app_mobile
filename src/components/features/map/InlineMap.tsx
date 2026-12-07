@@ -1,20 +1,30 @@
-import type {ComponentProps, PropsWithChildren} from 'react'
-import {StyleSheet} from 'react-native'
+import {useCallback, useState, type ComponentProps, type ReactNode} from 'react'
+import {
+  StyleSheet,
+  View,
+  type LayoutChangeEvent,
+  type LayoutRectangle,
+} from 'react-native'
 import type {MapViewProps} from 'react-native-maps'
 import {MapBase} from '@/components/features/map/MapBase'
 import type {Theme} from '@/themes/themes'
 import {useThemable} from '@/themes/useThemable'
 
+type MapDimensions = Pick<LayoutRectangle, 'height' | 'width'>
+
 type Props = Pick<
   ComponentProps<typeof MapBase>,
   'moduleSlug' | 'initialRegion' | 'focusType' | 'onRegionChangeComplete'
 > & {
-  isError?: boolean
+  children?: ReactNode | ((dimensions: MapDimensions) => ReactNode)
   /**
    * @default false
    */
   isInteractive?: boolean
-  isLoading: boolean
+  /**
+   * Reserves the preview's layout without mounting the native map.
+   */
+  isLoading?: boolean
 }
 
 const getInteractiveConfig: (
@@ -30,29 +40,52 @@ const getInteractiveConfig: (
 })
 
 export const InlineMap = ({
+  children,
   isInteractive = false,
+  isLoading = false,
   ...mapProps
-}: PropsWithChildren<Props>) => {
+}: Props) => {
   const styles = useThemable(createStyles)
+  const [mapDimensions, setMapDimensions] = useState<
+    MapDimensions | undefined
+  >()
+
+  const onLayout = useCallback(({nativeEvent: {layout}}: LayoutChangeEvent) => {
+    if (layout.width <= 0 || layout.height <= 0) {
+      return
+    }
+
+    setMapDimensions(previous =>
+      previous?.width === layout.width && previous.height === layout.height
+        ? previous
+        : {width: layout.width, height: layout.height},
+    )
+  }, [])
 
   return (
-    <MapBase
-      {...mapProps}
-      {...getInteractiveConfig(isInteractive)}
-      cacheEnabled
-      loadingEnabled
-      onTouchEnd={undefined}
-      style={styles.container}
-      toolbarEnabled={false}
-      userLocationCalloutEnabled={false}
-    />
+    <View
+      onLayout={onLayout}
+      style={styles.container}>
+      {!isLoading && (
+        <MapBase
+          {...mapProps}
+          {...getInteractiveConfig(isInteractive)}
+          cacheEnabled
+          onTouchEnd={undefined}
+          userLocationCalloutEnabled={false}>
+          {typeof children === 'function'
+            ? !!mapDimensions && children(mapDimensions)
+            : children}
+        </MapBase>
+      )}
+    </View>
   )
 }
 
-const createStyles = (_theme: Theme) =>
+const createStyles = ({media}: Theme) =>
   StyleSheet.create({
     container: {
       width: '100%',
-      aspectRatio: 3 / 1,
+      aspectRatio: media.aspectRatio.extraWide,
     },
   })

@@ -2,7 +2,10 @@ import {skipToken} from '@reduxjs/toolkit/query'
 import {useMemo, useState} from 'react'
 import type {Region} from 'react-native-maps'
 import {Clusterer} from '@/components/features/map/clusters/Clusterer'
-import {DEFAULT_CLUSTER_OPTIONS} from '@/components/features/map/constants'
+import {
+  AMSTERDAM_REGION,
+  DEFAULT_CLUSTER_OPTIONS,
+} from '@/components/features/map/constants'
 import {InlineMap} from '@/components/features/map/InlineMap'
 import {MapFocus} from '@/components/features/map/types'
 import {
@@ -21,9 +24,9 @@ import type {WasteType} from '@/modules/waste-guide/types'
 
 const DELTA = 0.003
 const CLUSTER_RADIUS = 10
+const CLUSTER_OPTIONS = {...DEFAULT_CLUSTER_OPTIONS, radius: CLUSTER_RADIUS}
 
-export const FractionInlineMap = (fraction: WasteType) => {
-  const {service_map_id, code, label} = fraction
+export const FractionInlineMap = ({service_map_id, code, label}: WasteType) => {
   const navigation = useNavigation()
   const {address, isFetching} = useSelectedAddress(ModuleSlug['waste-guide'])
   const [region, setRegion] = useState<Region | undefined>()
@@ -54,7 +57,10 @@ export const FractionInlineMap = (fraction: WasteType) => {
     }
 
     return data.features
-      .filter((f): f is ServicePointFeature => f.geometry.type === 'Point')
+      .filter(
+        (feature): feature is ServicePointFeature =>
+          feature.geometry.type === 'Point',
+      )
       .map(
         convertPointToCustomPointFeature(
           icons_to_include,
@@ -67,17 +73,17 @@ export const FractionInlineMap = (fraction: WasteType) => {
     return null
   }
 
+  const isInitialLoading = isLoading || (isFetching && !initialRegion)
+
   return (
-    <Skeleton isLoading={isLoading}>
+    <Skeleton isLoading={isInitialLoading}>
       <Pressable
-        accessibilityHint="Dubbeltik om de kaart met inleverplekken te bekijken"
-        accessibilityLabel="Kaart met inleverplekken in de buurt"
-        accessibilityRole="link"
-        disabled={isLoading}
+        accessible={false}
+        disabled={isInitialLoading}
         onPress={() =>
           navigation.navigate(WasteGuideRouteName.wasteGuideFractionMap, {
             id: service_map_id,
-            title: label,
+            title: `Inleverplek ${label?.toLowerCase()}`,
           })
         }
         pointerEvents="box-only"
@@ -85,18 +91,18 @@ export const FractionInlineMap = (fraction: WasteType) => {
         <InlineMap
           focusType={MapFocus.address}
           initialRegion={initialRegion}
-          isLoading={isLoading || isFetching}
+          isLoading={isInitialLoading}
           moduleSlug={ModuleSlug['waste-guide']}
           onRegionChangeComplete={setRegion}>
-          <Clusterer
-            clusterOptions={{
-              ...DEFAULT_CLUSTER_OPTIONS,
-              radius: CLUSTER_RADIUS,
-            }}
-            data={points}
-            mapIdentifier={`${ModuleSlug['waste-guide']}.${code}`}
-            region={region}
-          />
+          {mapDimensions => (
+            <Clusterer
+              clusterOptions={CLUSTER_OPTIONS}
+              data={points}
+              mapDimensions={mapDimensions}
+              mapIdentifier={`${ModuleSlug['waste-guide']}.${code}`}
+              region={region ?? initialRegion ?? AMSTERDAM_REGION}
+            />
+          )}
         </InlineMap>
       </Pressable>
     </Skeleton>
