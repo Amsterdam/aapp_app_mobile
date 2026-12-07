@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600">
+  <rect width="960" height="600" fill="#ece9e2"/>
+  <g fill="#d2e2cb">
+    <path d="M0 390 190 340 260 460 120 600H0Z"/>
+    <path d="m680 0 280 0v180l-170-30Z"/>
+    <path d="m720 390 150-20 90 110v120H790Z"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-width="12">
+    <path d="M-20 180 980 420M-20 420 980 180M170-20 420 620M620-20 780 620"/>
+    <path d="M0 80 960 310M0 520 960 290M40 0 280 600M820 0 560 600"/>
+  </g>
+  <g fill="none" stroke="#a8cddd" stroke-width="18">
+    <path d="M0 130C260 260 380 130 520 250S760 310 960 240"/>
+    <path d="M0 210C240 370 370 220 500 330S780 400 960 320"/>
+    <path d="M0 300C230 460 360 310 480 410S790 500 960 410"/>
+    <path d="M520 250C490 370 490 440 600 600"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-width="10">
+    <path d="m280 200 20 140m400-60 25 180m-275-90 100 25"/>
+  </g>
+  <rect x="320" y="26" width="320" height="52" rx="8" fill="#fff" fill-opacity=".95"/>
+  <text x="480" y="59" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#444">Static map placeholder</text>
+</svg>

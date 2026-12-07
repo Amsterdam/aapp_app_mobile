@@ -1,19 +1,19 @@
 import {createContext, type PropsWithChildren, useContext, useMemo} from 'react'
 
-export type AccessCodeStorybookParameters = {
+export type AccessCodeStorybookParameters = Partial<{
   addDigit: () => void
-  codeConfirmed?: number[]
-  codeEntered?: number[]
-  codeLength?: number
-  codeSet?: number[]
-  error?: null
-  iconName?: string
-  isEnrolled?: boolean
+  codeConfirmed: number[]
+  codeEntered: number[]
+  codeLength: number
+  codeSet: number[]
+  error: string
+  iconName: string
+  isEnrolled: boolean
   onAccessCodeEntered: () => void
   removeDigit: () => void
   resetError: () => void
-  useBiometrics?: boolean
-}
+  useBiometrics: boolean
+}>
 
 const initialState: AccessCodeStorybookParameters = {
   addDigit: () => undefined,

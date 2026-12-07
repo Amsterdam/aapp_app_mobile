@@ -15,31 +15,18 @@ import {AppInsightsProvider} from '@/providers/appinsights.provider'
 import {DeviceProvider} from '@/providers/device.provider'
 import {StoreProvider} from '@/providers/store.provider'
 import {baseColor} from '@/themes/tokens/base-color'
-import {
-  AccessCodeStorybookProvider,
-  type AccessCodeStorybookParameters,
-} from './mocks/access-code'
-import {
-  BottomSheetStorybookProvider,
-  type BottomSheetStorybookParameters,
-} from './mocks/bottom-sheet'
-import {
-  ParkingStorybookProvider,
-  type ParkingStorybookParameters,
-} from './mocks/parking'
+import {AccessCodeStorybookProvider} from './mocks/access-code'
+import {BottomSheetStorybookProvider} from './mocks/bottom-sheet'
+import {ParkingStorybookProvider} from './mocks/parking'
 import './preview.css'
+import {WasteGuideStorybookProvider} from './mocks/waste-guide'
 
 const MainDecorator = (Story: FC, context: StoryContext) => {
   const theme = context.globals.theme as 'dark' | 'light'
-  const accessCodeStoryBookParameters = context.parameters.accessCode as
-    | AccessCodeStorybookParameters
-    | undefined
-  const bottomSheetStorybookParameters = context.parameters.bottomSheet as
-    | BottomSheetStorybookParameters
-    | undefined
-  const parkingStorybookParameters = context.parameters.parking as
-    | ParkingStorybookParameters
-    | undefined
+  const accessCodeStoryBookParameters = context.parameters.accessCode
+  const bottomSheetStorybookParameters = context.parameters.bottomSheet
+  const parkingStorybookParameters = context.parameters.parking
+  const wasteGuideStorybookParameters = context.parameters.wasteGuide
 
   devLog(`TODO: process storybook ${theme} theme switching and inject into app. For example:
 
@@ -58,15 +45,18 @@ const MainDecorator = (Story: FC, context: StoryContext) => {
     <AccessCodeStorybookProvider parameters={accessCodeStoryBookParameters}>
       <BottomSheetStorybookProvider parameters={bottomSheetStorybookParameters}>
         <ParkingStorybookProvider parameters={parkingStorybookParameters}>
-          <AppInsightsProvider>
-            <NavigationContainer>
-              <StoreProvider>
-                <DeviceProvider>
-                  <Story />
-                </DeviceProvider>
-              </StoreProvider>
-            </NavigationContainer>
-          </AppInsightsProvider>
+          <WasteGuideStorybookProvider
+            parameters={wasteGuideStorybookParameters}>
+            <AppInsightsProvider>
+              <NavigationContainer>
+                <StoreProvider>
+                  <DeviceProvider>
+                    <Story />
+                  </DeviceProvider>
+                </StoreProvider>
+              </NavigationContainer>
+            </AppInsightsProvider>
+          </WasteGuideStorybookProvider>
         </ParkingStorybookProvider>
       </BottomSheetStorybookProvider>
     </AccessCodeStorybookProvider>
