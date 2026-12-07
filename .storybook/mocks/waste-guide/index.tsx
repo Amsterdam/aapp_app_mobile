@@ -1,8 +1,10 @@
 import {createContext, type PropsWithChildren, useContext} from 'react'
+import type {Address} from '@/modules/address/exports/types'
 import type {useGetWasteGuide as useGetWasteGuideOriginal} from '@/modules/waste-guide/hooks/useGetWasteGuide'
 import type {WasteGuideResponse} from '@/modules/waste-guide/types'
 
 export type WasteGuideStorybookParameters = Partial<{
+  address: Address
   data: WasteGuideResponse
   isError: boolean
   isLoading: boolean
@@ -24,14 +26,18 @@ export const WasteGuideStorybookProvider = ({
 export const useGetWasteGuide = (): ReturnType<
   typeof useGetWasteGuideOriginal
 > => {
-  const {isLoading = false, isError = false, data} =
-    useContext(WasteGuideStorybookContext) ?? {}
+  const {
+    isLoading = false,
+    isError = false,
+    data,
+    address,
+  } = useContext(WasteGuideStorybookContext) ?? {}
 
   return {
-    address: undefined,
+    address,
     error: undefined,
     getWasteGuideIsError: isError,
-    hasValidAddress: true,
+    hasValidAddress: !!address,
     isFetchingAddress: false,
     isFetchingWasteGuide: isLoading,
     isLoading,
