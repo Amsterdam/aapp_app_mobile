@@ -42,7 +42,7 @@ export const WasteGuideFractionScreen = ({navigation, route}: Props) => {
     }
   }, [fraction, navigation])
 
-  if (isLoading && (!fraction || !hasValidAddress)) {
+  if (isLoading) {
     return <PleaseWait testID="WasteGuideFractionScreenPleaseWait" />
   }
 
