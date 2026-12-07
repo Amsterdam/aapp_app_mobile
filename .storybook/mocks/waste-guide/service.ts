@@ -37,4 +37,5 @@ export const loadWasteGuideInlineMap = () => {
       },
     ]),
   )
+  return {}
 }
