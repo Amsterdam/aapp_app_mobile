@@ -1,3 +1,6 @@
+import {VisitingHours} from '@/components/features/opening-times/VisitingHours'
+import {VisitingHoursExceptions} from '@/components/features/opening-times/VisitingHoursExceptions'
+import {VisitingHoursToday} from '@/components/features/opening-times/VisitingHoursToday'
 import {ExternalLinkButton} from '@/components/ui/buttons/ExternalLinkButton'
 import {Box} from '@/components/ui/containers/Box'
 import {PleaseWait} from '@/components/ui/feedback/PleaseWait'
@@ -7,9 +10,6 @@ import {Paragraph} from '@/components/ui/text/Paragraph'
 import {Title} from '@/components/ui/text/Title'
 import {useSelector} from '@/hooks/redux/useSelector'
 import {NameAndAddress} from '@/modules/contact/components/city-offices/NameAndAddress'
-import {VisitingHours} from '@/modules/contact/components/city-offices/VisitingHours'
-import {VisitingHoursExceptions} from '@/modules/contact/components/city-offices/VisitingHoursExceptions'
-import {VisitingHoursToday} from '@/modules/contact/components/city-offices/VisitingHoursToday'
 import {useGetCityOfficesQuery} from '@/modules/contact/service'
 import {selectCityOffice} from '@/modules/contact/slice'
 
@@ -71,14 +71,17 @@ export const CityOffice = () => {
             title={title}
           />
           <VisitingHoursToday
+            testID="ContactVisitingHoursCard"
             visitingHours={visitingHours.regular}
             visitingHoursExceptions={visitingHours.exceptions}
           />
         </Column>
         <VisitingHoursExceptions
+          testID="ContactVisitingHoursCard"
           visitingHoursExceptions={visitingHours.exceptions}
         />
         <VisitingHours
+          testID="ContactVisitingHoursCard"
           visitingHours={visitingHours.regular}
           visitingHoursContent={visitingHoursContent}
         />

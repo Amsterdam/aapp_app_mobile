@@ -1,14 +1,14 @@
+import {VisitingHours} from '@/components/features/opening-times/VisitingHours'
+import {VisitingHoursExceptions} from '@/components/features/opening-times/VisitingHoursExceptions'
+import {VisitingHoursToday} from '@/components/features/opening-times/VisitingHoursToday'
 import {Button} from '@/components/ui/buttons/Button'
 import {PleaseWait} from '@/components/ui/feedback/PleaseWait'
 import {SomethingWentWrong} from '@/components/ui/feedback/SomethingWentWrong'
 import {Column} from '@/components/ui/layout/Column'
-import {List} from '@/components/ui/text/list/List'
-import {Title} from '@/components/ui/text/Title'
 import {useNavigation} from '@/hooks/navigation/useNavigation'
 import {WasteGuideRecyclePointTopTaskButton} from '@/modules/waste-guide/components/recyclepoints/WasteGuideRecyclePointTopTaskButton'
 import {useGetActiveRecyclePoint} from '@/modules/waste-guide/hooks/useGetActiveRecyclePoint'
 import {WasteGuideRouteName} from '@/modules/waste-guide/routes'
-import {getGroupedOpeningHours} from '@/utils/openingTimes/getGroupedOpeningHours'
 
 export const WasteGuideRecyclePoint = () => {
   const {navigate} = useNavigation()
@@ -33,20 +33,24 @@ export const WasteGuideRecyclePoint = () => {
 
   return (
     <Column gutter="lg">
-      <WasteGuideRecyclePointTopTaskButton recyclePoint={activeRecyclePoint} />
-      {openingHours.regular.length > 0 && (
-        <Column gutter="md">
-          <Title
-            level="h4"
-            testID="WasteGuideRecyclePointsOpeningHoursTitle"
-            text="Openingstijden"
-          />
-          <List
-            items={getGroupedOpeningHours(openingHours.regular)}
-            testID="WasteGuideRecyclePointsVisitingHoursList"
-          />
-        </Column>
-      )}
+      <Column gutter="md">
+        <WasteGuideRecyclePointTopTaskButton
+          recyclePoint={activeRecyclePoint}
+        />
+        <VisitingHoursToday
+          testID="WasteGuideRecyclePointsVisitingHoursCard"
+          visitingHours={openingHours.regular}
+          visitingHoursExceptions={openingHours.exceptions}
+        />
+      </Column>
+      <VisitingHoursExceptions
+        testID="WasteGuideRecyclePointsVisitingHoursCard"
+        visitingHoursExceptions={openingHours.exceptions}
+      />
+      <VisitingHours
+        testID="WasteGuideRecyclePointsVisitingHoursCard"
+        visitingHours={openingHours.regular}
+      />
       <Button
         label="Bekijk op de kaart"
         onPress={() => {
