@@ -28,6 +28,7 @@ import {
   useTrackEvents,
 } from '@/processes/logging/hooks/useTrackEvents'
 import {Permissions} from '@/types/permissions'
+import {filterPhoneNumber} from '@/utils/filterPhoneNumber'
 import {isObjectWithKeys} from '@/utils/isObjectWithKeys'
 import {SecureItemKey} from '@/utils/secureStorage'
 
@@ -133,7 +134,7 @@ export const ReportProblemWebViewScreen = ({navigation}: Props) => {
     (parsedData: {message?: string; type: string}) => {
       switch (parsedData.type) {
         case 'phone':
-          setValue('phone', parsedData.message ?? '')
+          setValue('phone', filterPhoneNumber(parsedData.message ?? ''))
           break
         case 'email':
           setValue('email', parsedData.message ?? '')
