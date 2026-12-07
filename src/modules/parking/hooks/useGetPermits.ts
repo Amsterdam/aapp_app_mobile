@@ -25,7 +25,8 @@ export const useGetPermits = (skip = false) => {
     }
 
     return filterPermits(fixPermitNames(data))
-  }, [data])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data, startedTimeStamp])
 
   useEffect(() => {
     if (permits?.length && !currentPermitReportCode) {
