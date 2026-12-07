@@ -24,12 +24,13 @@ export const WasteGuideStorybookProvider = ({
 export const useGetWasteGuide = (): ReturnType<
   typeof useGetWasteGuideOriginal
 > => {
-  const {isLoading = false, data} = useContext(WasteGuideStorybookContext) ?? {}
+  const {isLoading = false, isError = false, data} =
+    useContext(WasteGuideStorybookContext) ?? {}
 
   return {
     address: undefined,
     error: undefined,
-    getWasteGuideIsError: false,
+    getWasteGuideIsError: isError,
     hasValidAddress: true,
     isFetchingAddress: false,
     isFetchingWasteGuide: isLoading,
