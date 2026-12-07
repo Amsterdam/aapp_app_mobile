@@ -43,6 +43,7 @@ export const InlineMap = ({
   children,
   isInteractive = false,
   isLoading = false,
+  initialRegion,
   ...mapProps
 }: Props) => {
   const styles = useThemable(createStyles)
@@ -71,7 +72,9 @@ export const InlineMap = ({
           {...mapProps}
           {...getInteractiveConfig(isInteractive)}
           cacheEnabled
+          initialRegion={initialRegion}
           onTouchEnd={undefined}
+          region={initialRegion}
           userLocationCalloutEnabled={false}>
           {typeof children === 'function'
             ? !!mapDimensions && children(mapDimensions)

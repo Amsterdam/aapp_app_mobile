@@ -21,7 +21,7 @@ export const FractionMapNavigationButton = ({
       onPress={() =>
         navigation.navigate(WasteGuideRouteName.wasteGuideFractionMap, {
           id: service_map_id,
-          title: label,
+          title: `Inleverplek ${label?.toLowerCase()}`,
         })
       }
       testID={`WasteGuideFraction${code}MapNavigationButton`}
