@@ -255,6 +255,7 @@ export const ReportProblemWebViewScreen = ({navigation}: Props) => {
           nativeInputValueSetter.call(input, value);
           input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
           input.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+          input.dispatchEvent(new FocusEvent('focusout', {bubbles: true, composed: true}));
         }
       }
       ${storedPhone ? `preFillInputIfFound('input[type="tel"]', ${JSON.stringify(storedPhone)});` : ''}
