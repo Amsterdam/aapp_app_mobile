@@ -101,8 +101,16 @@ export const ScreenBase = ({route, ...props}: Props) => {
           testID={testID}>
           {!!customScreenHeader && CustomHeader}
           {stickyHeader}
-          {!!hasStickyAlert && <AlertTopOfScreen />}
-          {!!moduleAlertsSlug && <ModuleAlerts moduleSlug={moduleAlertsSlug} />}
+          {!!hasStickyAlert && (
+            <HideFromAccessibility hide={isContentHiddenFromAccessibility}>
+              <AlertTopOfScreen />
+            </HideFromAccessibility>
+          )}
+          {!!moduleAlertsSlug && (
+            <HideFromAccessibility hide={isContentHiddenFromAccessibility}>
+              <ModuleAlerts moduleSlug={moduleAlertsSlug} />
+            </HideFromAccessibility>
+          )}
           <HideFromAccessibility
             hide={isContentHiddenFromAccessibility}
             style={[styles.scrollViewContent, styles.scrollView]}>

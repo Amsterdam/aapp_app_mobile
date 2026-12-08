@@ -13,6 +13,14 @@ const informationAlert: ModuleAlert = {
   type: AlertVariant.information,
 }
 
+const informationWithUrlAlert: ModuleAlert = {
+  body: 'Gepland onderhoud vindt plaats op zondag tussen 02.00 en 04.00 uur.',
+  title: 'Tijdelijk onderhoud',
+  type: AlertVariant.information,
+  url: 'https://google.com',
+  urlLabel: 'Lees meer',
+}
+
 const warningAlert: ModuleAlert = {
   body: 'Door een storing is deze dienst tijdelijk niet beschikbaar.',
   title: 'Dienst tijdelijk niet beschikbaar',
@@ -83,4 +91,11 @@ export const WarningAlert: Story = {
     moduleSlug: ModuleSlug.parking,
   },
   render: renderAlerts([warningAlert]),
+}
+
+export const ModuleAlertWithUrl: Story = {
+  args: {
+    moduleSlug: ModuleSlug.parking,
+  },
+  render: renderAlerts([informationWithUrlAlert]),
 }

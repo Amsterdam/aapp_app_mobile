@@ -21,11 +21,11 @@ export const ModuleAlerts = ({moduleSlug}: Props) => {
 
   return (
     <Column>
-      {moduleAlerts.map((alert, index) => (
+      {moduleAlerts.map(alert => (
         <ModuleAlert
           alert={alert}
           dismissAlert={dismissAlert}
-          key={`moduleAlert-${index + 1}`}
+          key={alert.id}
         />
       ))}
     </Column>
@@ -40,11 +40,14 @@ type ModuleAlertProps = {
 const ModuleAlert = ({alert, dismissAlert}: ModuleAlertProps) => {
   const [isVisible, setIsVisible] = useState(true)
 
+  const {type, body, title, url, urlLabel: label} = alert
+
   const onPress = useCallback(() => {
     if (alert.type === AlertVariant.information) {
       // Never show again
       dismissAlert(alert)
     } else {
+      // Hide temporarily
       setIsVisible(false)
     }
   }, [alert, dismissAlert, setIsVisible])
@@ -59,8 +62,8 @@ const ModuleAlert = ({alert, dismissAlert}: ModuleAlertProps) => {
       accessibilityLabel={getAccessibleLabel({
         children: (
           <>
-            {alert.title}
-            {alert.body}
+            {title}
+            {body}
           </>
         ),
       })}
@@ -68,13 +71,14 @@ const ModuleAlert = ({alert, dismissAlert}: ModuleAlertProps) => {
       testID="ModuleAlertButton"
       variant="transparent">
       <AlertBase
+        externalLink={url && label ? {url, label} : undefined}
         hasCloseIcon
         hasIcon
         inset="md"
         testID="ModuleAlert"
-        text={alert.body}
-        title={alert.title}
-        variant={alert.type}
+        text={body}
+        title={title}
+        variant={type}
       />
     </Pressable>
   )
