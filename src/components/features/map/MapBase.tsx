@@ -23,9 +23,11 @@ import {AlertVariant} from '@/components/ui/feedback/alert/Alert.types'
 import {AlertInline} from '@/components/ui/feedback/alert/AlertInline'
 import {Column} from '@/components/ui/layout/Column'
 import {Row} from '@/components/ui/layout/Row'
+import {usePermission} from '@/hooks/permissions/usePermission'
 import type {ModuleSlug} from '@/modules/generated/slugs.generated'
 import type {Theme} from '@/themes/themes'
 import {useThemable} from '@/themes/useThemable'
+import {Permissions} from '@/types/permissions'
 
 type Props = PropsWithChildren<{
   FilterComponent?: ReactNode
@@ -73,6 +75,10 @@ export const MapBase = ({
       onRegionChangeComplete?.(regionData, details)
     },
     [onRegionChangeComplete],
+  )
+
+  const {hasPermission: hasLocationPermission} = usePermission(
+    Permissions.location,
   )
 
   return (
@@ -140,7 +146,7 @@ export const MapBase = ({
           provider="google"
           ref={mapRef}
           showsMyLocationButton={false}
-          showsUserLocation={isMapReady} // Workaround for Android to show user location after map is ready
+          showsUserLocation={!!isMapReady && hasLocationPermission} // Workaround for Android to show user location after map is ready
           style={styles.mapView}
           userInterfaceStyle="light"
           {...mapViewProps}
