@@ -13,6 +13,7 @@ describe('getUpcomingExceptionDescriptions', () => {
       description: 'Morgen gesloten',
     },
     {date: in3Days, description: 'Overmorgen open tot 12:00'},
+    {date: today.format('YYYY-MM-DD'), description: 'Vandaag open tot 12:00'},
     {date: in8Days, description: 'Volgende week gesloten'},
     {
       date: today.subtract(1, 'day').format('YYYY-MM-DD'),
@@ -24,7 +25,12 @@ describe('getUpcomingExceptionDescriptions', () => {
   it('returns only descriptions for the next 7 days, sorted by date', () => {
     const result = getUpcomingExceptionDescriptions(exceptions)
 
-    expect(result).toEqual(['Morgen gesloten', '', 'Overmorgen open tot 12:00'])
+    expect(result).toEqual([
+      'Vandaag open tot 12:00',
+      'Morgen gesloten',
+      '',
+      'Overmorgen open tot 12:00',
+    ])
   })
 
   it('returns an empty array if no exceptions in next 7 days', () => {
