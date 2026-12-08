@@ -9,7 +9,7 @@ import {ModuleSlug} from '@/modules/generated/slugs.generated'
 
 export const BurningGuideScreen = () => (
   <Screen
-    moduleAlertsSlug={ModuleSlug['boat-charging']}
+    moduleAlertsSlug={ModuleSlug['burning-guide']}
     testID="BurningGuideScreen">
     <Column
       grow={1}
