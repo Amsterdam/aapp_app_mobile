@@ -1,6 +1,7 @@
 import {type Meta, type StoryObj} from '@storybook/react-native-web-vite'
 import {Fraction} from '@/modules/waste-guide/components/Fraction'
 import {FractionCode, type WasteType} from '@/modules/waste-guide/types'
+import {loadWasteGuideInlineMap} from '@/storybook/mocks/waste-guide/service'
 import {dayjs} from '@/utils/datetime/dayjs'
 
 const standardFraction: WasteType = {
@@ -65,6 +66,7 @@ export const WithCollectionAction: Story = {
 }
 
 export const WithLinkToMap: Story = {
+  loaders: [loadWasteGuideInlineMap],
   args: {
     fraction: {
       curb_rules: '',

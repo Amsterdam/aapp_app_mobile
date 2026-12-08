@@ -39,16 +39,16 @@ type LicensePlateMutationOverrides = {
   }) => Promise<void> | void
 }
 
-export type ParkingStorybookParameters = {
-  accountScope?: ParkingPermitScope
-  currentPermit?: ParkingPermit
-  isLoadingLicensePlates?: boolean
-  licensePlates?: LicensePlatesEndpointResponse
-  mutationOverrides?: LicensePlateMutationOverrides
-  parkingSessions?: ParkingSession[]
-  visitorParkingSessions?: VisitorParkingSession[]
-  visitorVehicleId?: string
-}
+export type ParkingStorybookParameters = Partial<{
+  accountScope: ParkingPermitScope
+  currentPermit: ParkingPermit
+  isLoadingLicensePlates: boolean
+  licensePlates: LicensePlatesEndpointResponse
+  mutationOverrides: LicensePlateMutationOverrides
+  parkingSessions: ParkingSession[]
+  visitorParkingSessions: VisitorParkingSession[]
+  visitorVehicleId: string
+}>
 
 const ParkingStorybookContext = createContext<ParkingStorybookParameters>({})
 

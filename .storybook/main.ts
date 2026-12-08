@@ -9,6 +9,7 @@ import alias from '../.config/alias.js'
 import {accessCodeAlias} from './mocks/access-code/alias.ts'
 import {boatChargingAlias} from './mocks/boat-charging/alias.ts'
 import {parkingAlias} from './mocks/parking/alias.ts'
+import {wasteGuideAlias} from './mocks/waste-guide/alias.ts'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
@@ -82,6 +83,14 @@ const config: StorybookConfig = {
         // this list is ordered: higher items are matched first
         alias: [
           {
+            find: '@/components/features/map/clusters/Clusterer',
+            replacement: require.resolve('./mocks/react-native-maps/index.tsx'),
+          },
+          {
+            find: 'react-native-maps',
+            replacement: require.resolve('./mocks/react-native-maps/index.tsx'),
+          },
+          {
             find: 'react-native-barcode-creator',
             replacement:
               require.resolve('./mocks/react-native-barcode-creator'),
@@ -147,6 +156,7 @@ const config: StorybookConfig = {
           ...parkingAlias,
           ...accessCodeAlias,
           ...boatChargingAlias,
+          ...wasteGuideAlias,
           ...aliases,
         ],
       },

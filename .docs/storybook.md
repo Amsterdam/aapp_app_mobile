@@ -65,6 +65,15 @@ These mocked packages are referenced in the alias config in `main.ts`:
 - `image-crop-picker` - Replace the native image pick/resize functionality with something that does nothing.
 - `notifee` - Replace the push notifications with something that does nothing.
 - `application-insights` - Replace Application insights logging with something that does nothing.
+- `react-native-maps` - React Native Maps supports iOS and Android, not the Storybook web
+  interface. Storybook displays a bundled, schematic static map image instead.
+  The placeholder preserves the map's layout so surrounding UI and error
+  messages can be reviewed without API keys or external map requests. It does
+  not display markers, lines or polygons, respond to map gestures, or emit
+  native map events. Native marker clustering is also disabled in Storybook,
+  because its engine requires native modules unavailable in the browser.
+  Even interactive previews remain static. The native app continues to use
+  the real map and clustering engine.
 
 ## Required dev dependencies
 
