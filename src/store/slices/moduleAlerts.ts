@@ -17,25 +17,6 @@ export type ModuleAlertsState = {
 
 const initialState: ModuleAlertsState = {moduleAlerts: {}, dismissedAlerts: {}}
 
-/**
- * We create a unique string that identifies the alert by its content.
- * This id is used for keeping track of dismissed alerts that the user no longer wishes to see.
- */
-const createModuleAlertKey = (moduleSlug: ModuleSlug, alert: ModuleAlert) =>
-  encodeURI(
-    [
-      moduleSlug,
-      alert.title,
-      alert.body,
-      alert.type.toString(),
-      alert.url,
-      alert.urlLabel,
-    ]
-      .filter(Boolean)
-      .map(String)
-      .join('\n'),
-  )
-
 export const moduleAlertsSlice = createSlice({
   name: ReduxKey.moduleAlerts,
   initialState,
@@ -52,7 +33,7 @@ export const moduleAlertsSlice = createSlice({
     ) => {
       const incomingAlertsWithId = alerts.map(alert => ({
         ...alert,
-        id: createModuleAlertKey(module, alert),
+        id: JSON.stringify({module, ...alert}),
       }))
 
       state.moduleAlerts[module] = incomingAlertsWithId
