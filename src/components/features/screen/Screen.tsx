@@ -5,6 +5,7 @@ import {ScreenBase} from '@/components/features/screen/ScreenBase'
 import type {ScreenBackgroundOverlayProps} from '@/components/ui/containers/ScreenBackgroundOverlay'
 import {type TestProps} from '@/components/ui/types'
 import {useRoute} from '@/hooks/navigation/useRoute'
+import type {ModuleSlug} from '@/modules/generated/slugs.generated'
 
 export type WithInsetProps = {
   withBottomInset?: boolean
@@ -24,6 +25,11 @@ export type ScreenProps = {
   headerOptions?: HeaderProps['options']
   isOutsideNavigation?: boolean
   keyboardAware?: boolean
+  /**
+   * Pass the module slug for which to render module specific alerts.
+   * If omitted, no alerts will render on the screen.
+   */
+  moduleAlertsSlug?: ModuleSlug
   scroll?: boolean
   stickyFooter?: ReactNode
   stickyHeader?: ReactNode

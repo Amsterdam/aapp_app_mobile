@@ -14,6 +14,7 @@ import {alertSlice} from '@/store/slices/alert'
 import {environmentSlice} from '@/store/slices/environment'
 import {internetConnectionSlice} from '@/store/slices/internetConnection'
 import {menuSlice} from '@/store/slices/menu'
+import {moduleAlertsSlice} from '@/store/slices/moduleAlerts'
 import {modulesSlice} from '@/store/slices/modules'
 import {permissionsSlice} from '@/store/slices/permissions'
 import {screenSlice} from '@/store/slices/screen'
@@ -25,6 +26,12 @@ import {themeSlice} from '@/themes/slice'
 
 export const baseFunctionalitySlicesConfig: ReduxConfig[] = [
   {key: ReduxKey.alert, slice: alertSlice},
+  {
+    key: ReduxKey.moduleAlerts,
+    slice: moduleAlertsSlice,
+    persistVersion: 0,
+    persistWhitelist: ['dismissedAlerts'],
+  },
   {key: ReduxKey.environment, slice: environmentSlice, persistVersion: 0},
   {key: ReduxKey.internetConnection, slice: internetConnectionSlice},
   {key: ReduxKey.menu, slice: menuSlice},

@@ -5,6 +5,7 @@ import {BackgroundColorArea} from '@/components/ui/containers/BackgroundColorAre
 import {Box} from '@/components/ui/containers/Box'
 import {PleaseWait} from '@/components/ui/feedback/PleaseWait'
 import {SomethingWentWrong} from '@/components/ui/feedback/SomethingWentWrong'
+import {ModuleSlug} from '@/modules/generated/slugs.generated'
 import {ParkingDashboardBottomSheet} from '@/modules/parking/components/dashboard/bottomsheet/ParkingDashboardBottomSheet'
 import {ParkingDashboard} from '@/modules/parking/components/dashboard/ParkingDashboard'
 import {useGetPermits} from '@/modules/parking/hooks/useGetPermits'
@@ -30,6 +31,7 @@ export const ParkingDashboardScreen = ({route}: Props) => {
         headerOptions={{
           disableHorizontalInsets: true,
         }}
+        moduleAlertsSlug={ModuleSlug.parking}
         testID="ParkingDashboardScreen">
         <PleaseWait
           startedTimeStamp={startedTimeStamp}
@@ -47,6 +49,7 @@ export const ParkingDashboardScreen = ({route}: Props) => {
         headerOptions={{
           disableHorizontalInsets: true,
         }}
+        moduleAlertsSlug={ModuleSlug.parking}
         testID="ParkingDashboardScreen">
         <Box>
           <SomethingWentWrong testID="ParkingDashboardScreenSomethingWentWrong" />
@@ -64,6 +67,7 @@ export const ParkingDashboardScreen = ({route}: Props) => {
           disableHorizontalInsets: true,
         }}
         keyboardAware
+        moduleAlertsSlug={ModuleSlug.parking}
         testID="ParkingDashboardScreen">
         <BackgroundColorArea
           color="primary"

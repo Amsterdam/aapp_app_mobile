@@ -3,6 +3,7 @@ import {Box} from '@/components/ui/containers/Box'
 import {HorizontalSafeArea} from '@/components/ui/containers/HorizontalSafeArea'
 import {Column} from '@/components/ui/layout/Column'
 import {useDeviceContext} from '@/hooks/useDeviceContext'
+import {ModuleSlug} from '@/modules/generated/slugs.generated'
 import {BottomSheetSurvey} from '@/modules/survey/exports/BottomSheetSurvey'
 import {WasteCardButton} from '@/modules/waste-guide/components/waste-card/WasteCardButton'
 import {WasteGuide} from '@/modules/waste-guide/components/WasteGuide'
@@ -19,6 +20,7 @@ export const WasteGuideScreen = () => {
     <Screen
       bottomSheet={<BottomSheetSurvey testID="SelectLocationTypeBottomSheet" />}
       headerOptions={{SideComponent: WasteGuideShareIconButton}}
+      moduleAlertsSlug={ModuleSlug['waste-guide']}
       testID="WasteGuideScreen"
       withLeftInset={isPortrait}
       withRightInset={isPortrait}>

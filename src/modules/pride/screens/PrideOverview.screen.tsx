@@ -5,6 +5,7 @@ import {Column} from '@/components/ui/layout/Column'
 import {DesignSystemSvgIcons} from '@/components/ui/media/svgIcons'
 import {Paragraph} from '@/components/ui/text/Paragraph'
 import {Title} from '@/components/ui/text/Title'
+import {ModuleSlug} from '@/modules/generated/slugs.generated'
 import {PrideRouteName} from '@/modules/pride/routes'
 import {RedirectKey} from '@/modules/redirects/exports/RedirectKey'
 import {ServicesGrid} from '@/modules/service/exports/ServicesGrid'
@@ -23,6 +24,7 @@ const extraItems = [
 export const PrideOverviewScreen = () => (
   <Screen
     keyboardAware
+    moduleAlertsSlug={ModuleSlug.pride}
     testID="PrideOverviewScreen">
     <Box
       insetHorizontal="sm"

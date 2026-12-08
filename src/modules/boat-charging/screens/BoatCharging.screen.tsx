@@ -7,6 +7,7 @@ import {BoatChargingHeaderButtons} from '@/modules/boat-charging/components/head
 import {BoatChargingHeaderMenu} from '@/modules/boat-charging/components/header/BoatChargingHeaderMenu'
 import {BoatChargingSessionBar} from '@/modules/boat-charging/components/session/BoatChargingSessionBar'
 import {BoatChargingSessionsProvider} from '@/modules/boat-charging/providers/BoatChargingSessions.provider'
+import {ModuleSlug} from '@/modules/generated/slugs.generated'
 
 export const BoatChargingScreen = () => (
   <BoatChargingSessionsProvider>
@@ -24,6 +25,7 @@ export const BoatChargingScreen = () => (
           headerTitle: 'Boot laden',
           SideComponent: BoatChargingHeaderButtons,
         }}
+        moduleAlertsSlug={ModuleSlug['boat-charging']}
         scroll={false}
         stickyHeader={
           <>

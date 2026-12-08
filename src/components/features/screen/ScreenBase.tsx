@@ -9,6 +9,7 @@ import {ScreenInnerWrapper} from '@/components/features/screen/ScreenInnerWrappe
 import {ScreenWrapper} from '@/components/features/screen/ScreenWrapper'
 import {ScreenBackgroundOverlay} from '@/components/ui/containers/ScreenBackgroundOverlay'
 import {AlertTopOfScreen} from '@/components/ui/feedback/alert/AlertTopOfScreen'
+import {ModuleAlerts} from '@/components/ui/feedback/alert/ModuleAlerts'
 import {ExtendAccessCodeValidityOnTap} from '@/modules/access-code/components/ExtendAccessCodeValidityOnTap'
 import {HeaderForHome} from '@/modules/home/components/HeaderForHome'
 import {HomeRouteName} from '@/modules/home/routes'
@@ -42,6 +43,7 @@ export const ScreenBase = ({route, ...props}: Props) => {
     withTopInset = false,
     testID,
     trackScroll,
+    moduleAlertsSlug,
     ...wrapperProps
   } = screenProps
 
@@ -100,6 +102,7 @@ export const ScreenBase = ({route, ...props}: Props) => {
           {!!customScreenHeader && CustomHeader}
           {stickyHeader}
           {!!hasStickyAlert && <AlertTopOfScreen />}
+          {!!moduleAlertsSlug && <ModuleAlerts moduleSlug={moduleAlertsSlug} />}
           <HideFromAccessibility
             hide={isContentHiddenFromAccessibility}
             style={[styles.scrollViewContent, styles.scrollView]}>

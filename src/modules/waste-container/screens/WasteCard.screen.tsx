@@ -4,6 +4,7 @@ import {Column} from '@/components/ui/layout/Column'
 import {Row} from '@/components/ui/layout/Row'
 import {useGetSecureItem} from '@/hooks/secureStorage/useGetSecureItem'
 import {useDeviceContext} from '@/hooks/useDeviceContext'
+import {ModuleSlug} from '@/modules/generated/slugs.generated'
 import {useOpenSurveyOnBlur} from '@/modules/survey/exports/useOpenSurveyOnBlur'
 import {WasteCardSvg} from '@/modules/waste-container/assets/images/WasteCardSvg'
 import {WasteCardDirections} from '@/modules/waste-container/components/WasteCardDirections'
@@ -25,6 +26,7 @@ export const WasteCardScreen = () => {
 
   return (
     <Screen
+      moduleAlertsSlug={ModuleSlug['waste-container']}
       stickyHeader={<WasteCardMenu />}
       testID="WasteCardScreen">
       {isPortrait ? (

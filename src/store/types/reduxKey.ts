@@ -16,6 +16,7 @@ export enum ReduxKey {
   messageDraft = 'messageDraft',
   mijnAmsterdam = 'mijnAmsterdam',
   mijnAmsterdamNew = 'mijnAmsterdamNew',
+  moduleAlerts = 'moduleAlerts',
   modules = 'modules',
   news = 'news',
   onboarding = 'onboarding',
