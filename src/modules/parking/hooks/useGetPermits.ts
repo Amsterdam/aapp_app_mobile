@@ -10,10 +10,8 @@ import {fixPermitNames} from '@/modules/parking/utils/fixPermitNames'
 
 export const useGetPermits = (skip = false) => {
   const dispatch = useDispatch()
-  const {data, isLoading, refetch, startedTimeStamp} = usePermitsQuery(
-    {status: 'ACTIVE' as const},
-    {skip},
-  )
+  const {data, isLoading, refetch, startedTimeStamp, fulfilledTimeStamp} =
+    usePermitsQuery({status: 'ACTIVE' as const}, {skip})
 
   const currentPermitReportCode = useCurrentParkingPermitReportCode()
   const {setCurrentPermitReportCode, setParkingAccountPermits} =
@@ -25,7 +23,8 @@ export const useGetPermits = (skip = false) => {
     }
 
     return filterPermits(fixPermitNames(data))
-  }, [data])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data, fulfilledTimeStamp])
 
   useEffect(() => {
     if (permits?.length && !currentPermitReportCode) {

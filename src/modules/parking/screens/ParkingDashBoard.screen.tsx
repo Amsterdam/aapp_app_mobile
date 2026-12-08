@@ -9,7 +9,6 @@ import {ParkingDashboardBottomSheet} from '@/modules/parking/components/dashboar
 import {ParkingDashboard} from '@/modules/parking/components/dashboard/ParkingDashboard'
 import {useGetPermits} from '@/modules/parking/hooks/useGetPermits'
 import {useHandleDeeplink} from '@/modules/parking/hooks/useHandleDeeplink'
-import {useTransferReduxAccountNameToSecureStorage} from '@/modules/parking/hooks/useTransferReduxAccountNameToSecureStorage'
 import {CurrentPermitProvider} from '@/modules/parking/providers/CurrentPermitProvider'
 import {ParkingRouteName} from '@/modules/parking/routes'
 import {useParkingAccountIsLoggingOut} from '@/modules/parking/slice'
@@ -17,8 +16,6 @@ import {useParkingAccountIsLoggingOut} from '@/modules/parking/slice'
 type Props = NavigationProps<ParkingRouteName.dashboard>
 
 export const ParkingDashboardScreen = ({route}: Props) => {
-  useTransferReduxAccountNameToSecureStorage()
-
   useHandleDeeplink(route)
   const {permits, isLoading, startedTimeStamp} = useGetPermits()
   const {headerShown = true} = (navigationRef.current?.getCurrentOptions() ??
