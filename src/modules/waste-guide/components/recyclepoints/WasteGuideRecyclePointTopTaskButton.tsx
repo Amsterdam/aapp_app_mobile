@@ -1,6 +1,3 @@
-import {useBottomSheet} from '@/components/features/bottom-sheet/hooks/useBottomSheet'
-import {TopTaskButton} from '@/components/ui/buttons/TopTaskButton'
-import {Column} from '@/components/ui/layout/Column'
 import {MetaDataCard} from '@/components/ui/MetaDataCard'
 import {InlineLink} from '@/components/ui/text/InlineLink'
 import {Phrase} from '@/components/ui/text/Phrase'
@@ -17,7 +14,7 @@ type Props = {
 }
 
 export const WasteGuideRecyclePointTopTaskButton = ({recyclePoint}: Props) => {
-  const {address, commercialWaste, name} = recyclePoint
+  const {address, commercialWaste} = recyclePoint
   const {navigate} = useNavigation()
 
   return (
@@ -25,6 +22,12 @@ export const WasteGuideRecyclePointTopTaskButton = ({recyclePoint}: Props) => {
       iconName="map-marker"
       testID="WasteGuideRecyclePointsLocationCard"
       title={'Adres'}>
+      {!!address.cityDistrict && (
+        <Phrase accessible={false}>
+          {address.cityDistrict}
+          {commercialWaste ? '' : ' (geen bedrijfsafval)'}
+        </Phrase>
+      )}
       <Phrase accessible={false}>{getAddressLine1(address)}</Phrase>
       <Phrase accessible={false}>{getAddressLine2(address)}</Phrase>
       <InlineLink
