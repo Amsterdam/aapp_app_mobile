@@ -19,6 +19,16 @@ export const WasteGuideRecyclePointAddress = ({recyclePoint}: Props) => {
 
   return (
     <MetaDataCard
+      actions={
+        <InlineLink
+          onPress={() => {
+            navigate(WasteGuideRouteName.wasteGuideRecyclePointMap)
+          }}
+          testID="WasteGuideRecyclePointsSeeMapButton"
+          variant="internal">
+          Bekijk op de kaart
+        </InlineLink>
+      }
       iconName="map-marker"
       testID="WasteGuideRecyclePointsLocationCard"
       title={'Adres'}>
@@ -30,14 +40,6 @@ export const WasteGuideRecyclePointAddress = ({recyclePoint}: Props) => {
       )}
       <Phrase accessible={false}>{getAddressLine1(address)}</Phrase>
       <Phrase accessible={false}>{getAddressLine2(address)}</Phrase>
-      <InlineLink
-        onPress={() => {
-          navigate(WasteGuideRouteName.wasteGuideRecyclePointMap)
-        }}
-        testID="WasteGuideRecyclePointsSeeMapButton"
-        variant="internal">
-        Bekijk op de kaart
-      </InlineLink>
     </MetaDataCard>
   )
 }

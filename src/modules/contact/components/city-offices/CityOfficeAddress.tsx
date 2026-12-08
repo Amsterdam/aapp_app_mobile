@@ -19,16 +19,20 @@ export const CityOfficeAddress = ({
 }: Props) => (
   <Column gutter="md">
     <MetaDataCard
+      actions={
+        !!directionsUrl && (
+          <ExternalInlineLink
+            testID="ContactSeeRouteExternalLinkButton"
+            url={directionsUrl}>
+            Route openen
+          </ExternalInlineLink>
+        )
+      }
       iconName="map-marker"
-      testID="WasteGuideRecyclePointsLocationCard"
+      testID="ContactCityOfficeLocationCard"
       title={'Adres'}>
       <Phrase accessible={false}>{getAddressLine1(address)}</Phrase>
       <Phrase accessible={false}>{getAddressLine2(address)}</Phrase>
-      <ExternalInlineLink
-        testID="WasteGuideRecyclePointsSeeMapButton"
-        url={directionsUrl}>
-        Route openen
-      </ExternalInlineLink>
     </MetaDataCard>
     {!!addressContent && (
       <>
