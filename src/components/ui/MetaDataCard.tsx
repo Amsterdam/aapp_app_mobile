@@ -19,6 +19,7 @@ type Props = {
    * Only for descriptive content (text). For anything action-based, use the `actions` prop.
    */
   children?: ReactNode
+  color?: 'default' | 'confirm' | 'negative'
   iconName?: SvgIconName
   title: string
 } & TestProps
@@ -26,6 +27,7 @@ type Props = {
 export const MetaDataCard = ({
   children,
   actions,
+  color = 'default',
   iconName,
   testID,
   title,
@@ -36,6 +38,7 @@ export const MetaDataCard = ({
       valign="start">
       {!!iconName && (
         <Icon
+          color={color}
           name={iconName}
           size="lg"
           testID={`${testID}${capitalizeString(iconName)}Icon`}
@@ -48,6 +51,7 @@ export const MetaDataCard = ({
         <SingleSelectable>
           <Title
             accessible={false}
+            color={color}
             level="h5"
             text={title}
           />

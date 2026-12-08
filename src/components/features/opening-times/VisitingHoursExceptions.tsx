@@ -21,7 +21,7 @@ export const VisitingHoursExceptions = ({
   }
 
   return (
-    <Column gutter="md">
+    <Column gutter="smd">
       <Title
         level="h3"
         testID={`${testID}Title`}

@@ -33,13 +33,14 @@ export const VisitingHours = ({
   const items = getGroupedOpeningHours(visitingHours)
 
   return (
-    <Column gutter="md">
+    <Column gutter="smd">
       <Title
         level="h3"
         testID={`${testID}Title`}
         text="Openingstijden"
       />
       <List
+        gutter="no"
         items={items}
         testID={`${testID}GroupedList`}
       />
