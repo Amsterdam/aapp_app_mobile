@@ -1,60 +1,85 @@
 import {useCallback, useState} from 'react'
 import {Pressable} from '@/components/ui/buttons/Pressable'
+import {Box} from '@/components/ui/containers/Box'
 import {AlertVariant} from '@/components/ui/feedback/alert/Alert.types'
 import {AlertBase} from '@/components/ui/feedback/alert/AlertBase'
 import {Column} from '@/components/ui/layout/Column'
 import type {ModuleSlug} from '@/modules/generated/slugs.generated'
+import {ModuleAlertType} from '@/modules/types'
+import {useAlert} from '@/store/slices/alert'
 import {
   useModuleAlerts,
   type ModuleAlertWithId,
 } from '@/store/slices/moduleAlerts'
 import {getAccessibleLabel} from '@/utils/accessibility/getAccessibleLabel'
 
-type Props = {moduleSlug: ModuleSlug}
+type Props = {
+  /**
+   * Used for setting a proper spacing between module alerts and default alerts
+   */
+  hasStickyAlert?: boolean
+  moduleSlug: ModuleSlug
+}
 
-export const ModuleAlerts = ({moduleSlug}: Props) => {
+export const ModuleAlerts = ({moduleSlug, hasStickyAlert}: Props) => {
   const {moduleAlerts, dismissAlert} = useModuleAlerts(moduleSlug)
+  const {alert: defaultAlert} = useAlert()
+  const [temporarilyHiddenAlerts, setTemporarilyHiddenAlerts] = useState<
+    Array<ModuleAlertWithId['id']>
+  >([])
 
-  if (!moduleAlerts.length) {
+  const visibleAlerts = moduleAlerts.filter(
+    alert => !temporarilyHiddenAlerts.includes(alert.id),
+  )
+
+  const handleDismissAlert = useCallback(
+    (alert: ModuleAlertWithId) => {
+      if (alert.type === ModuleAlertType.info) {
+        dismissAlert(alert)
+      } else {
+        setTemporarilyHiddenAlerts(alertIds => [...alertIds, alert.id])
+      }
+    },
+    [dismissAlert],
+  )
+
+  if (!visibleAlerts.length) {
     return null
   }
 
+  const isDefaultALertVisible = defaultAlert && hasStickyAlert
+
   return (
-    <Column>
-      {moduleAlerts.map(alert => (
-        <ModuleAlert
-          alert={alert}
-          dismissAlert={dismissAlert}
-          key={alert.id}
-        />
-      ))}
-    </Column>
+    <Box
+      insetBottom="md"
+      insetHorizontal="md"
+      insetTop={isDefaultALertVisible ? 'no' : 'md'}>
+      <Column gutter="md">
+        {visibleAlerts.map(alert => (
+          <ModuleAlert
+            alert={alert}
+            key={alert.id}
+            onDismiss={handleDismissAlert}
+          />
+        ))}
+      </Column>
+    </Box>
   )
+}
+
+const mapModuleAlertTypeToVariant: Record<ModuleAlertType, AlertVariant> = {
+  [ModuleAlertType.info]: AlertVariant.information,
+  [ModuleAlertType.error]: AlertVariant.negative,
+  [ModuleAlertType.warning]: AlertVariant.warning,
 }
 
 type ModuleAlertProps = {
   alert: ModuleAlertWithId
-  dismissAlert: ReturnType<typeof useModuleAlerts>['dismissAlert']
+  onDismiss: (alert: ModuleAlertWithId) => void
 }
 
-const ModuleAlert = ({alert, dismissAlert}: ModuleAlertProps) => {
-  const [isVisible, setIsVisible] = useState(true)
-
+const ModuleAlert = ({alert, onDismiss}: ModuleAlertProps) => {
   const {type, body, title, url, urlLabel: label} = alert
-
-  const onPress = useCallback(() => {
-    if (alert.type === AlertVariant.information) {
-      // Never show again
-      dismissAlert(alert)
-    } else {
-      // Hide temporarily
-      setIsVisible(false)
-    }
-  }, [alert, dismissAlert, setIsVisible])
-
-  if (alert.type === AlertVariant.warning && !isVisible) {
-    return null
-  }
 
   return (
     <Pressable
@@ -67,18 +92,17 @@ const ModuleAlert = ({alert, dismissAlert}: ModuleAlertProps) => {
           </>
         ),
       })}
-      onPress={onPress}
+      onPress={() => onDismiss(alert)}
       testID="ModuleAlertButton"
       variant="transparent">
       <AlertBase
         externalLink={url && label ? {url, label} : undefined}
         hasCloseIcon
         hasIcon
-        inset="md"
         testID="ModuleAlert"
         text={body}
         title={title}
-        variant={type}
+        variant={mapModuleAlertTypeToVariant[type]}
       />
     </Pressable>
   )

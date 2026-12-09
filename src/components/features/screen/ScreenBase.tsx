@@ -108,7 +108,10 @@ export const ScreenBase = ({route, ...props}: Props) => {
           )}
           {!!moduleAlertsSlug && (
             <HideFromAccessibility hide={isContentHiddenFromAccessibility}>
-              <ModuleAlerts moduleSlug={moduleAlertsSlug} />
+              <ModuleAlerts
+                hasStickyAlert={hasStickyAlert}
+                moduleSlug={moduleAlertsSlug}
+              />
             </HideFromAccessibility>
           )}
           <HideFromAccessibility

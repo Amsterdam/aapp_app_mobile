@@ -1,22 +1,21 @@
 import type {Meta, StoryObj} from '@storybook/react-native-web-vite'
 import {useEffect} from 'react'
-import {AlertVariant} from '@/components/ui/feedback/alert/Alert.types'
 import {ModuleAlerts} from '@/components/ui/feedback/alert/ModuleAlerts'
 import {useDispatch} from '@/hooks/redux/useDispatch'
 import {ModuleSlug} from '@/modules/generated/slugs.generated'
-import type {ModuleAlert} from '@/modules/types'
+import {ModuleAlertType, type ModuleAlert} from '@/modules/types'
 import {clearModuleAlerts, initModuleAlerts} from '@/store/slices/moduleAlerts'
 
 const informationAlert: ModuleAlert = {
   body: 'Gepland onderhoud vindt plaats op zondag tussen 02.00 en 04.00 uur.',
   title: 'Tijdelijk onderhoud',
-  type: AlertVariant.information,
+  type: ModuleAlertType.info,
 }
 
 const informationWithUrlAlert: ModuleAlert = {
   body: 'Gepland onderhoud vindt plaats op zondag tussen 02.00 en 04.00 uur.',
   title: 'Tijdelijk onderhoud',
-  type: AlertVariant.information,
+  type: ModuleAlertType.info,
   url: 'https://google.com',
   urlLabel: 'Lees meer',
 }
@@ -24,7 +23,13 @@ const informationWithUrlAlert: ModuleAlert = {
 const warningAlert: ModuleAlert = {
   body: 'Door een storing is deze dienst tijdelijk niet beschikbaar.',
   title: 'Dienst tijdelijk niet beschikbaar',
-  type: AlertVariant.warning,
+  type: ModuleAlertType.warning,
+}
+
+const errorAlert: ModuleAlert = {
+  body: 'Door een storing is deze dienst tijdelijk niet beschikbaar.',
+  title: 'Dienst tijdelijk niet beschikbaar',
+  type: ModuleAlertType.error,
 }
 
 type ModuleAlertsStoryProps = {
@@ -79,6 +84,13 @@ export const Default: Story = {
   render: renderAlerts([informationAlert, warningAlert]),
 }
 
+export const NoAlerts: Story = {
+  args: {
+    moduleSlug: ModuleSlug.parking,
+  },
+  render: renderAlerts([]),
+}
+
 export const InformationAlert: Story = {
   args: {
     moduleSlug: ModuleSlug.parking,
@@ -91,6 +103,13 @@ export const WarningAlert: Story = {
     moduleSlug: ModuleSlug.parking,
   },
   render: renderAlerts([warningAlert]),
+}
+
+export const ErrorAlert: Story = {
+  args: {
+    moduleSlug: ModuleSlug.parking,
+  },
+  render: renderAlerts([errorAlert]),
 }
 
 export const ModuleAlertWithUrl: Story = {

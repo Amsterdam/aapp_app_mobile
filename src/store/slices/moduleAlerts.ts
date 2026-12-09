@@ -1,18 +1,23 @@
 import {createSlice, PayloadAction} from '@reduxjs/toolkit'
 import {useCallback, useMemo} from 'react'
-import {AlertVariant} from '@/components/ui/feedback/alert/Alert.types'
 import {useDispatch} from '@/hooks/redux/useDispatch'
 import {useSelector} from '@/hooks/redux/useSelector'
 import type {ModuleSlug} from '@/modules/generated/slugs.generated'
-import type {ModuleAlert} from '@/modules/types'
+import {ModuleAlertType, type ModuleAlert} from '@/modules/types'
 import {ReduxKey} from '@/store/types/reduxKey'
 import {type RootState} from '@/store/types/rootState'
 
 export type ModuleAlertWithId = ModuleAlert & {id: string}
+export type HidableModuleAlert = ModuleAlertWithId & {
+  /**
+   * Indicated a temporary hidden state
+   */
+  hidden?: boolean
+}
 
 export type ModuleAlertsState = {
   dismissedAlerts: Partial<Record<ModuleSlug, Array<string>>>
-  moduleAlerts: Partial<Record<ModuleSlug, Array<ModuleAlertWithId>>>
+  moduleAlerts: Partial<Record<ModuleSlug, Array<HidableModuleAlert>>>
 }
 
 const initialState: ModuleAlertsState = {moduleAlerts: {}, dismissedAlerts: {}}
@@ -51,8 +56,7 @@ export const moduleAlertsSlice = createSlice({
     },
     /**
      * Used for adding a record of dismissed module alerts so they don't show again
-     */
-    addDismissedAlert: (
+     */ addDismissedAlert: (
       state,
       {
         payload: [module, alertToDismiss],
@@ -66,7 +70,7 @@ export const moduleAlertsSlice = createSlice({
         alert => alert.id !== alertToDismiss.id,
       )
 
-      if (alertToDismiss.type === AlertVariant.information) {
+      if (alertToDismiss.type === ModuleAlertType.info) {
         state.dismissedAlerts[module] = Array.from(
           new Set([
             ...(state.dismissedAlerts[module] ?? []),

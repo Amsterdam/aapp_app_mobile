@@ -1,8 +1,7 @@
 import {fireEvent, render} from '@testing-library/react-native'
-import {AlertVariant} from '@/components/ui/feedback/alert/Alert.types'
 import {ModuleAlerts} from '@/components/ui/feedback/alert/ModuleAlerts'
 import {ModuleSlug} from '@/modules/generated/slugs.generated'
-import type {ModuleAlert} from '@/modules/types'
+import {ModuleAlertType, type ModuleAlert} from '@/modules/types'
 import {StoreProvider} from '@/providers/store.provider'
 import {
   initModuleAlerts,
@@ -13,13 +12,13 @@ import {store} from '@/store/store'
 const informationAlert = {
   body: 'Planned maintenance is scheduled.',
   title: 'Planned maintenance',
-  type: AlertVariant.information,
+  type: ModuleAlertType.info,
 } satisfies ModuleAlert
 
 const warningAlert = {
   body: 'This service is temporarily unavailable.',
   title: 'Service unavailable',
-  type: AlertVariant.warning,
+  type: ModuleAlertType.warning,
 } satisfies ModuleAlert
 
 const renderWithAlerts = (alerts: Array<ModuleAlert>) => {
@@ -38,9 +37,9 @@ describe('ModuleAlerts', () => {
   })
 
   it('renders nothing when there are no alerts', () => {
-    const {queryByTestId} = renderWithAlerts([])
+    const {toJSON} = renderWithAlerts([])
 
-    expect(queryByTestId('ModuleAlert')).toBeNull()
+    expect(toJSON()).toBeNull()
   })
 
   it.each([undefined, null])(
@@ -73,13 +72,11 @@ describe('ModuleAlerts', () => {
   })
 
   it('dismisses informational alerts from the module alert state', () => {
-    const {getByTestId, queryByTestId, unmount} = renderWithAlerts([
-      informationAlert,
-    ])
+    const {getByTestId, toJSON, unmount} = renderWithAlerts([informationAlert])
 
     fireEvent.press(getByTestId('ModuleAlertButton'))
 
-    expect(queryByTestId('ModuleAlert')).toBeNull()
+    expect(toJSON()).toBeNull()
 
     unmount()
 
@@ -90,21 +87,36 @@ describe('ModuleAlerts', () => {
     expect(queryAfterRemount('ModuleAlert')).toBeNull()
   })
 
-  it('hides warning alerts without marking them dismissed', () => {
-    const {getByTestId, queryByTestId, unmount} = renderWithAlerts([
-      warningAlert,
-    ])
+  it.each([ModuleAlertType.warning, ModuleAlertType.error])(
+    'hides %s alerts and their container until remount',
+    type => {
+      const alert = {...warningAlert, type}
+      const {getByTestId, toJSON, unmount} = renderWithAlerts([alert])
+
+      fireEvent.press(getByTestId('ModuleAlertButton'))
+
+      expect(toJSON()).toBeNull()
+
+      unmount()
+
+      const {getByTestId: getByTestIdAfterRemount} = renderWithAlerts([alert])
+
+      expect(getByTestIdAfterRemount('ModuleAlert')).toBeTruthy()
+    },
+  )
+
+  it('keeps remaining alerts visible until the last alert is closed', () => {
+    const {getAllByTestId, getByTestId, queryByText, toJSON} = renderWithAlerts(
+      [warningAlert, informationAlert],
+    )
+
+    fireEvent.press(getAllByTestId('ModuleAlertButton')[0])
+
+    expect(queryByText(warningAlert.title)).toBeNull()
+    expect(getAllByTestId('ModuleAlert')).toHaveLength(1)
 
     fireEvent.press(getByTestId('ModuleAlertButton'))
 
-    expect(queryByTestId('ModuleAlert')).toBeNull()
-
-    unmount()
-
-    const {getByTestId: getByTestIdAfterRemount} = renderWithAlerts([
-      warningAlert,
-    ])
-
-    expect(getByTestIdAfterRemount('ModuleAlert')).toBeTruthy()
+    expect(toJSON()).toBeNull()
   })
 })

@@ -5,7 +5,6 @@ import type {
 } from '@react-navigation/native'
 import type {StackNavigationOptions} from '@react-navigation/stack'
 import type {RootStackParams, RouteProp} from '@/app/navigation/types'
-import type {AlertVariant} from '@/components/ui/feedback/alert/Alert.types'
 import type {
   SvgIconName,
   SvgIconVariantConfig,
@@ -178,9 +177,15 @@ export type ModuleServerConfig = {
 export type ModuleAlert = {
   body?: string
   title: string
-  type: Extract<AlertVariant, 'information' | 'warning'> //TODO: check
+  type: ModuleAlertType
   url?: string
   urlLabel?: string
+}
+
+export enum ModuleAlertType {
+  error = 'error',
+  info = 'info',
+  warning = 'warning',
 }
 
 export enum ModuleStatus {
