@@ -82,33 +82,39 @@ const InlineLinkPhrase = ({
   testID,
   variant,
   ...phraseProps
-}: InlineLinkPhraseProps) => (
-  <Phrase
-    testID={`${testID}Phrase`}
-    {...phraseProps}
-    color={color}
-    variant={variant}>
-    {iconPlacement === 'end' && (
-      <>
-        {children}
-        <Gutter width="xs" />
-      </>
-    )}
-    <Icon
+}: InlineLinkPhraseProps) => {
+  const resolvedIconProps: IconProps = {
+    color,
+    size: variant === 'intro' ? 'ml' : 'md',
+    testID: `${testID}Icon`,
+    ...iconProps,
+  }
+
+  return (
+    <Phrase
+      testID={testID}
+      {...phraseProps}
       color={color}
-      containerPhraseVariant={variant}
-      size={variant === 'intro' ? 'ml' : 'md'}
-      testID={`${testID}Icon`}
-      {...iconProps}
-    />
-    {iconPlacement === 'start' && (
-      <>
-        <Gutter width="xs" />
-        {children}
-      </>
-    )}
-  </Phrase>
-)
+      variant={variant}>
+      {iconPlacement === 'end' && (
+        <>
+          {children}
+          <Gutter width="xs" />
+        </>
+      )}
+      <Icon
+        containerPhraseVariant={variant}
+        {...resolvedIconProps}
+      />
+      {iconPlacement === 'start' && (
+        <>
+          <Gutter width="xs" />
+          {children}
+        </>
+      )}
+    </Phrase>
+  )
+}
 
 export const InlineLink = ({
   accessibilityRole = 'button',
@@ -177,7 +183,7 @@ export const InlineLink = ({
       <InlineLinkPhrase
         {...phraseProps}
         accessible={false}
-        testID={testID}
+        testID={`${testID}Phrase`}
       />
     </PressableBase>
   )

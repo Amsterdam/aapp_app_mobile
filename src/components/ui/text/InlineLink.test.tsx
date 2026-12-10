@@ -134,13 +134,13 @@ describe('InlineLink', () => {
       </StoreProvider>,
     )
     const standaloneText = getByTestId('StandaloneInlineLinkPhrase')
-    const embeddedText = getByTestId('EmbeddedInlineLinkPhrase')
+    const embeddedText = getByTestId('EmbeddedInlineLink')
 
     expect(standaloneText.props.style).toEqual(embeddedText.props.style)
     expect(standaloneText.props.numberOfLines).toBe(1)
     expect(standaloneText.props.ellipsizeMode).toBe('tail')
     expect(getByTestId('StandaloneInlineLink')).toHaveStyle({flexShrink: 0})
-    expect(getByTestId('StandaloneInlineLinkIcon')).toBeTruthy()
+    expect(getByTestId('StandaloneInlineLinkPhraseIcon')).toBeTruthy()
     expect(getByTestId('EmbeddedInlineLinkIcon')).toBeTruthy()
   })
 })
