@@ -8,9 +8,9 @@ import {RedirectKey} from '@/modules/redirects/exports/RedirectKey'
 export const alerts = {
   usernameExistsFailed: {
     variant: AlertVariant.negative,
-    text: 'Deze gebruikersnaam bestaat al.',
+    text: 'Dit e-mailadres is al in gebruik.',
     title: 'Account aanmaken is mislukt',
-    testID: 'BoatChargingUsernameExistsFailedAlert',
+    testID: 'BoatChargingEmailAddressInUseFailedAlert',
     navigateTo: {
       params: [BoatChargingRouteName.login],
       label: 'Inloggen',
