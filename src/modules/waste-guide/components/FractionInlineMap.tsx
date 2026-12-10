@@ -1,6 +1,7 @@
 import {skipToken} from '@reduxjs/toolkit/query'
 import {useMemo, useState} from 'react'
 import type {Region} from 'react-native-maps'
+import {HideFromAccessibility} from '@/components/features/accessibility/HideFromAccessibility'
 import {Clusterer} from '@/components/features/map/clusters/Clusterer'
 import {
   AMSTERDAM_REGION,
@@ -76,35 +77,37 @@ export const FractionInlineMap = ({service_map_id, code, label}: WasteType) => {
   const isInitialLoading = isLoading || (isFetching && !initialRegion)
 
   return (
-    <Skeleton isLoading={isInitialLoading}>
-      <Pressable
-        accessible={false}
-        disabled={isInitialLoading}
-        onPress={() =>
-          navigation.navigate(WasteGuideRouteName.wasteGuideFractionMap, {
-            id: service_map_id,
-            title: `Inleverplek ${label?.toLowerCase()}`,
-          })
-        }
-        pointerEvents="box-only"
-        testID={`Fraction${code}InlineMapButton`}>
-        <InlineMap
-          focusType={MapFocus.address}
-          initialRegion={initialRegion}
-          isLoading={isInitialLoading}
-          moduleSlug={ModuleSlug['waste-guide']}
-          onRegionChangeComplete={setRegion}>
-          {mapDimensions => (
-            <Clusterer
-              clusterOptions={CLUSTER_OPTIONS}
-              data={points}
-              mapDimensions={mapDimensions}
-              mapIdentifier={`${ModuleSlug['waste-guide']}.${code}`}
-              region={region ?? initialRegion ?? AMSTERDAM_REGION}
-            />
-          )}
-        </InlineMap>
-      </Pressable>
-    </Skeleton>
+    <HideFromAccessibility>
+      <Skeleton isLoading={isInitialLoading}>
+        <Pressable
+          accessible={false}
+          disabled={isInitialLoading}
+          onPress={() =>
+            navigation.navigate(WasteGuideRouteName.wasteGuideFractionMap, {
+              id: service_map_id,
+              title: `Inleverplek ${label?.toLowerCase()}`,
+            })
+          }
+          pointerEvents="box-only"
+          testID={`Fraction${code}InlineMapButton`}>
+          <InlineMap
+            focusType={MapFocus.address}
+            initialRegion={initialRegion}
+            isLoading={isInitialLoading}
+            moduleSlug={ModuleSlug['waste-guide']}
+            onRegionChangeComplete={setRegion}>
+            {mapDimensions => (
+              <Clusterer
+                clusterOptions={CLUSTER_OPTIONS}
+                data={points}
+                mapDimensions={mapDimensions}
+                mapIdentifier={`${ModuleSlug['waste-guide']}.${code}`}
+                region={region ?? initialRegion ?? AMSTERDAM_REGION}
+              />
+            )}
+          </InlineMap>
+        </Pressable>
+      </Skeleton>
+    </HideFromAccessibility>
   )
 }
