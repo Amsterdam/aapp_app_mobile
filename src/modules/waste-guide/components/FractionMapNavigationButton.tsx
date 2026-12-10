@@ -16,7 +16,6 @@ export const FractionMapNavigationButton = ({
 
   return (
     <InlineLink
-      accessibilityLabel="Navigeer naar de kaart met inleverplekken."
       accessibilityRole="link"
       onPress={() =>
         navigation.navigate(WasteGuideRouteName.wasteGuideFractionMap, {
