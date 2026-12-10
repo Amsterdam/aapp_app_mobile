@@ -1,7 +1,11 @@
 import {fireEvent, render} from '@testing-library/react-native'
 import {ModuleAlerts} from '@/components/ui/feedback/alert/ModuleAlerts'
 import {ModuleSlug} from '@/modules/generated/slugs.generated'
-import {ModuleAlertType, type ModuleAlert} from '@/modules/types'
+import {
+  ModuleAlertType,
+  type ModuleAlert,
+  type ModuleServerConfig,
+} from '@/modules/types'
 import {StoreProvider} from '@/providers/store.provider'
 import {
   initModuleAlerts,
@@ -13,16 +17,23 @@ const informationAlert = {
   body: 'Planned maintenance is scheduled.',
   title: 'Planned maintenance',
   type: ModuleAlertType.info,
+  id: '123',
 } satisfies ModuleAlert
 
 const warningAlert = {
   body: 'This service is temporarily unavailable.',
   title: 'Service unavailable',
   type: ModuleAlertType.warning,
+  id: '234',
 } satisfies ModuleAlert
 
 const renderWithAlerts = (alerts: Array<ModuleAlert>) => {
-  store.dispatch(initModuleAlerts([ModuleSlug.parking, alerts]))
+  const module: Partial<ModuleServerConfig> = {
+    moduleSlug: ModuleSlug.parking,
+    alerts,
+  }
+
+  store.dispatch(initModuleAlerts([module as ModuleServerConfig]))
 
   return render(
     <StoreProvider>

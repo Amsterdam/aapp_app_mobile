@@ -11,6 +11,7 @@ import {CityPassImage} from '@/modules/city-pass/components/CityPassImage'
 import {RequestCityPass} from '@/modules/city-pass/components/RequestCityPass'
 import {useLogin} from '@/modules/city-pass/hooks/useLogin'
 import {selectIsCityPassOwnerRegistered} from '@/modules/city-pass/slice'
+import {ModuleSlug} from '@/modules/generated/slugs.generated'
 import {SecureItemKey} from '@/utils/secureStorage'
 
 export const CityPassIntroScreen = () => {
@@ -32,6 +33,7 @@ export const CityPassIntroScreen = () => {
   return (
     <Screen
       hasStickyAlert
+      moduleAlertsSlug={ModuleSlug['city-pass']}
       testID="CityPassDashboardScreen">
       <CityPassImage />
       <Box>

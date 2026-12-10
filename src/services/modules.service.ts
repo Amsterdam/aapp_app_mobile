@@ -2,7 +2,7 @@ import type {QueryReturnValue} from '@reduxjs/toolkit/query'
 import {GlobalApiSlug} from '@/environment'
 import type {ModuleServerConfig} from '@/modules/types'
 import {baseApi} from '@/services/baseApi'
-import {clearModuleAlerts, initModuleAlerts} from '@/store/slices/moduleAlerts'
+import {initModuleAlerts} from '@/store/slices/moduleAlerts'
 import {setCachedServerModules} from '@/store/slices/modules'
 import {VERSION_NUMBER} from '@/utils/version'
 
@@ -37,14 +37,7 @@ export const modulesApi = baseApi.injectEndpoints({
           }
 
           dispatch(setCachedServerModules(data.modules))
-
-          data.modules.forEach(({moduleSlug, alerts}) => {
-            if (alerts?.length) {
-              dispatch(initModuleAlerts([moduleSlug, alerts]))
-            } else {
-              dispatch(clearModuleAlerts(moduleSlug))
-            }
-          })
+          dispatch(initModuleAlerts(data.modules))
         },
       }),
     }),

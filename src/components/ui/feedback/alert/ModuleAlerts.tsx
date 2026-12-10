@@ -5,12 +5,12 @@ import {AlertVariant} from '@/components/ui/feedback/alert/Alert.types'
 import {AlertBase} from '@/components/ui/feedback/alert/AlertBase'
 import {Column} from '@/components/ui/layout/Column'
 import type {ModuleSlug} from '@/modules/generated/slugs.generated'
-import {ModuleAlertType} from '@/modules/types'
-import {useAlert} from '@/store/slices/alert'
 import {
-  useModuleAlerts,
-  type ModuleAlertWithId,
-} from '@/store/slices/moduleAlerts'
+  ModuleAlertType,
+  type ModuleAlert as TModuleAlert,
+} from '@/modules/types'
+import {useAlert} from '@/store/slices/alert'
+import {useModuleAlerts} from '@/store/slices/moduleAlerts'
 import {getAccessibleLabel} from '@/utils/accessibility/getAccessibleLabel'
 
 type Props = {
@@ -25,7 +25,7 @@ export const ModuleAlerts = ({moduleSlug, hasStickyAlert}: Props) => {
   const {moduleAlerts, dismissAlert} = useModuleAlerts(moduleSlug)
   const {alert: defaultAlert} = useAlert()
   const [temporarilyHiddenAlerts, setTemporarilyHiddenAlerts] = useState<
-    Array<ModuleAlertWithId['id']>
+    Array<TModuleAlert['id']>
   >([])
 
   const visibleAlerts = moduleAlerts.filter(
@@ -33,7 +33,7 @@ export const ModuleAlerts = ({moduleSlug, hasStickyAlert}: Props) => {
   )
 
   const handleDismissAlert = useCallback(
-    (alert: ModuleAlertWithId) => {
+    (alert: TModuleAlert) => {
       if (alert.type === ModuleAlertType.info) {
         dismissAlert(alert)
       } else {
@@ -47,13 +47,13 @@ export const ModuleAlerts = ({moduleSlug, hasStickyAlert}: Props) => {
     return null
   }
 
-  const isDefaultALertVisible = defaultAlert && hasStickyAlert
+  const isDefaultAlertVisible = defaultAlert && hasStickyAlert
 
   return (
     <Box
       insetBottom="md"
       insetHorizontal="md"
-      insetTop={isDefaultALertVisible ? 'no' : 'md'}>
+      insetTop={isDefaultAlertVisible ? 'no' : 'md'}>
       <Column gutter="md">
         {visibleAlerts.map(alert => (
           <ModuleAlert
@@ -74,8 +74,8 @@ const mapModuleAlertTypeToVariant: Record<ModuleAlertType, AlertVariant> = {
 }
 
 type ModuleAlertProps = {
-  alert: ModuleAlertWithId
-  onDismiss: (alert: ModuleAlertWithId) => void
+  alert: TModuleAlert
+  onDismiss: (alert: TModuleAlert) => void
 }
 
 const ModuleAlert = ({alert, onDismiss}: ModuleAlertProps) => {

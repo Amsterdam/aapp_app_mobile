@@ -6,6 +6,7 @@ import {Column} from '@/components/ui/layout/Column'
 import {Row} from '@/components/ui/layout/Row'
 import {Paragraph} from '@/components/ui/text/Paragraph'
 import {Title} from '@/components/ui/text/Title'
+import {ModuleSlug} from '@/modules/generated/slugs.generated'
 import {ParkingInfoSection} from '@/modules/parking/components/ParkingInfoSection'
 import {ParkingIntroFigure} from '@/modules/parking/components/ParkingIntroFigure'
 import {ParkingRouteName} from '@/modules/parking/routes'
@@ -13,7 +14,9 @@ import {ParkingRouteName} from '@/modules/parking/routes'
 type Props = NavigationProps<ParkingRouteName.intro>
 
 export const ParkingIntroScreen = ({navigation: {navigate}}: Props) => (
-  <Screen testID="ParkingHomeScreen">
+  <Screen
+    moduleAlertsSlug={ModuleSlug.parking}
+    testID="ParkingHomeScreen">
     <Row align="center">
       <ParkingIntroFigure />
     </Row>

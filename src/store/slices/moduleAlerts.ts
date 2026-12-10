@@ -3,21 +3,17 @@ import {useCallback, useMemo} from 'react'
 import {useDispatch} from '@/hooks/redux/useDispatch'
 import {useSelector} from '@/hooks/redux/useSelector'
 import type {ModuleSlug} from '@/modules/generated/slugs.generated'
-import {ModuleAlertType, type ModuleAlert} from '@/modules/types'
+import {
+  ModuleAlertType,
+  type ModuleAlert,
+  type ModuleServerConfig,
+} from '@/modules/types'
 import {ReduxKey} from '@/store/types/reduxKey'
 import {type RootState} from '@/store/types/rootState'
 
-export type ModuleAlertWithId = ModuleAlert & {id: string}
-export type HidableModuleAlert = ModuleAlertWithId & {
-  /**
-   * Indicated a temporary hidden state
-   */
-  hidden?: boolean
-}
-
 export type ModuleAlertsState = {
   dismissedAlerts: Partial<Record<ModuleSlug, Array<string>>>
-  moduleAlerts: Partial<Record<ModuleSlug, Array<HidableModuleAlert>>>
+  moduleAlerts: Partial<Record<ModuleSlug, Array<ModuleAlert>>>
 }
 
 const initialState: ModuleAlertsState = {moduleAlerts: {}, dismissedAlerts: {}}
@@ -32,26 +28,34 @@ export const moduleAlertsSlice = createSlice({
      */
     initModuleAlerts: (
       state,
-      {
-        payload: [module, alerts],
-      }: PayloadAction<[ModuleSlug, Array<ModuleAlert>]>,
+      {payload: modules}: PayloadAction<ModuleServerConfig[]>,
     ) => {
-      const incomingAlertsWithId = alerts.map(alert => ({
-        ...alert,
-        id: JSON.stringify({module, ...alert}),
-      }))
+      for (const {moduleSlug, alerts} of modules) {
+        if (!alerts?.length) {
+          delete state.moduleAlerts[moduleSlug]
+          delete state.dismissedAlerts[moduleSlug]
 
-      state.moduleAlerts[module] = incomingAlertsWithId
+          continue
+        }
 
-      const filteredDismissedAlerts = state.dismissedAlerts[module]?.filter(
-        dismissedAlertId =>
+        const incomingAlertsWithId: ModuleAlert[] = alerts.map(alert => ({
+          ...alert,
+          id: JSON.stringify({moduleSlug, ...alert}), // id is overwritten to include a stringified entry of all fields, so we can check based on content AND id
+        }))
+
+        state.moduleAlerts[moduleSlug] = incomingAlertsWithId
+
+        const filteredDismissedAlerts = state.dismissedAlerts[
+          moduleSlug
+        ]?.filter(dismissedAlertId =>
           incomingAlertsWithId.some(alert => alert.id === dismissedAlertId),
-      )
+        )
 
-      if (filteredDismissedAlerts?.length) {
-        state.dismissedAlerts[module] = filteredDismissedAlerts
-      } else {
-        delete state.dismissedAlerts[module]
+        if (filteredDismissedAlerts?.length) {
+          state.dismissedAlerts[moduleSlug] = filteredDismissedAlerts
+        } else {
+          delete state.dismissedAlerts[moduleSlug]
+        }
       }
     },
     /**
@@ -60,7 +64,7 @@ export const moduleAlertsSlice = createSlice({
       state,
       {
         payload: [module, alertToDismiss],
-      }: PayloadAction<[ModuleSlug, ModuleAlertWithId]>,
+      }: PayloadAction<[ModuleSlug, ModuleAlert]>,
     ) => {
       if (!state.moduleAlerts[module]) {
         return
@@ -79,20 +83,10 @@ export const moduleAlertsSlice = createSlice({
         )
       }
     },
-    /**
-     * Used for clearing module alerts (including dismissed)
-     */
-    clearModuleAlerts: (
-      state,
-      {payload: module}: PayloadAction<ModuleSlug>,
-    ) => {
-      delete state.moduleAlerts[module]
-      delete state.dismissedAlerts[module]
-    },
   },
 })
 
-export const {reset, initModuleAlerts, clearModuleAlerts, addDismissedAlert} =
+export const {reset, initModuleAlerts, addDismissedAlert} =
   moduleAlertsSlice.actions
 
 export const selectModuleAlerts = (state: RootState) =>
@@ -121,7 +115,7 @@ export const useModuleAlerts = (moduleSlug: ModuleSlug) => {
   )
 
   const dismissAlert = useCallback(
-    (alertToDismiss: ModuleAlertWithId) => {
+    (alertToDismiss: ModuleAlert) => {
       dispatch(addDismissedAlert([moduleSlug, alertToDismiss]))
     },
     [dispatch, moduleSlug],

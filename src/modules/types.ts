@@ -176,6 +176,7 @@ export type ModuleServerConfig = {
 
 export type ModuleAlert = {
   body?: string
+  id: string
   title: string
   type: ModuleAlertType
   url?: string
