@@ -28,6 +28,7 @@ export const VisitingHoursExceptions = ({
         text="Aangepaste openingstijden"
       />
       <List
+        gutter="no"
         items={uniqueExceptions}
         testID={`${testID}GroupedList`}
       />

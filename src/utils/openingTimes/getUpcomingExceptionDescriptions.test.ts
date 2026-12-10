@@ -5,7 +5,7 @@ import {getUpcomingExceptionDescriptions} from '@/utils/openingTimes/getUpcoming
 describe('getUpcomingExceptionDescriptions', () => {
   const today = dayjs().startOf('day')
   const in3Days = today.add(3, 'day').format('YYYY-MM-DD')
-  const in8Days = today.add(8, 'day').format('YYYY-MM-DD')
+  const in31Days = today.add(31, 'day').format('YYYY-MM-DD')
 
   const exceptions: CityOffice['visitingHours']['exceptions'] = [
     {
@@ -14,7 +14,7 @@ describe('getUpcomingExceptionDescriptions', () => {
     },
     {date: in3Days, description: 'Overmorgen open tot 12:00'},
     {date: today.format('YYYY-MM-DD'), description: 'Vandaag open tot 12:00'},
-    {date: in8Days, description: 'Volgende week gesloten'},
+    {date: in31Days, description: 'Volgende maand gesloten'},
     {
       date: today.subtract(1, 'day').format('YYYY-MM-DD'),
       description: 'Gisteren open',
@@ -22,7 +22,22 @@ describe('getUpcomingExceptionDescriptions', () => {
     {date: today.add(2, 'day').format('YYYY-MM-DD'), description: ''},
   ]
 
-  it('returns only descriptions for the next 7 days, sorted by date', () => {
+  it('includes exceptions after day 7 through day 30', () => {
+    const result = getUpcomingExceptionDescriptions([
+      {
+        date: today.add(30, 'day').format('YYYY-MM-DD'),
+        description: 'Day 30 exception',
+      },
+      {
+        date: today.add(8, 'day').format('YYYY-MM-DD'),
+        description: 'Day 8 exception',
+      },
+    ])
+
+    expect(result).toEqual(['Day 8 exception', 'Day 30 exception'])
+  })
+
+  it('returns only descriptions for the next 30 days, sorted by date', () => {
     const result = getUpcomingExceptionDescriptions(exceptions)
 
     expect(result).toEqual([
@@ -33,9 +48,9 @@ describe('getUpcomingExceptionDescriptions', () => {
     ])
   })
 
-  it('returns an empty array if no exceptions in next 7 days', () => {
+  it('returns an empty array if no exceptions in next 30 days', () => {
     const result = getUpcomingExceptionDescriptions([
-      {date: in8Days, description: 'Volgende week gesloten'},
+      {date: in31Days, description: 'Volgende maand gesloten'},
     ])
 
     expect(result).toEqual([])
