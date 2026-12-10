@@ -22,6 +22,21 @@ describe('getUpcomingExceptionDescriptions', () => {
     {date: today.add(2, 'day').format('YYYY-MM-DD'), description: ''},
   ]
 
+  it('includes exceptions after day 7 through day 30', () => {
+    const result = getUpcomingExceptionDescriptions([
+      {
+        date: today.add(30, 'day').format('YYYY-MM-DD'),
+        description: 'Day 30 exception',
+      },
+      {
+        date: today.add(8, 'day').format('YYYY-MM-DD'),
+        description: 'Day 8 exception',
+      },
+    ])
+
+    expect(result).toEqual(['Day 8 exception', 'Day 30 exception'])
+  })
+
   it('returns only descriptions for the next 30 days, sorted by date', () => {
     const result = getUpcomingExceptionDescriptions(exceptions)
 
