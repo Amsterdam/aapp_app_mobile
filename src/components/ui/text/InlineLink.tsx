@@ -71,7 +71,7 @@ const VARIANT_ICON_MAP: Record<
 
 type InlineLinkPhraseProps = PhraseProps & {
   iconPlacement: 'start' | 'end'
-  iconProps: ConfigurableIconProps
+  iconProps: Omit<ConfigurableIconProps, 'testID'>
 } & TestProps
 
 const InlineLinkPhrase = ({
@@ -82,39 +82,33 @@ const InlineLinkPhrase = ({
   testID,
   variant,
   ...phraseProps
-}: InlineLinkPhraseProps) => {
-  const resolvedIconProps: IconProps = {
-    color,
-    size: variant === 'intro' ? 'ml' : 'md',
-    testID: `${testID}Icon`,
-    ...iconProps,
-  }
-
-  return (
-    <Phrase
-      testID={testID}
-      {...phraseProps}
+}: InlineLinkPhraseProps) => (
+  <Phrase
+    testID={testID}
+    {...phraseProps}
+    color={color}
+    variant={variant}>
+    {iconPlacement === 'end' && (
+      <>
+        {children}
+        <Gutter width="xs" />
+      </>
+    )}
+    <Icon
       color={color}
-      variant={variant}>
-      {iconPlacement === 'end' && (
-        <>
-          {children}
-          <Gutter width="xs" />
-        </>
-      )}
-      <Icon
-        containerPhraseVariant={variant}
-        {...resolvedIconProps}
-      />
-      {iconPlacement === 'start' && (
-        <>
-          <Gutter width="xs" />
-          {children}
-        </>
-      )}
-    </Phrase>
-  )
-}
+      containerPhraseVariant={variant}
+      size={variant === 'intro' ? 'ml' : 'md'}
+      testID={`${testID}Icon`}
+      {...iconProps}
+    />
+    {iconPlacement === 'start' && (
+      <>
+        <Gutter width="xs" />
+        {children}
+      </>
+    )}
+  </Phrase>
+)
 
 export const InlineLink = ({
   accessibilityRole = 'button',
