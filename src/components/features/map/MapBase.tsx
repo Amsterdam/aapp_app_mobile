@@ -23,6 +23,7 @@ import {AlertVariant} from '@/components/ui/feedback/alert/Alert.types'
 import {AlertInline} from '@/components/ui/feedback/alert/AlertInline'
 import {Column} from '@/components/ui/layout/Column'
 import {Row} from '@/components/ui/layout/Row'
+import {useIsFocusedEffect} from '@/hooks/navigation/useIsFocusedEffect'
 import {usePermission} from '@/hooks/permissions/usePermission'
 import type {ModuleSlug} from '@/modules/generated/slugs.generated'
 import type {Theme} from '@/themes/themes'
@@ -80,6 +81,8 @@ export const MapBase = ({
   const {hasPermission: hasLocationPermission} = usePermission(
     Permissions.location,
   )
+
+  const isFocused = useIsFocusedEffect()
 
   return (
     <MapContext value={context}>
@@ -151,7 +154,7 @@ export const MapBase = ({
           userInterfaceStyle="light"
           {...mapViewProps}
           {...initialize}>
-          {children}
+          {!!isFocused && children}
         </MapView>
       </View>
     </MapContext>
