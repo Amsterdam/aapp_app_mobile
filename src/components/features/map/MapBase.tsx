@@ -5,13 +5,14 @@ import {
   type PropsWithChildren,
   type ReactNode,
 } from 'react'
-import {StyleSheet, View} from 'react-native'
+import {Platform, StyleSheet, View} from 'react-native'
 import MapView, {
   type BoundingBox,
   type Details,
   type MapViewProps,
   type Region,
 } from 'react-native-maps'
+import {DelayedRender} from '@/components/features/DelayedRender'
 import {AMSTERDAM_REGION} from '@/components/features/map/constants'
 import {customMapStyle} from '@/components/features/map/customMapStyle'
 import {useInitializeMap} from '@/components/features/map/hooks/useInitializeMap'
@@ -154,7 +155,11 @@ export const MapBase = ({
           userInterfaceStyle="light"
           {...mapViewProps}
           {...initialize}>
-          {!!isFocused && children}
+          <DelayedRender
+            delay={Platform.OS === 'android' ? 300 : 0}
+            show={isFocused}>
+            {children}
+          </DelayedRender>
         </MapView>
       </View>
     </MapContext>
