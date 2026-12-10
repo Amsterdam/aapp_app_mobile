@@ -69,6 +69,47 @@ const VARIANT_ICON_MAP: Record<
   },
 } as const
 
+type InlineLinkPhraseProps = PhraseProps & {
+  iconPlacement: 'start' | 'end'
+  iconProps: ConfigurableIconProps
+} & TestProps
+
+const InlineLinkPhrase = ({
+  children,
+  color,
+  iconPlacement,
+  iconProps,
+  testID,
+  variant,
+  ...phraseProps
+}: InlineLinkPhraseProps) => (
+  <Phrase
+    testID={`${testID}Phrase`}
+    {...phraseProps}
+    color={color}
+    variant={variant}>
+    {iconPlacement === 'end' && (
+      <>
+        {children}
+        <Gutter width="xs" />
+      </>
+    )}
+    <Icon
+      color={color}
+      containerPhraseVariant={variant}
+      size={variant === 'intro' ? 'ml' : 'md'}
+      testID={`${testID}Icon`}
+      {...iconProps}
+    />
+    {iconPlacement === 'start' && (
+      <>
+        <Gutter width="xs" />
+        {children}
+      </>
+    )}
+  </Phrase>
+)
+
 export const InlineLink = ({
   accessibilityRole = 'button',
   children,
@@ -92,58 +133,37 @@ export const InlineLink = ({
     logAction,
     onEvent: onPress,
   })
-
   const icon = VARIANT_ICON_MAP[variant]
-
   const {placement = 'end'} = icon
-
   const iconProps = variant === 'action' ? (actionIcon ?? icon) : icon
-
   const color = isInverse ? 'inverse' : 'link'
   const resolvedAccessibilityRole =
     variant === 'external' ? 'link' : accessibilityRole
 
-  const IconComponent = (
-    <Icon
-      color={color}
-      containerPhraseVariant={phraseVariant}
-      size={phraseVariant === 'intro' ? 'ml' : 'md'}
-      testID={`${testID}Icon`}
-      {...iconProps}
-    />
-  )
-
-  const phrase = (
-    <Phrase
-      {...(isInline ? otherProps : {})}
-      accessibilityRole={isInline ? resolvedAccessibilityRole : undefined}
-      accessible={isInline ? (otherProps.accessible ?? true) : false}
-      color={color}
-      ellipsizeMode={ellipsizeMode}
-      flexShrink={flexShrink}
-      numberOfLines={numberOfLines}
-      onPress={isInline ? onEvent : undefined}
-      testID={isInline ? testID : `${testID}Phrase`}
-      textAlign={textAlign}
-      variant={phraseVariant}>
-      {placement === 'start' && (
-        <>
-          {IconComponent}
-          <Gutter width="xs" />
-        </>
-      )}
-      {children}
-      {placement === 'end' && (
-        <>
-          <Gutter width="xs" />
-          {IconComponent}
-        </>
-      )}
-    </Phrase>
-  )
+  const phraseProps: InlineLinkPhraseProps = {
+    children,
+    color,
+    ellipsizeMode,
+    flexShrink,
+    iconPlacement: placement,
+    iconProps,
+    testID,
+    numberOfLines,
+    textAlign,
+    variant: phraseVariant,
+  }
 
   if (isInline) {
-    return phrase
+    return (
+      <InlineLinkPhrase
+        {...phraseProps}
+        {...otherProps}
+        accessibilityRole={resolvedAccessibilityRole}
+        accessible={otherProps.accessible ?? true}
+        onPress={onEvent}
+        testID={testID}
+      />
+    )
   }
 
   return (
@@ -154,7 +174,11 @@ export const InlineLink = ({
       style={{flexShrink}}
       testID={testID}
       {...otherProps}>
-      {phrase}
+      <InlineLinkPhrase
+        {...phraseProps}
+        accessible={false}
+        testID={testID}
+      />
     </PressableBase>
   )
 }

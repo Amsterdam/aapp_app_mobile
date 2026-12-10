@@ -134,7 +134,7 @@ describe('InlineLink', () => {
       </StoreProvider>,
     )
     const standaloneText = getByTestId('StandaloneInlineLinkPhrase')
-    const embeddedText = getByTestId('EmbeddedInlineLink')
+    const embeddedText = getByTestId('EmbeddedInlineLinkPhrase')
 
     expect(standaloneText.props.style).toEqual(embeddedText.props.style)
     expect(standaloneText.props.numberOfLines).toBe(1)

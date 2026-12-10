@@ -1,4 +1,5 @@
 import type {Meta, StoryObj} from '@storybook/react-native-web-vite'
+import {Phrase} from '@/components/ui/text/Phrase'
 import pressableArgTypes from '@/storybook/utils/pressable-arg-types'
 import {InlineLink} from './InlineLink'
 
@@ -8,6 +9,9 @@ const meta = {
     design: {
       type: 'figma',
       url: 'https://www.figma.com/design/HUuOrfCRCitJNEJh6bf9Ai/Amsterdam-app---productie?node-id=3048-3307&t=VY39yWQ7u1ZmWHKc-4',
+    },
+    controls: {
+      include: ['children', 'variant', 'isInline', 'isInverse'],
     },
   },
   argTypes: {
@@ -22,24 +26,27 @@ type Story = StoryObj<typeof InlineLink>
 /**
  * Navigates to another screen within the app.
  */
-export const InternalBody: Story = {
+export const Internal: Story = {
   args: {
-    children: 'Internal body',
+    accessibilityLabel: 'Navigeer naar meer informatie.',
+    children: 'Interne link',
     variant: 'internal',
     testID: 'actionLink',
   },
 }
 
-/**
- * Navigates to another screen within the app.
- */
-export const InternalIntro: Story = {
+export const EmbeddedInText: Story = {
   args: {
-    children: 'Internal intro',
-    variant: 'internal',
-    testID: 'actionLink',
-    phraseVariant: 'intro',
+    children: 'voorwaarden',
+    isInline: true,
+    testID: 'embeddedLink',
+    variant: 'external',
   },
+  render: storyArguments => (
+    <Phrase>
+      Lees de <InlineLink {...storyArguments} /> voordat je verdergaat.
+    </Phrase>
+  ),
 }
 
 /**
@@ -48,7 +55,7 @@ export const InternalIntro: Story = {
 export const External: Story = {
   args: {
     accessibilityHint: 'Opent in webbrowser.',
-    children: 'External',
+    children: 'Externe link',
     variant: 'external',
     testID: 'actionLink',
   },
