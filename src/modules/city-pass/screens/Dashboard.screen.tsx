@@ -12,6 +12,7 @@ import {PassOwners} from '@/modules/city-pass/components/PassOwners'
 import {aboutBlocks} from '@/modules/city-pass/constants'
 import {useGetCityPasses} from '@/modules/city-pass/hooks/useGetCityPasses'
 import {CityPassRouteName} from '@/modules/city-pass/routes'
+import {ModuleSlug} from '@/modules/generated/slugs.generated'
 import {BottomSheetSurvey} from '@/modules/survey/exports/BottomSheetSurvey'
 import {Survey} from '@/modules/survey/exports/Survey'
 
@@ -30,6 +31,7 @@ export const DashboardScreen = ({navigation}: Props) => {
       bottomSheet={<BottomSheetSurvey testID="CityPassSurveyBottomSheet" />}
       hasStickyAlert
       keyboardAware
+      moduleAlertsSlug={ModuleSlug['city-pass']}
       testID="CityPassDashboardScreen">
       <AutomaticLogoutAlert />
       <PassOwners logout={logout} />

@@ -1,6 +1,8 @@
+import type {QueryReturnValue} from '@reduxjs/toolkit/query'
 import {GlobalApiSlug} from '@/environment'
-import {ModuleServerConfig} from '@/modules/types'
+import type {ModuleServerConfig} from '@/modules/types'
 import {baseApi} from '@/services/baseApi'
+import {initModuleAlerts} from '@/store/slices/moduleAlerts'
 import {setCachedServerModules} from '@/store/slices/modules'
 import {VERSION_NUMBER} from '@/utils/version'
 
@@ -26,8 +28,16 @@ export const modulesApi = baseApi.injectEndpoints({
       query: () => ({
         slug: GlobalApiSlug.modules,
         url: `/release/${VERSION_NUMBER}`,
-        afterSuccess: ({data}, {dispatch}) => {
-          dispatch(setCachedServerModules((data as ModulesResponse).modules))
+        afterSuccess: (
+          {data}: QueryReturnValue<ModulesResponse>,
+          {dispatch},
+        ) => {
+          if (!data) {
+            return
+          }
+
+          dispatch(setCachedServerModules(data.modules))
+          dispatch(initModuleAlerts(data.modules))
         },
       }),
     }),

@@ -4,6 +4,7 @@ import {Box} from '@/components/ui/containers/Box'
 import {Column} from '@/components/ui/layout/Column'
 import {Paragraph} from '@/components/ui/text/Paragraph'
 import {Title} from '@/components/ui/text/Title'
+import {ModuleSlug} from '@/modules/generated/slugs.generated'
 import {KingsdayRouteName} from '@/modules/kingsday/routes'
 import {RedirectKey} from '@/modules/redirects/exports/RedirectKey'
 import {ServicesGrid} from '@/modules/service/exports/ServicesGrid'
@@ -13,6 +14,7 @@ import {Survey} from '@/modules/survey/exports/Survey'
 export const KingsdayOverviewScreen = () => (
   <Screen
     keyboardAware
+    moduleAlertsSlug={ModuleSlug.kingsday}
     testID="KingsdayOverviewScreen">
     <Box
       insetHorizontal="sm"

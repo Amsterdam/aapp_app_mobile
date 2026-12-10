@@ -1,21 +1,21 @@
-import {
-  type NavigationState,
-  type PartialState,
-  type PathConfigMap,
+import type {
+  NavigationState,
+  PartialState,
+  PathConfigMap,
 } from '@react-navigation/native'
-import {type StackNavigationOptions} from '@react-navigation/stack'
-import {type RootStackParams, type RouteProp} from '@/app/navigation/types'
-import {
-  type SvgIconName,
-  type SvgIconVariantConfig,
+import type {StackNavigationOptions} from '@react-navigation/stack'
+import type {RootStackParams, RouteProp} from '@/app/navigation/types'
+import type {
+  SvgIconName,
+  SvgIconVariantConfig,
 } from '@/components/ui/media/svgIcons'
-import {type ReduxDispatch} from '@/hooks/redux/types'
+import type {ReduxDispatch} from '@/hooks/redux/types'
 import type {ModuleSlug} from '@/modules/generated/slugs.generated'
-import {type CustomDimensionKeys} from '@/processes/piwik/types'
-import {type ReduxConfig} from '@/store/types/reduxConfig'
-import {type RootState} from '@/store/types/rootState'
+import type {CustomDimensionKeys} from '@/processes/piwik/types'
+import type {ReduxConfig} from '@/store/types/reduxConfig'
+import type {RootState} from '@/store/types/rootState'
 import type {Theme} from '@/themes/themes'
-import {type PushNotification} from '@/types/notification'
+import type {PushNotification} from '@/types/notification'
 
 /**
  * The config properties that are shared between core and non-core modules.
@@ -145,6 +145,10 @@ export type ModuleClientConfig<
  * The server part of a module’s configuration.
  */
 export type ModuleServerConfig = {
+  /**
+   * Module specific maintenance- or status alerts
+   */
+  alerts?: Array<ModuleAlert>
   description: string
   /**
    * The name of the icon to show for the module.
@@ -168,6 +172,21 @@ export type ModuleServerConfig = {
   status: ModuleStatus
   title: string
   version: string
+}
+
+export type ModuleAlert = {
+  body?: string
+  id: string
+  title: string
+  type: ModuleAlertType
+  url?: string
+  urlLabel?: string
+}
+
+export enum ModuleAlertType {
+  error = 'error',
+  info = 'info',
+  warning = 'warning',
 }
 
 export enum ModuleStatus {

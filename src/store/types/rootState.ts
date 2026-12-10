@@ -21,6 +21,7 @@ import type {AlertState} from '@/store/slices/alert'
 import type {EnvironmentState} from '@/store/slices/environment'
 import type {InternetConnectionState} from '@/store/slices/internetConnection'
 import type {MenuState} from '@/store/slices/menu'
+import type {ModuleAlertsState} from '@/store/slices/moduleAlerts'
 import type {ModulesState} from '@/store/slices/modules'
 import type {PermissionsState} from '@/store/slices/permissions'
 import type {ScreenState} from '@/store/slices/screen'
@@ -34,6 +35,7 @@ export type RootState = {
   [ReduxKey.accessCode]: AccessCodeState
   [ReduxKey.address]: AddressState
   [ReduxKey.alert]: AlertState
+  [ReduxKey.moduleAlerts]: ModuleAlertsState
   [ReduxKey.boatCharging]: BoatChargingState
   [ReduxKey.chat]: ChatState
   [ReduxKey.cityPass]: CityPassState

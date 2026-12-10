@@ -1,5 +1,6 @@
 import {Screen} from '@/components/features/screen/Screen'
 import {Tabs} from '@/components/ui/Tabs'
+import {ModuleSlug} from '@/modules/generated/slugs.generated'
 import {AllNews} from '@/modules/news/components/AllNews'
 import {DistrictNews} from '@/modules/news/components/DistrictNews'
 import {SelectDistrictBottomSheet} from '@/modules/news/components/SelectDistrictBottomSheet'
@@ -7,6 +8,7 @@ import {SelectDistrictBottomSheet} from '@/modules/news/components/SelectDistric
 export const NewsDashboardScreen = () => (
   <Screen
     bottomSheet={<SelectDistrictBottomSheet />}
+    moduleAlertsSlug={ModuleSlug.news}
     scroll={false}
     testID="NewsDashboardScreen">
     <Tabs testID="NewsDashboardTabs">
