@@ -5,7 +5,7 @@ export const getUpcomingExceptionDescriptions = (
   visitingHoursExceptions: CityOffice['visitingHours']['exceptions'],
 ) => {
   const today = dayjs().startOf('day')
-  const in7Days = today.add(7, 'day')
+  const in30Days = today.add(30, 'day')
 
   return (visitingHoursExceptions || [])
     .filter(e => {
@@ -13,7 +13,8 @@ export const getUpcomingExceptionDescriptions = (
 
       return (
         d.isSame(today, 'day') ||
-        (d.isAfter(today) && (d.isBefore(in7Days) || d.isSame(in7Days, 'day')))
+        (d.isAfter(today) &&
+          (d.isBefore(in30Days) || d.isSame(in30Days, 'day')))
       )
     })
     .sort((a, b) => dayjs(a.date).diff(dayjs(b.date)))
