@@ -87,7 +87,7 @@ export const LoginStepsScreen = ({navigation}: Props) => {
               isDone={!!isLoggedIn}
               isNextDone={!!accessCode}
               numberIndicator={1}
-              text="Met uw gebruikersnaam en wachtwoord."
+              text="Met uw e-mailadres en wachtwoord."
               title="Inloggen"
             />
             <LoginItem
