@@ -57,6 +57,7 @@ export const WasteGuideSelectRecyclePoint = () => {
       <Gutter height="md" />
       {recyclePoints.map(({address, commercialWaste, id, name}) => (
         <TopTaskButton
+          accessibilityHint="Dubbeltik om dit recyclepunt te kiezen"
           icon={{name: 'recycle'}}
           key={id}
           onPress={() => onPress(id)}
