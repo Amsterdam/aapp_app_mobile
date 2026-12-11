@@ -16,6 +16,7 @@ export const FractionMapNavigationButton = ({
 
   return (
     <InlineLink
+      accessibilityRole="link"
       onPress={() =>
         navigation.navigate(WasteGuideRouteName.wasteGuideFractionMap, {
           id: service_map_id,
