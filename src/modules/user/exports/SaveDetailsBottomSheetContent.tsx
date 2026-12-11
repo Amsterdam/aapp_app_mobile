@@ -2,6 +2,7 @@ import {useFormContext} from 'react-hook-form'
 import {useBottomSheet} from '@/components/features/bottom-sheet/hooks/useBottomSheet'
 import {Button} from '@/components/ui/buttons/Button'
 import {Box} from '@/components/ui/containers/Box'
+import {SingleSelectable} from '@/components/ui/containers/SingleSelectable'
 import {Column} from '@/components/ui/layout/Column'
 import {Row} from '@/components/ui/layout/Row'
 import {Paragraph} from '@/components/ui/text/Paragraph'
@@ -39,14 +40,18 @@ export const SaveDetailsBottomSheetContent = () => {
         <Column gutter="lg">
           {!!shouldSavePhone && (
             <Column gutter="no">
-              <Phrase emphasis="strong">Telefoonnummer</Phrase>
-              <Phrase>{phone}</Phrase>
+              <SingleSelectable>
+                <Phrase emphasis="strong">Telefoonnummer</Phrase>
+                <Phrase>{phone}</Phrase>
+              </SingleSelectable>
             </Column>
           )}
           {!!shouldSaveEmail && (
             <Column gutter="no">
-              <Phrase emphasis="strong">E-mailadres</Phrase>
-              <Phrase>{email}</Phrase>
+              <SingleSelectable>
+                <Phrase emphasis="strong">E-mailadres</Phrase>
+                <Phrase>{email}</Phrase>
+              </SingleSelectable>
             </Column>
           )}
           <Paragraph>
