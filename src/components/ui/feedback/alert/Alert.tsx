@@ -42,25 +42,14 @@ export const Alert = ({
     onClose?.()
   }, [onClose, isReduceMotionEnabled])
 
-  if (externalLink || navigateTo) {
+  if (externalLink || navigateTo || !onClose) {
     return (
       <AlertBase
         {...alert}
         accessibilityLabel={resolvedAccessibilityLabel}
         hasCloseIcon={!!onClose}
         inset={inset}
-        onClose={handleOnClose}
-      />
-    )
-  }
-
-  if (!onClose) {
-    return (
-      <AlertBase
-        {...alert}
-        accessibilityLabel={resolvedAccessibilityLabel}
-        hasCloseIcon={false}
-        inset={inset}
+        {...(onClose ? {onClose: handleOnClose} : {})}
       />
     )
   }
