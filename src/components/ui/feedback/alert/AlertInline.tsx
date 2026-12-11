@@ -13,7 +13,7 @@ export const AlertInline = ({hasIcon = true, ...alert}: Props) => {
 
   useBlurEffect(() => setIsVisible(false))
 
-  if (isEmptyObject({hasIcon, ...alert})) {
+  if (isEmptyObject(alert)) {
     return null
   }
 
