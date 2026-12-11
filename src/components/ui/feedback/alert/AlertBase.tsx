@@ -115,9 +115,14 @@ export const AlertBase = ({
         {!!hasCloseIcon && (
           <Column>
             <Pressable
+              accessibilityElementsHidden={!onClose}
               accessibilityHint="Dubbeltik om deze melding te sluiten."
               accessibilityLabel="Sluit melding"
-              accessible
+              accessible={!!onClose}
+              focusable={!!onClose}
+              importantForAccessibility={
+                onClose ? 'yes' : 'no-hide-descendants'
+              }
               onPress={onClose}
               pointerEvents={onClose ? 'auto' : 'none'}
               style={styles.iconWrapper}

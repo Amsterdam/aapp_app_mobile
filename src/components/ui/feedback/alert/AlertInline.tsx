@@ -8,8 +8,9 @@ type Props = Omit<AlertProps, 'inset'>
 /**
  * Inline alert that can be dismissed by the user.
  */
-export const AlertInline = ({hasIcon = true, ...alert}: Props) => {
+export const AlertInline = (alert: Props) => {
   const [isVisible, setIsVisible] = useState(true)
+  const {hasIcon = true} = alert
 
   useBlurEffect(() => setIsVisible(false))
 
