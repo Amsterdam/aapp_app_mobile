@@ -1,13 +1,12 @@
+import {Alert} from '@/components/ui/feedback/alert/Alert'
 import {AlertVariant} from '@/components/ui/feedback/alert/Alert.types'
-import {AlertBase} from '@/components/ui/feedback/alert/AlertBase'
 import {Phrase} from '@/components/ui/text/Phrase'
 import {CityPassContactPhoneInlineLink} from '@/modules/city-pass/components/CityPassContactPhoneInlineLink'
 import {CITY_PASS_PHONE_NUMBER} from '@/modules/city-pass/constants'
 
 export const CityPassDetailsBlockedAlert = () => (
-  <AlertBase
+  <Alert
     accessibilityLabel={`Wil je de pas deblokkeren of een nieuwe pas aanvragen? Bel dan naar ${CITY_PASS_PHONE_NUMBER}.`}
-
     hasIcon
     testID="CityPassDetailsBlockedAlert"
     text={

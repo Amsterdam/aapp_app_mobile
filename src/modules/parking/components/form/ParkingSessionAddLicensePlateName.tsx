@@ -1,6 +1,6 @@
 import {useEffect, useMemo} from 'react'
 import {useFormContext} from 'react-hook-form'
-import {AlertBase} from '@/components/ui/feedback/alert/AlertBase'
+import {Alert} from '@/components/ui/feedback/alert/Alert'
 import {Notice} from '@/components/ui/feedback/Notice'
 import {TextInputField} from '@/components/ui/forms/input/TextInputField'
 import {Gutter} from '@/components/ui/layout/Gutter'
@@ -44,10 +44,7 @@ export const ParkingSessionAddLicensePlateName = ({
     return (
       <>
         <Gutter />
-        <AlertBase
-          {...alerts.maxLicensePlatesWarning}
-          hasCloseIcon={false}
-        />
+        <Alert {...alerts.maxLicensePlatesWarning} />
       </>
     )
   }

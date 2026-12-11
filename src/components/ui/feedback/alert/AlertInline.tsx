@@ -1,26 +1,19 @@
 import {useState} from 'react'
-import {Pressable} from '@/components/ui/buttons/Pressable'
-import {
-  AlertBase,
-  type AlertBaseProps,
-} from '@/components/ui/feedback/alert/AlertBase'
+import {Alert, type AlertProps} from '@/components/ui/feedback/alert/Alert'
 import {useBlurEffect} from '@/hooks/navigation/useBlurEffect'
 import {isEmptyObject} from '@/utils/object'
 
+type Props = Omit<AlertProps, 'inset'>
+
 /**
  * Inline alert that can be dismissed by the user.
- * This alert does **not** allow for nested links or buttons.
  */
-export const AlertInline = ({
-  inset = 'md',
-  testID,
-  ...alert
-}: Omit<AlertBaseProps, 'navigateTo' | 'externalLink'>) => {
+export const AlertInline = ({hasIcon = true, ...alert}: Props) => {
   const [isVisible, setIsVisible] = useState(true)
 
   useBlurEffect(() => setIsVisible(false))
 
-  if (isEmptyObject(alert)) {
+  if (isEmptyObject({hasIcon, ...alert})) {
     return null
   }
 
@@ -29,17 +22,10 @@ export const AlertInline = ({
   }
 
   return (
-    <Pressable
-      onPress={() => setIsVisible(false)}
-      testID={`${testID}ContainerButton`}
-      variant="transparent">
-      <AlertBase
-        hasCloseIcon
-        hasIcon
-        inset={inset}
-        testID={testID}
-        {...alert}
-      />
-    </Pressable>
+    <Alert
+      onClose={() => setIsVisible(false)}
+      {...alert}
+      hasIcon={hasIcon}
+    />
   )
 }

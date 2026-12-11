@@ -122,6 +122,11 @@ export default defineConfig({
               'Import Pressable and PressableProps from @/components/ui/buttons/Pressable.',
           },
           {
+            name: '@/components/ui/feedback/alert/AlertBase',
+            importNames: ['AlertBase'],
+            message: 'Import Alert from @/components/ui/feedback/alert/Alert.',
+          },
+          {
             name: 'react-native-maps',
             importNames: ['Marker'],
             message: 'Import Marker from @/components/features/map/marker.',

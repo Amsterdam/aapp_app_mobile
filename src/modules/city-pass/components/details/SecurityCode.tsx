@@ -1,10 +1,10 @@
 import {skipToken} from '@reduxjs/toolkit/query'
 import {useCallback, useEffect} from 'react'
-import {Alert, AccessibilityInfo} from 'react-native'
+import {Alert as RNAlert, AccessibilityInfo} from 'react-native'
 import {Button} from '@/components/ui/buttons/Button'
 import {Box} from '@/components/ui/containers/Box'
+import {Alert} from '@/components/ui/feedback/alert/Alert'
 import {AlertVariant} from '@/components/ui/feedback/alert/Alert.types'
-import {AlertBase} from '@/components/ui/feedback/alert/AlertBase'
 import {PleaseWait} from '@/components/ui/feedback/PleaseWait'
 import {SomethingWentWrong} from '@/components/ui/feedback/SomethingWentWrong'
 import {Center} from '@/components/ui/layout/Center'
@@ -46,7 +46,7 @@ export const SecurityCode = ({id}: Props) => {
   const onScreenshot = useCallback(() => {
     const screenshotMessage = 'Dit scherm staat geen schermafdrukken toe'
 
-    Alert.alert(screenshotMessage)
+    RNAlert.alert(screenshotMessage)
     AccessibilityInfo.announceForAccessibilityWithOptions(screenshotMessage, {
       queue: true,
     })
@@ -85,7 +85,7 @@ export const SecurityCode = ({id}: Props) => {
 
   if (cityPasses && !securityCode) {
     return (
-      <AlertBase
+      <Alert
         inset="md"
         testID="CityPassSecurityCodeNegativeAlert"
         text="Deze pas bevat geen beveiligingscode."

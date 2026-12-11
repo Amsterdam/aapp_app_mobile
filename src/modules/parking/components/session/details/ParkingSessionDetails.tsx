@@ -1,7 +1,7 @@
 import {NavigationButton} from '@/components/ui/buttons/NavigationButton'
 import {Box} from '@/components/ui/containers/Box'
+import {Alert} from '@/components/ui/feedback/alert/Alert'
 import {AlertVariant} from '@/components/ui/feedback/alert/Alert.types'
-import {AlertBase} from '@/components/ui/feedback/alert/AlertBase'
 import {Column} from '@/components/ui/layout/Column'
 import {MetaDataCard} from '@/components/ui/MetaDataCard'
 import {InlineLink} from '@/components/ui/text/InlineLink'
@@ -175,8 +175,8 @@ export const ParkingSessionDetails = ({
             {!!currentPermit.money_balance_applicable &&
               'is_paid' in parkingSession &&
               !parkingSession.is_paid && (
-                <AlertBase
-                  hasCloseIcon={false}
+                <Alert
+                  hasIcon
                   testID="ParkingSessionDetailsNotPaidAlert"
                   text="Even geduld."
                   title="We verwerken uw betaling"
