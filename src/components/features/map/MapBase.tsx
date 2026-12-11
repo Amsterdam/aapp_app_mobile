@@ -110,7 +110,7 @@ export const MapBase = ({
                   </View>
                 )}
               </Row>
-              {!isError && (
+              {!!isError && (
                 <View
                   pointerEvents="auto"
                   style={styles.error}>
