@@ -33,8 +33,8 @@ describe('getGroupedOpeningHours', () => {
     const result = getGroupedOpeningHours(hours)
 
     expect(result).toEqual([
-      'Maandag, dinsdag, woensdag en vrijdag van 09.00 tot 17.00 uur',
-      'Donderdag van 09.00 tot 20.00 uur',
+      'Maandag, dinsdag, woensdag en vrijdag van 09.00 uur tot 17.00 uur',
+      'Donderdag van 09.00 uur tot 20.00 uur',
     ])
   })
 
@@ -52,7 +52,7 @@ describe('getGroupedOpeningHours', () => {
     ]
 
     expect(getGroupedOpeningHours(hours)).toEqual([
-      'Woensdag van 10.30 tot 15.00 uur',
+      'Woensdag van 10.30 uur tot 15.00 uur',
     ])
   })
 
@@ -71,8 +71,8 @@ describe('getGroupedOpeningHours', () => {
     ]
 
     expect(getGroupedOpeningHours(hours)).toEqual([
-      'Maandag van 08.00 tot 12.00 uur',
-      'Dinsdag van 09.00 tot 17.00 uur',
+      'Maandag van 08.00 uur tot 12.00 uur',
+      'Dinsdag van 09.00 uur tot 17.00 uur',
     ])
   })
 
@@ -139,15 +139,15 @@ describe('getGroupedOpeningHours', () => {
     const result2 = getGroupedOpeningHours(hours2)
 
     expect(result1).toEqual([
-      'Maandag, dinsdag, woensdag, vrijdag en zaterdag van 09.00 tot 17.00 uur',
-      'Donderdag van 09.00 tot 19.00 uur',
-      'Zondag van 10.00 tot 16.00 uur',
+      'Maandag, dinsdag, woensdag, vrijdag en zaterdag van 09.00 uur tot 17.00 uur',
+      'Donderdag van 09.00 uur tot 19.00 uur',
+      'Zondag van 10.00 uur tot 16.00 uur',
     ])
 
     expect(result2).toEqual([
-      'Maandag van 09.00 tot 17.00 uur',
-      'Donderdag van 09.00 tot 19.00 uur',
-      'Zondag van 10.00 tot 16.00 uur',
+      'Maandag van 09.00 uur tot 17.00 uur',
+      'Donderdag van 09.00 uur tot 19.00 uur',
+      'Zondag van 10.00 uur tot 16.00 uur',
     ])
   })
 })

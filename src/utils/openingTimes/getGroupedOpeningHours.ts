@@ -68,6 +68,6 @@ export const getGroupedOpeningHours = (visitingHours: VisitingHour[]) => {
 
     const sortedDays = Array.from(days).sort((a, b) => a - b)
 
-    return `${joinDays(sortedDays)} van ${formatTime(openH, openM)} tot ${formatTime(closeH, closeM)} uur`
+    return `${joinDays(sortedDays)} van ${formatTime(openH, openM)} uur tot ${formatTime(closeH, closeM)} uur`
   })
 }

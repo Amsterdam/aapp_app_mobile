@@ -24,6 +24,7 @@ export const CityOfficeButton = ({cityOffice}: Props) => {
 
   return (
     <Pressable
+      accessibilityHint="Dubbeltik om dit stadsloket te kiezen"
       onPress={selectCityOffice}
       testID={`ContactCityOffice${cityOffice.identifier}Button`}>
       <Box>
