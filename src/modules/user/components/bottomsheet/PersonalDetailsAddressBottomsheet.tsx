@@ -35,8 +35,8 @@ export const PersonalDetailsAddressBottomsheet = () => {
       insetBottom="md"
       insetHorizontal="md">
       <Column gutter="lg">
-        <Column gutter="xs">
-          <SingleSelectable>
+        <SingleSelectable>
+          <Column gutter="xs">
             <Title
               level="h5"
               text="Adres"
@@ -44,8 +44,8 @@ export const PersonalDetailsAddressBottomsheet = () => {
             <Paragraph>
               {getAddressLineWithCityIfNotAmsterdam(address)}
             </Paragraph>
-          </SingleSelectable>
-        </Column>
+          </Column>
+        </SingleSelectable>
         <Column gutter="xl">
           <Button
             accessibilityHint="Dubbeltik om uw adres te wijzigen"
