@@ -12,6 +12,7 @@ export const PersonalDetailsEmailButton = () => {
 
   return (
     <NavigationButton
+      accessibilityHint={`Dubbeltik om uw e-mailadres ${secureUserEmail ? 'te wijzigen' : 'in te vullen'}`}
       chevronColor="secondary"
       chevronSize="ml"
       description={secureUserEmail ?? 'Vul e-mailadres in'}

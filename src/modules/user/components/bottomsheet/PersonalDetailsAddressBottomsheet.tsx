@@ -2,6 +2,7 @@ import {useEffect} from 'react'
 import {useBottomSheet} from '@/components/features/bottom-sheet/hooks/useBottomSheet'
 import {Button} from '@/components/ui/buttons/Button'
 import {Box} from '@/components/ui/containers/Box'
+import {SingleSelectable} from '@/components/ui/containers/SingleSelectable'
 import {Column} from '@/components/ui/layout/Column'
 import {Paragraph} from '@/components/ui/text/Paragraph'
 import {Title} from '@/components/ui/text/Title'
@@ -35,14 +36,19 @@ export const PersonalDetailsAddressBottomsheet = () => {
       insetHorizontal="md">
       <Column gutter="lg">
         <Column gutter="xs">
-          <Title
-            level="h5"
-            text="Adres"
-          />
-          <Paragraph>{getAddressLineWithCityIfNotAmsterdam(address)}</Paragraph>
+          <SingleSelectable>
+            <Title
+              level="h5"
+              text="Adres"
+            />
+            <Paragraph>
+              {getAddressLineWithCityIfNotAmsterdam(address)}
+            </Paragraph>
+          </SingleSelectable>
         </Column>
         <Column gutter="xl">
           <Button
+            accessibilityHint="Dubbeltik om uw adres te wijzigen"
             label="Wijzigen"
             onPress={() =>
               navigation.navigate(AddressModalName.myAddressForm, {
@@ -53,6 +59,7 @@ export const PersonalDetailsAddressBottomsheet = () => {
             variant="secondary"
           />
           <Button
+            accessibilityHint="Dubbeltik om uw adres te verwijderen"
             label="Verwijderen"
             onPress={() => {
               removeAddress()

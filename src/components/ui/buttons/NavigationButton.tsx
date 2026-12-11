@@ -16,6 +16,7 @@ import type {TitleTokensPerLevel} from '@/themes/tokens/text'
 
 type Props = {
   Icon?: ReactNode
+  accessibilityHint?: TextProps['accessibilityHint']
   accessibilityLabel?: string
   accessibilityLanguage?: TextProps['accessibilityLanguage']
   accessibilityRole?: 'link' | 'button'
@@ -55,10 +56,12 @@ export const NavigationButton = ({
   accessibilityRole = 'link',
   accessibilityLanguage = 'nl-NL',
   accessibilityLabel,
+  accessibilityHint,
   border = false,
   ...props
 }: Props) => (
   <Pressable
+    accessibilityHint={accessibilityHint}
     accessibilityLabel={accessibilityLabel}
     accessibilityLanguage={accessibilityLanguage}
     accessibilityRole={accessibilityRole}
