@@ -1,10 +1,13 @@
 import {View} from 'react-native'
 import {Pressable} from '@/components/ui/buttons/Pressable'
-import {AlertBaseProps} from '@/components/ui/feedback/alert/AlertBase'
-import {AlertNegative} from '@/components/ui/feedback/alert/AlertNegative'
+import {AlertVariant} from '@/components/ui/feedback/alert/Alert.types'
+import {
+  AlertBase,
+  AlertBaseProps,
+} from '@/components/ui/feedback/alert/AlertBase'
 import {useAccessibilityAnnounceEffect} from '@/hooks/accessibility/useAccessibilityAnnounce'
 
-type SomethingWentWrongProps = Omit<AlertBaseProps, 'text'> & {
+type SomethingWentWrongProps = Omit<AlertBaseProps, 'text' | 'variant'> & {
   retryFn?: () => void
   text?: string
 }
@@ -37,11 +40,12 @@ export const SomethingWentWrong = ({
     <Wrapper
       retryFn={retryFn}
       testID={testID}>
-      <AlertNegative
+      <AlertBase
         {...alertProps}
         testID="SomethingWentWrong"
         text={text}
         title={title}
+        variant={AlertVariant.negative}
       />
     </Wrapper>
   )

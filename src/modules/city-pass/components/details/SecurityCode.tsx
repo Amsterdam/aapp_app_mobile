@@ -3,7 +3,8 @@ import {useCallback, useEffect} from 'react'
 import {Alert, AccessibilityInfo} from 'react-native'
 import {Button} from '@/components/ui/buttons/Button'
 import {Box} from '@/components/ui/containers/Box'
-import {AlertNegative} from '@/components/ui/feedback/alert/AlertNegative'
+import {AlertVariant} from '@/components/ui/feedback/alert/Alert.types'
+import {AlertBase} from '@/components/ui/feedback/alert/AlertBase'
 import {PleaseWait} from '@/components/ui/feedback/PleaseWait'
 import {SomethingWentWrong} from '@/components/ui/feedback/SomethingWentWrong'
 import {Center} from '@/components/ui/layout/Center'
@@ -84,10 +85,11 @@ export const SecurityCode = ({id}: Props) => {
 
   if (cityPasses && !securityCode) {
     return (
-      <AlertNegative
+      <AlertBase
         inset="md"
         testID="CityPassSecurityCodeNegativeAlert"
         text="Deze pas bevat geen beveiligingscode."
+        variant={AlertVariant.negative}
       />
     )
   }

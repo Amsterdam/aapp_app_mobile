@@ -176,6 +176,7 @@ export const ParkingSessionDetails = ({
               'is_paid' in parkingSession &&
               !parkingSession.is_paid && (
                 <AlertBase
+                  hasCloseIcon={false}
                   testID="ParkingSessionDetailsNotPaidAlert"
                   text="Even geduld."
                   title="We verwerken uw betaling"
