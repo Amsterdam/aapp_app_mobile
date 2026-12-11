@@ -21,7 +21,6 @@ export const WasteGuideRecyclePointAddress = ({recyclePoint}: Props) => {
     <MetaDataCard
       actions={
         <InlineLink
-          accessibilityRole="link"
           onPress={() => {
             navigate(WasteGuideRouteName.wasteGuideRecyclePointMap)
           }}
