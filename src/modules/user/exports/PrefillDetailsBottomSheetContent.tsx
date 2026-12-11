@@ -48,13 +48,13 @@ export const PrefillDetailsBottomSheetContent = ({callback}: Props) => {
                 callback()
                 close()
               }}
-              testID="UserBottomSheetSaveDetailsSaveButton"
+              testID="UserBottomSheetPrefillDetailsPrefillButton"
             />
             <Button
               flex={1}
               label="Nee, bedankt"
               onPress={close}
-              testID="UserBottomSheetSaveDetailsCancelButton"
+              testID="UserBottomSheetPrefillDetailsCancelButton"
               variant="secondary"
             />
           </Row>
