@@ -203,7 +203,6 @@ export const alerts = {
     text: `Er kunnen niet meer dan ${MAX_LICENSE_PLATES} kentekens worden opgeslagen.`,
     title: 'Maximum aantal kentekens',
     hasIcon: true,
-    hasCloseIcon: true,
     testID: 'ParkingMaxLicensePlatesAlert',
   },
   startSessionSuccess: {

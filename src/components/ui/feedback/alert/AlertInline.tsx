@@ -1,17 +1,16 @@
 import {useState} from 'react'
-import {Pressable} from '@/components/ui/buttons/Pressable'
-import {
-  AlertBase,
-  type AlertBaseProps,
-} from '@/components/ui/feedback/alert/AlertBase'
+import {Alert, type AlertProps} from '@/components/ui/feedback/alert/Alert'
 import {useBlurEffect} from '@/hooks/navigation/useBlurEffect'
 import {isEmptyObject} from '@/utils/object'
+
+type Props = Omit<AlertProps, 'inset'>
 
 /**
  * Inline alert that can be dismissed by the user.
  */
-export const AlertInline = ({inset = 'md', ...alert}: AlertBaseProps) => {
+export const AlertInline = (alert: Props) => {
   const [isVisible, setIsVisible] = useState(true)
+  const {hasIcon = true} = alert
 
   useBlurEffect(() => setIsVisible(false))
 
@@ -24,16 +23,10 @@ export const AlertInline = ({inset = 'md', ...alert}: AlertBaseProps) => {
   }
 
   return (
-    <Pressable
-      onPress={() => setIsVisible(false)}
-      testID={alert.testID}
-      variant="transparent">
-      <AlertBase
-        hasCloseIcon
-        hasIcon
-        inset={inset}
-        {...alert}
-      />
-    </Pressable>
+    <Alert
+      onClose={() => setIsVisible(false)}
+      {...alert}
+      hasIcon={hasIcon}
+    />
   )
 }

@@ -115,8 +115,6 @@ export const MapBase = ({
                   pointerEvents="auto"
                   style={styles.error}>
                   <AlertInline
-                    hasCloseIcon
-                    inset="no"
                     testID="MapBaseSomethingWentWrong"
                     text="Probeer het later nog eens."
                     title="De gegevens kunnen niet worden geladen"

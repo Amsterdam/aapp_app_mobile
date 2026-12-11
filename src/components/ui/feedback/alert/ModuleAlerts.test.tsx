@@ -85,7 +85,7 @@ describe('ModuleAlerts', () => {
   it('dismisses informational alerts from the module alert state', () => {
     const {getByTestId, toJSON, unmount} = renderWithAlerts([informationAlert])
 
-    fireEvent.press(getByTestId('ModuleAlertButton'))
+    fireEvent.press(getByTestId('ModuleAlertContainerButton'))
 
     expect(toJSON()).toBeNull()
 
@@ -104,7 +104,7 @@ describe('ModuleAlerts', () => {
       const alert = {...warningAlert, type}
       const {getByTestId, toJSON, unmount} = renderWithAlerts([alert])
 
-      fireEvent.press(getByTestId('ModuleAlertButton'))
+      fireEvent.press(getByTestId('ModuleAlertContainerButton'))
 
       expect(toJSON()).toBeNull()
 
@@ -121,12 +121,12 @@ describe('ModuleAlerts', () => {
       [warningAlert, informationAlert],
     )
 
-    fireEvent.press(getAllByTestId('ModuleAlertButton')[0])
+    fireEvent.press(getAllByTestId('ModuleAlertContainerButton')[0])
 
     expect(queryByText(warningAlert.title)).toBeNull()
     expect(getAllByTestId('ModuleAlert')).toHaveLength(1)
 
-    fireEvent.press(getByTestId('ModuleAlertButton'))
+    fireEvent.press(getByTestId('ModuleAlertContainerButton'))
 
     expect(toJSON()).toBeNull()
   })

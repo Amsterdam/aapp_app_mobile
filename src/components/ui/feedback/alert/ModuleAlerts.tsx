@@ -1,8 +1,7 @@
 import {useCallback, useState} from 'react'
-import {Pressable} from '@/components/ui/buttons/Pressable'
 import {Box} from '@/components/ui/containers/Box'
+import {Alert} from '@/components/ui/feedback/alert/Alert'
 import {AlertVariant} from '@/components/ui/feedback/alert/Alert.types'
-import {AlertBase} from '@/components/ui/feedback/alert/AlertBase'
 import {Column} from '@/components/ui/layout/Column'
 import type {ModuleSlug} from '@/modules/generated/slugs.generated'
 import {
@@ -11,7 +10,6 @@ import {
 } from '@/modules/types'
 import {useAlert} from '@/store/slices/alert'
 import {useModuleAlerts} from '@/store/slices/moduleAlerts'
-import {getAccessibleLabel} from '@/utils/accessibility/getAccessibleLabel'
 
 type Props = {
   /**
@@ -82,28 +80,14 @@ const ModuleAlert = ({alert, onDismiss}: ModuleAlertProps) => {
   const {type, body, title, url, urlLabel: label} = alert
 
   return (
-    <Pressable
-      accessibilityHint="Tik om deze melding te sluiten."
-      accessibilityLabel={getAccessibleLabel({
-        children: (
-          <>
-            {title}
-            {body}
-          </>
-        ),
-      })}
-      onPress={() => onDismiss(alert)}
-      testID="ModuleAlertButton"
-      variant="transparent">
-      <AlertBase
-        externalLink={url && label ? {url, label} : undefined}
-        hasCloseIcon
-        hasIcon
-        testID="ModuleAlert"
-        text={body}
-        title={title}
-        variant={mapModuleAlertTypeToVariant[type]}
-      />
-    </Pressable>
+    <Alert
+      externalLink={url && label ? {url, label} : undefined}
+      hasIcon
+      onClose={() => onDismiss(alert)}
+      testID="ModuleAlert"
+      text={body}
+      title={title}
+      variant={mapModuleAlertTypeToVariant[type]}
+    />
   )
 }
