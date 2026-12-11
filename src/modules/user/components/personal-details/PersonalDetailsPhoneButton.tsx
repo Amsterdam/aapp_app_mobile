@@ -12,6 +12,7 @@ export const PersonalDetailsPhoneButton = () => {
 
   return (
     <NavigationButton
+      accessibilityHint={`Dubbeltik om uw telefoonnummer ${secureUserPhone ? 'te wijzigen' : 'in te vullen'}`}
       chevronColor="secondary"
       chevronSize="ml"
       description={secureUserPhone ?? 'Vul telefoonnummer in'}

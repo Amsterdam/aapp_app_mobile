@@ -13,6 +13,7 @@ export const PersonalDetailsAddressButton = () => {
 
   return (
     <NavigationButton
+      accessibilityHint={`Dubbeltik om uw adres ${address ? 'te wijzigen' : 'in te vullen'}`}
       chevronColor="secondary"
       chevronSize="ml"
       description={

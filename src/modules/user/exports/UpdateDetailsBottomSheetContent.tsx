@@ -2,6 +2,7 @@ import {useFormContext} from 'react-hook-form'
 import {useBottomSheet} from '@/components/features/bottom-sheet/hooks/useBottomSheet'
 import {Button} from '@/components/ui/buttons/Button'
 import {Box} from '@/components/ui/containers/Box'
+import {SingleSelectable} from '@/components/ui/containers/SingleSelectable'
 import {Column} from '@/components/ui/layout/Column'
 import {Row} from '@/components/ui/layout/Row'
 import {Phrase} from '@/components/ui/text/Phrase'
@@ -39,24 +40,32 @@ export const UpdateDetailsBottomSheetContent = () => {
           {!!shouldSavePhone && (
             <>
               <Column gutter="no">
-                <Phrase emphasis="strong">Uw huidige telefoonnummer</Phrase>
-                <Phrase>{storedPhone}</Phrase>
+                <SingleSelectable>
+                  <Phrase emphasis="strong">Uw huidige telefoonnummer</Phrase>
+                  <Phrase>{storedPhone}</Phrase>
+                </SingleSelectable>
               </Column>
               <Column gutter="no">
-                <Phrase emphasis="strong">Gebruikt telefoonnummer</Phrase>
-                <Phrase>{phone}</Phrase>
+                <SingleSelectable>
+                  <Phrase emphasis="strong">Gebruikt telefoonnummer</Phrase>
+                  <Phrase>{phone}</Phrase>
+                </SingleSelectable>
               </Column>
             </>
           )}
           {!!shouldSaveEmail && (
             <>
               <Column gutter="no">
-                <Phrase emphasis="strong">Uw huidige e-mailadres</Phrase>
-                <Phrase>{storedEmail}</Phrase>
+                <SingleSelectable>
+                  <Phrase emphasis="strong">Uw huidige e-mailadres</Phrase>
+                  <Phrase>{storedEmail}</Phrase>
+                </SingleSelectable>
               </Column>
               <Column gutter="no">
-                <Phrase emphasis="strong">Gebruikt e-mailadres</Phrase>
-                <Phrase>{email}</Phrase>
+                <SingleSelectable>
+                  <Phrase emphasis="strong">Gebruikt e-mailadres</Phrase>
+                  <Phrase>{email}</Phrase>
+                </SingleSelectable>
               </Column>
             </>
           )}
