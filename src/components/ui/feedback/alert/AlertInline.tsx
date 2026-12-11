@@ -9,8 +9,13 @@ import {isEmptyObject} from '@/utils/object'
 
 /**
  * Inline alert that can be dismissed by the user.
+ * This alert does **not** allow for nested links or buttons.
  */
-export const AlertInline = ({inset = 'md', ...alert}: AlertBaseProps) => {
+export const AlertInline = ({
+  inset = 'md',
+  testID,
+  ...alert
+}: Omit<AlertBaseProps, 'navigateTo' | 'externalLink'>) => {
   const [isVisible, setIsVisible] = useState(true)
 
   useBlurEffect(() => setIsVisible(false))
@@ -26,12 +31,13 @@ export const AlertInline = ({inset = 'md', ...alert}: AlertBaseProps) => {
   return (
     <Pressable
       onPress={() => setIsVisible(false)}
-      testID={alert.testID}
+      testID={`${testID}ContainerButton`}
       variant="transparent">
       <AlertBase
         hasCloseIcon
         hasIcon
         inset={inset}
+        testID={testID}
         {...alert}
       />
     </Pressable>
