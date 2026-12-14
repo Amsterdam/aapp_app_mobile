@@ -45,7 +45,7 @@ export const useAccessCodeGateState = (
   }
 
   if (!accessCode || isLoginStepsActive) {
-    return AccessCodeGateStateName.setup
+    return AccessCodeGateStateName.allowed
   }
 
   if (attemptsLeft > 0) {
