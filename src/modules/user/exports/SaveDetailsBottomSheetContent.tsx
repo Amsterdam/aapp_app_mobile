@@ -41,16 +41,24 @@ export const SaveDetailsBottomSheetContent = () => {
           {!!shouldSavePhone && (
             <Column gutter="no">
               <SingleSelectable>
-                <Phrase emphasis="strong">Telefoonnummer</Phrase>
-                <Phrase>{phone}</Phrase>
+                <Phrase
+                  accessible={false}
+                  emphasis="strong">
+                  Telefoonnummer
+                </Phrase>
+                <Phrase accessible={false}>{phone}</Phrase>
               </SingleSelectable>
             </Column>
           )}
           {!!shouldSaveEmail && (
             <Column gutter="no">
               <SingleSelectable>
-                <Phrase emphasis="strong">E-mailadres</Phrase>
-                <Phrase>{email}</Phrase>
+                <Phrase
+                  accessible={false}
+                  emphasis="strong">
+                  E-mailadres
+                </Phrase>
+                <Phrase accessible={false}>{email}</Phrase>
               </SingleSelectable>
             </Column>
           )}

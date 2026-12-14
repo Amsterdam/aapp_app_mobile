@@ -29,16 +29,24 @@ export const PrefillDetailsBottomSheetContent = ({callback}: Props) => {
           {!!storedPhone && (
             <Column gutter="no">
               <SingleSelectable>
-                <Phrase emphasis="strong">Telefoonnummer</Phrase>
-                <Phrase>{storedPhone}</Phrase>
+                <Phrase
+                  accessible={false}
+                  emphasis="strong">
+                  Telefoonnummer
+                </Phrase>
+                <Phrase accessible={false}>{storedPhone}</Phrase>
               </SingleSelectable>
             </Column>
           )}
           {!!storedEmail && (
             <Column gutter="no">
               <SingleSelectable>
-                <Phrase emphasis="strong">E-mailadres</Phrase>
-                <Phrase>{storedEmail}</Phrase>
+                <Phrase
+                  accessible={false}
+                  emphasis="strong">
+                  E-mailadres
+                </Phrase>
+                <Phrase accessible={false}>{storedEmail}</Phrase>
               </SingleSelectable>
             </Column>
           )}

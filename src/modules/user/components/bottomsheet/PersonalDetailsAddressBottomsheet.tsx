@@ -35,13 +35,14 @@ export const PersonalDetailsAddressBottomsheet = () => {
       insetBottom="md"
       insetHorizontal="md">
       <Column gutter="lg">
-        <SingleSelectable>
+        <SingleSelectable accessibilityRole="header">
           <Column gutter="xs">
             <Title
+              accessible={false}
               level="h5"
               text="Adres"
             />
-            <Paragraph>
+            <Paragraph accessible={false}>
               {getAddressLineWithCityIfNotAmsterdam(address)}
             </Paragraph>
           </Column>

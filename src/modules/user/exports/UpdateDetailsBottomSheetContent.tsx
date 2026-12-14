@@ -41,14 +41,22 @@ export const UpdateDetailsBottomSheetContent = () => {
             <>
               <Column gutter="no">
                 <SingleSelectable>
-                  <Phrase emphasis="strong">Uw huidige telefoonnummer</Phrase>
-                  <Phrase>{storedPhone}</Phrase>
+                  <Phrase
+                    accessible={false}
+                    emphasis="strong">
+                    Uw huidige telefoonnummer
+                  </Phrase>
+                  <Phrase accessible={false}>{storedPhone}</Phrase>
                 </SingleSelectable>
               </Column>
               <Column gutter="no">
                 <SingleSelectable>
-                  <Phrase emphasis="strong">Gebruikt telefoonnummer</Phrase>
-                  <Phrase>{phone}</Phrase>
+                  <Phrase
+                    accessible={false}
+                    emphasis="strong">
+                    Gebruikt telefoonnummer
+                  </Phrase>
+                  <Phrase accessible={false}>{phone}</Phrase>
                 </SingleSelectable>
               </Column>
             </>
@@ -57,14 +65,22 @@ export const UpdateDetailsBottomSheetContent = () => {
             <>
               <Column gutter="no">
                 <SingleSelectable>
-                  <Phrase emphasis="strong">Uw huidige e-mailadres</Phrase>
-                  <Phrase>{storedEmail}</Phrase>
+                  <Phrase
+                    accessible={false}
+                    emphasis="strong">
+                    Uw huidige e-mailadres
+                  </Phrase>
+                  <Phrase accessible={false}>{storedEmail}</Phrase>
                 </SingleSelectable>
               </Column>
               <Column gutter="no">
                 <SingleSelectable>
-                  <Phrase emphasis="strong">Gebruikt e-mailadres</Phrase>
-                  <Phrase>{email}</Phrase>
+                  <Phrase
+                    accessible={false}
+                    emphasis="strong">
+                    Gebruikt e-mailadres
+                  </Phrase>
+                  <Phrase accessible={false}>{email}</Phrase>
                 </SingleSelectable>
               </Column>
             </>
