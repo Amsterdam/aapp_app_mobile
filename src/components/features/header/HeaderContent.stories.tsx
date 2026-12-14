@@ -1,8 +1,8 @@
 import type {Meta, StoryObj} from '@storybook/react-native-web-vite'
-import {action} from 'storybook/actions'
 import {Text} from 'react-native'
-import type {HeaderProps} from './types'
+import {action} from 'storybook/actions'
 import {HeaderContent} from './HeaderContent'
+import type {HeaderProps} from './types'
 
 const navigation = {
   goBack: action('goBack'),
@@ -17,13 +17,10 @@ const SideComponent = () => <Text>More</Text>
 
 const meta = {
   component: HeaderContent,
-  render: headerProps => (
-    <HeaderContent
-      {...headerProps}
-      navigation={navigation}
-      route={route}
-    />
-  ),
+  args: {
+    navigation,
+    route,
+  },
 } satisfies Meta<typeof HeaderContent>
 
 export default meta
