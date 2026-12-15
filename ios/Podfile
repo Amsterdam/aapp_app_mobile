@@ -81,7 +81,7 @@ target 'AmsterdamApp' do
       installer,
       config[:reactNativePath],
       :mac_catalyst_enabled => false,
-      :ccache_enabled => true
+      :ccache_enabled => false
     )
 
     installer.pods_project.targets.each do |target|
