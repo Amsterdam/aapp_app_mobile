@@ -57,11 +57,13 @@ export const PersonalDetailsEmailBottomsheet = () => {
           />
           <Column gutter="xl">
             <Button
+              accessibilityHint="Dubbeltik om uw e-mailadres op te slaan"
               label="Opslaan"
               onPress={form.handleSubmit(saveEmailAddress)}
               testID="PersonalDetailsEmailBottomsheetSaveButton"
             />
             <Button
+              accessibilityHint="Dubbeltik om uw e-mailadres te verwijderen"
               label="Verwijderen"
               onPress={deleteEmailAddress}
               testID="PersonalDetailsEmailBottomsheetDeleteButton"

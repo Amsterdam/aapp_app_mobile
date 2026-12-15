@@ -60,11 +60,13 @@ export const PersonalDetailsPhoneBottomsheet = () => {
           />
           <Column gutter="xl">
             <Button
+              accessibilityHint="Dubbeltik om uw telefoonnummer op te slaan"
               label="Opslaan"
               onPress={form.handleSubmit(savePhoneNumber)}
               testID="PersonalDetailsPhoneBottomsheetSaveButton"
             />
             <Button
+              accessibilityHint="Dubbeltik om uw telefoonnummer te verwijderen"
               label="Verwijderen"
               onPress={deletePhoneNumber}
               testID="PersonalDetailsPhoneBottomsheetDeleteButton"

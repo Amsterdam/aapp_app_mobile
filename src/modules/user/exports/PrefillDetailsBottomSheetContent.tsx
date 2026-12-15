@@ -1,6 +1,7 @@
 import {useBottomSheet} from '@/components/features/bottom-sheet/hooks/useBottomSheet'
 import {Button} from '@/components/ui/buttons/Button'
 import {Box} from '@/components/ui/containers/Box'
+import {SingleSelectable} from '@/components/ui/containers/SingleSelectable'
 import {Column} from '@/components/ui/layout/Column'
 import {Row} from '@/components/ui/layout/Row'
 import {Phrase} from '@/components/ui/text/Phrase'
@@ -27,14 +28,26 @@ export const PrefillDetailsBottomSheetContent = ({callback}: Props) => {
         <Column gutter="lg">
           {!!storedPhone && (
             <Column gutter="no">
-              <Phrase emphasis="strong">Telefoonnummer</Phrase>
-              <Phrase>{storedPhone}</Phrase>
+              <SingleSelectable>
+                <Phrase
+                  accessible={false}
+                  emphasis="strong">
+                  Telefoonnummer
+                </Phrase>
+                <Phrase accessible={false}>{storedPhone}</Phrase>
+              </SingleSelectable>
             </Column>
           )}
           {!!storedEmail && (
             <Column gutter="no">
-              <Phrase emphasis="strong">E-mailadres</Phrase>
-              <Phrase>{storedEmail}</Phrase>
+              <SingleSelectable>
+                <Phrase
+                  accessible={false}
+                  emphasis="strong">
+                  E-mailadres
+                </Phrase>
+                <Phrase accessible={false}>{storedEmail}</Phrase>
+              </SingleSelectable>
             </Column>
           )}
           <Row
