@@ -50,25 +50,25 @@ steps:
       condition: eq('${{ parameters.platform }}', 'ios')
 
   # Install Ccache
-  - script: |
-      brew install ccache
-      echo "##vso[task.prependpath]/usr/local/opt/ccache/libexec"
-    displayName: 'Install Ccache'
+  # - script: |
+  #     brew install ccache
+  #     echo "##vso[task.prependpath]/usr/local/opt/ccache/libexec"
+  #   displayName: 'Install Ccache'
 
-  # Set ccache compiler_check to content
-  - script: |
-      ccache --set-config=compiler_check=content
-      ccache --set-config=max_size=20G
-    displayName: 'Set ccache compiler_check to content'
+  # # Set ccache compiler_check to content
+  # - script: |
+  #     ccache --set-config=compiler_check=content
+  #     ccache --set-config=max_size=20G
+  #   displayName: 'Set ccache compiler_check to content'
 
-  - task: Cache@2
-    inputs:
-      key: 'ccache | "$(Agent.OS)$(Agent.OSArchitecture)" | ${{ parameters.platform }} | ${{ parameters.variant }} | "$(REACT_NATIVE_VERSION)" | **/package-lock.json'
-      path: $(CCACHE_DIR)
-      cacheHitVar: CCACHE_CACHE_RESTORED
-      restoreKeys: |
-        ccache | "$(Agent.OS)$(Agent.OSArchitecture)" | ${{ parameters.platform }} | ${{ parameters.variant }} | "$(REACT_NATIVE_VERSION)"
-    displayName: 'Cache ccache directory'
+  # - task: Cache@2
+  #   inputs:
+  #     key: 'ccache | "$(Agent.OS)$(Agent.OSArchitecture)" | ${{ parameters.platform }} | ${{ parameters.variant }} | "$(REACT_NATIVE_VERSION)" | **/package-lock.json'
+  #     path: $(CCACHE_DIR)
+  #     cacheHitVar: CCACHE_CACHE_RESTORED
+  #     restoreKeys: |
+  #       ccache | "$(Agent.OS)$(Agent.OSArchitecture)" | ${{ parameters.platform }} | ${{ parameters.variant }} | "$(REACT_NATIVE_VERSION)"
+  #   displayName: 'Cache ccache directory'
 
   - task: Cache@2
     inputs:
@@ -151,9 +151,9 @@ steps:
       PIWIK_PRO_URL_ACCEPT: $(PIWIK_PRO_URL_ACCEPT)
       VERSION: $(VERSION)
 
-  - script: |
-      ccache -s # Show ccache stats
-    displayName: 'Show ccache stats'
+  # - script: |
+  #     ccache -s # Show ccache stats
+  #   displayName: 'Show ccache stats'
 
   # Handle artifacts
   - template: ./copy-generic-artifacts.yml
