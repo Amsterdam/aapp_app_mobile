@@ -110,6 +110,11 @@ const config: StorybookConfig = {
               require.resolve('./mocks/react-native-linear-gradient'),
           },
           {
+            find: 'react-native-restart-newarch',
+            replacement:
+              require.resolve('./mocks/react-native-restart-newarch'),
+          },
+          {
             find: 'react-native',
             replacement: 'react-native-web',
           },
