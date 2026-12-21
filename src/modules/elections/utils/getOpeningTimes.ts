@@ -1,4 +1,5 @@
-import {dayjsFromUnix} from '@/utils/datetime/dayjs'
+import {formatTemporal} from '@/utils/datetime/formatTemporal'
+import {fromUnixSeconds} from '@/utils/datetime/fromUnixSeconds'
 
 export const getOpeningTimes = (openingTimes: number[][] | undefined) => {
   if (!openingTimes || !openingTimes.length) {
@@ -11,8 +12,8 @@ export const getOpeningTimes = (openingTimes: number[][] | undefined) => {
     return ''
   }
 
-  const startDate = dayjsFromUnix(start)
-  const endDate = dayjsFromUnix(end)
+  const startDate = fromUnixSeconds(start)
+  const endDate = fromUnixSeconds(end)
 
-  return `${startDate.format('HH.mm')} tot ${endDate.format('HH.mm')} uur`
+  return `${formatTemporal(startDate, 'HH.mm')} tot ${formatTemporal(endDate, 'HH.mm')} uur`
 }

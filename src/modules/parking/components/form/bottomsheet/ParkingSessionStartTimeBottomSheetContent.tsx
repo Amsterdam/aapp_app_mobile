@@ -9,13 +9,20 @@ import {ParkingSessionDateTime} from '@/modules/parking/components/form/bottomsh
 import {ParkingSessionTodayTomorrowStartTime} from '@/modules/parking/components/form/bottomsheet/ParkingSessionTodayTomorrowStartTime'
 import {useCurrentParkingPermit} from '@/modules/parking/hooks/useCurrentParkingPermit'
 import {useParkingSession} from '@/modules/parking/hooks/useParkingSession'
-import {dayjs, type Dayjs} from '@/utils/datetime/dayjs'
+import {addDateTime} from '@/utils/datetime/addDateTime'
+import {endOfDay} from '@/utils/datetime/temporal'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 
 export const ParkingSessionStartTimeBottomSheetContent = () => {
   const currentPermit = useCurrentParkingPermit()
   const {
     field: {value: startTime, onChange},
-  } = useController<{startTime: Dayjs}, 'startTime'>({
+  } = useController<
+    {
+      startTime: Temporal.ZonedDateTime
+    },
+    'startTime'
+  >({
     name: 'startTime',
   })
   const {startTimeRef, userHasEditedStart} = useParkingSession()
@@ -40,9 +47,9 @@ export const ParkingSessionStartTimeBottomSheetContent = () => {
       ) : (
         <ParkingSessionDateTime
           dateTime={startTime}
-          maxDateTime={dayjs()
-            .add(max_session_length_in_days, 'day')
-            .endOf('day')}
+          maxDateTime={endOfDay(
+            addDateTime(toZonedDateTime(), max_session_length_in_days, 'day'),
+          )}
           minDateTime={startTimeRef.current}
           setDateTime={newTime => {
             userHasEditedStart.current = true

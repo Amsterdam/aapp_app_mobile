@@ -19,6 +19,9 @@ export const weekDayMapping: Record<
 
 export const weekDayNumbers = [0, 1, 2, 3, 4, 5, 6] as WeekdayNumber[]
 
+export const weekDayNumber = (day: Temporal.ZonedDateTime): WeekdayNumber =>
+  (day.dayOfWeek % 7) as WeekdayNumber
+
 /**
  * Returns numbers from 0 (Sunday) to 6 (Saturday).
  */

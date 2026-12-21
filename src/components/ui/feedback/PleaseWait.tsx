@@ -1,11 +1,12 @@
-import {useEffect, useRef, useState} from 'react'
+import {useEffect, useState} from 'react'
 import {Box} from '@/components/ui/containers/Box'
 import {Center} from '@/components/ui/layout/Center'
 import {Column} from '@/components/ui/layout/Column'
 import {Icon} from '@/components/ui/media/Icon'
 import {Phrase} from '@/components/ui/text/Phrase'
 import {type TestProps} from '@/components/ui/types'
-import {dayjs} from '@/utils/datetime/dayjs'
+import {diffSeconds} from '@/utils/datetime/temporal'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 
 type Props = {
   grow?: boolean
@@ -46,23 +47,27 @@ export const PleaseWait = ({
   testID,
 }: Props) => {
   const [elapsedTime, setElapsedTime] = useState(0)
-  const startTimeRef = useRef<number | null>(showFeedback ? Date.now() : null)
+  const [startTime] = useState(() => (showFeedback ? Date.now() : null))
 
   useEffect(() => {
-    const countFrom = startedTimeStamp || startTimeRef.current
+    const countFrom = startedTimeStamp || startTime
 
     if (!countFrom) {
       return
     }
 
     const interval = setInterval(() => {
-      setElapsedTime(Math.abs(dayjs(countFrom).diff(dayjs(), 'second')))
+      setElapsedTime(
+        Math.abs(
+          diffSeconds(toZonedDateTime(), toZonedDateTime(countFrom), 'trunc'),
+        ),
+      )
     }, 1000)
 
     return () => {
       clearInterval(interval)
     }
-  }, [startedTimeStamp, startTimeRef])
+  }, [startedTimeStamp, startTime])
 
   const feedback = getElapsedTimeFeedback(elapsedTime)
 

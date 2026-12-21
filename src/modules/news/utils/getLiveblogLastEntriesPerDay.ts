@@ -1,20 +1,23 @@
 import type {LiveblogItem} from '@/modules/news/types'
-import {dayjs} from '@/utils/datetime/dayjs'
+import {compareDateTime} from '@/utils/datetime/compareDateTime'
+import {formatTemporal} from '@/utils/datetime/formatTemporal'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 
 export const getLiveblogLastEntriesPerDay = (items: LiveblogItem[] = []) =>
   new Set(
     Object.values(
       items.reduce<Record<string, LiveblogItem>>((days, item) => {
-        const itemDate = dayjs(item.creation_datetime)
-        const key = itemDate.format('DD-MM-YYYY')
-
+        const itemDate = toZonedDateTime(item.creation_datetime)
+        const key = formatTemporal(itemDate, 'DD-MM-YYYY')
         const existingItem = days[key]
-
         const existingDate = existingItem
-          ? dayjs(existingItem.creation_datetime)
+          ? toZonedDateTime(existingItem.creation_datetime)
           : null
 
-        days[key] = existingDate?.isAfter(itemDate) ? existingItem : item
+        days[key] =
+          existingDate && compareDateTime(existingDate, itemDate) > 0
+            ? existingItem
+            : item
 
         return days
       }, {}),

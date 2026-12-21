@@ -14,7 +14,8 @@ import {useSelectedAddress} from '@/modules/address/exports/hooks/useSelectedAdd
 import {getAddressLine1} from '@/modules/address/exports/utils/addDerivedAddressFields'
 import {ModuleSlug} from '@/modules/generated/slugs.generated'
 import {selectApi} from '@/store/slices/environment'
-import {dayjs} from '@/utils/datetime/dayjs'
+import {formatTemporal} from '@/utils/datetime/formatTemporal'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 import {saveFile} from '@/utils/saveFile'
 
 export const WasteGuideCalendarMenu = () => {
@@ -56,7 +57,7 @@ export const WasteGuideCalendarMenu = () => {
 
     void saveFile({
       downloadUri: pdfUrl,
-      fileName: `Afvalkalender_${dayjs().format('DD-MM-YYYY')}_${addressLine1.replaceAll(' ', '_')}.pdf`,
+      fileName: `Afvalkalender_${formatTemporal(toZonedDateTime(), 'DD-MM-YYYY')}_${addressLine1.replaceAll(' ', '_')}.pdf`,
     })
   }, [pdfUrl, addressLine1])
 

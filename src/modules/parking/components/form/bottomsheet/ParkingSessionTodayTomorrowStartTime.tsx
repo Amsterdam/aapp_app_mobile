@@ -4,9 +4,14 @@ import {RadioGroup} from '@/components/ui/forms/RadioGroup'
 import {Track} from '@/components/ui/layout/Track'
 import {ParkingStartSessionDatePicker} from '@/modules/parking/components/form/bottomsheet/ParkingStartSessionDatePicker'
 import {useParkingSession} from '@/modules/parking/hooks/useParkingSession'
-import {Dayjs, dayjs} from '@/utils/datetime/dayjs'
+import {addDateTime} from '@/utils/datetime/addDateTime'
+import {compareDateTime} from '@/utils/datetime/compareDateTime'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 
-type FieldValues = {endTime?: Dayjs; startTime: Dayjs}
+type FieldValues = {
+  endTime?: Temporal.ZonedDateTime
+  startTime: Temporal.ZonedDateTime
+}
 
 export const ParkingSessionTodayTomorrowStartTime = () => {
   const {
@@ -21,7 +26,9 @@ export const ParkingSessionTodayTomorrowStartTime = () => {
   })
   const {startTimeRef, userHasEditedStart} = useParkingSession()
   const getStartTimeIsToday = useCallback(
-    (start: Dayjs) => start.isSame(dayjs(startTimeRef.current), 'day'),
+    (start: Temporal.ZonedDateTime) =>
+      compareDateTime(start, toZonedDateTime(startTimeRef.current), 'day') ===
+      0,
     [startTimeRef],
   )
 
@@ -36,21 +43,22 @@ export const ParkingSessionTodayTomorrowStartTime = () => {
           let tempStartTime = startTime
 
           if (value === 'Today' && !getStartTimeIsToday(tempStartTime)) {
-            tempStartTime = tempStartTime.subtract(1, 'day')
+            tempStartTime = addDateTime(tempStartTime, -1, 'day')
           }
 
           if (value === 'Tomorrow' && getStartTimeIsToday(tempStartTime)) {
-            tempStartTime = tempStartTime.add(1, 'day')
+            tempStartTime = addDateTime(tempStartTime, 1, 'day')
           }
 
           userHasEditedStart.current = true
           onChangeStartTime(tempStartTime)
 
           if (endTime) {
-            const newEndTime = endTime
-              .set('date', tempStartTime.date())
-              .set('month', tempStartTime.month())
-              .set('year', tempStartTime.year())
+            const newEndTime = endTime.with({
+              year: tempStartTime.year,
+              month: tempStartTime.month,
+              day: tempStartTime.day,
+            })
 
             onChangeEndTime(newEndTime)
           }

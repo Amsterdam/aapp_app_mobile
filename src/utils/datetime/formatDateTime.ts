@@ -1,15 +1,13 @@
-import type {Dayjs} from 'dayjs'
-import {processDateInput} from '@/utils/datetime/isDayjsOrDate'
+import {formatTemporal} from '@/utils/datetime/formatTemporal'
+import {type DateTimeInput} from '@/utils/datetime/types'
 
 /**
  * Converts string to date
  */
-export const formatDateTime = (
-  date: string | number | Dayjs | null | undefined,
-) => {
+export const formatDateTime = (date: DateTimeInput) => {
   if (!date) {
     return ''
   }
 
-  return processDateInput(date).format('D MMMM YYYY HH.mm:ss')
+  return formatTemporal(date, 'D MMMM YYYY HH.mm:ss')
 }

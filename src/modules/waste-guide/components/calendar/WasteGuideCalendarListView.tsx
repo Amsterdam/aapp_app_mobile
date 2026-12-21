@@ -10,6 +10,7 @@ import {WasteFractionIcon} from '@/modules/waste-guide/components/WasteFractionI
 import {WasteGuideRouteName} from '@/modules/waste-guide/routes'
 import {WasteGuideCalendarEvent} from '@/modules/waste-guide/types'
 import {getWasteCalendarListSections} from '@/modules/waste-guide/utils/getWasteCalendarListSections'
+import {formatTemporal} from '@/utils/datetime/formatTemporal'
 import {capitalizeString} from '@/utils/transform/capitalizeString'
 
 type Props = {
@@ -38,7 +39,7 @@ export const WasteGuideCalendarListView = ({calendar}: Props) => {
           insetHorizontal="md">
           <Column gutter="md">
             <Phrase emphasis="strong">
-              {capitalizeString(item.eventDate.format('dddd D MMMM'))}
+              {capitalizeString(formatTemporal(item.eventDate, 'dddd D MMMM'))}
               {item.isToday ? ' (vandaag)' : ''}
             </Phrase>
             <Column gutter="lg">
@@ -56,7 +57,7 @@ export const WasteGuideCalendarListView = ({calendar}: Props) => {
                       fractionCode: event.code,
                     })
                   }}
-                  testID={`WasteGuideList${item.eventDate.format('YYYY-MM-DD')}${event.code}FractionButton`}
+                  testID={`WasteGuideList${formatTemporal(item.eventDate, 'YYYY-MM-DD')}${event.code}FractionButton`}
                   title={event.label}
                 />
               ))}

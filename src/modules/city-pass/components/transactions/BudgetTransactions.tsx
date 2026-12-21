@@ -7,9 +7,10 @@ import {TransactionHistory} from '@/modules/city-pass/components/transactions/Tr
 import {SOMETHING_WENT_WRONG_TEXT} from '@/modules/city-pass/constants'
 import {useGetBudgetTransactionsQuery} from '@/modules/city-pass/service'
 import {CityPass, TransactionType} from '@/modules/city-pass/types'
-import {dayjs} from '@/utils/datetime/dayjs'
+import {compareDateTime} from '@/utils/datetime/compareDateTime'
 import {formatDate} from '@/utils/datetime/formatDate'
 import {getPreviousYear} from '@/utils/datetime/getPreviousYear'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 
 type Props = {
   budgetCode: string
@@ -51,8 +52,12 @@ export const BudgetTransactions = ({
   const previousYear = getPreviousYear(dateEnd)
   const previousYearFormatted = formatDate(previousYear)
 
-  const budgetTransactionsFiltered = budgetTransactions.filter(transaction =>
-    previousYear.isBefore(dayjs(transaction.datePublished)),
+  const budgetTransactionsFiltered = budgetTransactions.filter(
+    transaction =>
+      compareDateTime(
+        previousYear,
+        toZonedDateTime(transaction.datePublished),
+      ) < 0,
   )
 
   return (

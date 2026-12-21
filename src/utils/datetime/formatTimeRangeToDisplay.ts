@@ -1,11 +1,13 @@
-import type {DurationUnitType} from 'dayjs/plugin/duration'
 import simplur from 'simplur'
-import type {Dayjs} from '@/utils/datetime/dayjs'
-import {processDateInput} from '@/utils/datetime/isDayjsOrDate'
+import {addDateTime} from '@/utils/datetime/addDateTime'
+import {compareDateTime} from '@/utils/datetime/compareDateTime'
+import {diffHours, diffMinutes, diffSeconds} from '@/utils/datetime/temporal'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
+import {type DateUnit} from '@/utils/datetime/types'
 
 export type Options = {
   format?: 'default' | 'short' | 'veryShort'
-  smallestUnit?: Extract<DurationUnitType, 'seconds' | 'minutes' | 'hours'>
+  smallestUnit?: Extract<DateUnit, 'seconds' | 'minutes' | 'hours'>
 }
 
 const formatHours = (hours: number, format: NonNullable<Options['format']>) => {
@@ -32,16 +34,24 @@ const formatSeconds = (
   return simplur`${seconds} second[e|en]`
 }
 
-const getDurationParts = (start: Dayjs, end: Dayjs) => {
-  const isNegative = end.isBefore(start)
+const getDurationParts = (
+  start: Temporal.ZonedDateTime,
+  end: Temporal.ZonedDateTime,
+) => {
+  const isNegative = compareDateTime(end, start) < 0
   const earlier = isNegative ? end : start
   const later = isNegative ? start : end
 
-  const hours = later.diff(earlier, 'hour')
-  const minutes = later.diff(earlier.add(hours, 'hour'), 'minute')
-  const seconds = later.diff(
-    earlier.add(hours, 'hour').add(minutes, 'minute'),
-    'second',
+  const hours = diffHours(earlier, later, 'trunc')
+  const minutes = diffMinutes(
+    addDateTime(earlier, hours, 'hour'),
+    later,
+    'trunc',
+  )
+  const seconds = diffSeconds(
+    addDateTime(addDateTime(earlier, hours, 'hour'), minutes, 'minute'),
+    later,
+    'trunc',
   )
 
   return {isNegative, hours, minutes, seconds}
@@ -100,12 +110,12 @@ const constructTimeString = (
 }
 
 export const formatTimeRangeToDisplay = (
-  startTime: string | Dayjs,
-  endTime: string | Dayjs,
+  startTime: string | Temporal.ZonedDateTime,
+  endTime: string | Temporal.ZonedDateTime,
   options: Options = {},
 ) => {
-  const start = processDateInput(startTime)
-  const end = processDateInput(endTime)
+  const start = toZonedDateTime(startTime)
+  const end = toZonedDateTime(endTime)
   const {isNegative, hours, minutes, seconds} = getDurationParts(start, end)
   const sign = isNegative ? '- ' : ''
 

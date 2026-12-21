@@ -40,7 +40,10 @@ describe('getLiveblogLastEntriesPerDay', () => {
     const morningEntry = createLiveblogItem(1, '2026-06-09T08:00:00.000Z')
     const eveningEntry = createLiveblogItem(2, '2026-06-09T20:00:00.000Z')
     const nextDayEntry = createLiveblogItem(3, '2026-06-10T09:30:00.000Z')
-    const nextDayLaterEntry = createLiveblogItem(4, '2026-06-10T22:15:00.000Z')
+    const nextDayLaterEntry = createLiveblogItem(
+      4,
+      '2026-06-10T22:15:00.000+02:00',
+    )
 
     expect(
       Array.from(

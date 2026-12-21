@@ -3,7 +3,7 @@ import {Button} from '@/components/ui/buttons/Button'
 import {useNavigation} from '@/hooks/navigation/useNavigation'
 import {ParkingRouteName} from '@/modules/parking/routes'
 import {ParkingSession} from '@/modules/parking/types'
-import {dayjs} from '@/utils/datetime/dayjs'
+import {compareDateTime} from '@/utils/datetime/compareDateTime'
 
 type Props = {
   parkingSession: ParkingSession
@@ -20,7 +20,7 @@ export const ParkingSessionDetailsAdjustEndTimeButton = ({
   return (
     <Button
       label={
-        dayjs(parkingSession.start_date_time).isAfter(dayjs())
+        compareDateTime(parkingSession.start_date_time) > 0
           ? 'Aanpassen'
           : 'Eindtijd aanpassen'
       }

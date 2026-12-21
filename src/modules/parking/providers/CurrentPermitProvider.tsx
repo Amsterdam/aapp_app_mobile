@@ -11,7 +11,9 @@ import {useStore} from '@/hooks/redux/useStore'
 import {useGetCurrentParkingPermit} from '@/modules/parking/hooks/useGetCurrentParkingPermit'
 import {CurrentPermitContext} from '@/modules/parking/providers/CurrentPermit.context'
 import {logout} from '@/modules/parking/utils/logout'
-import {dayjs} from '@/utils/datetime/dayjs'
+import {addDateTime} from '@/utils/datetime/addDateTime'
+import {compareDateTime} from '@/utils/datetime/compareDateTime'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 
 type Props = {
   children: ReactNode
@@ -36,7 +38,11 @@ export const CurrentPermitProvider = ({children}: Props) => {
     return (
       currentPermit.max_session_length_in_days === 1 &&
       !!currentPermit.started_at &&
-      dayjs(currentPermit.started_at).isAfter(dayjs().add(1, 'day'), 'day')
+      compareDateTime(
+        toZonedDateTime(currentPermit.started_at),
+        addDateTime(toZonedDateTime(), 1, 'day'),
+        'day',
+      ) > 0
     )
   }, [currentPermit])
 

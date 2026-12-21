@@ -1,13 +1,14 @@
 import {DatePicker} from '@/components/ui/forms/DatePicker'
-import type {Dayjs} from '@/utils/datetime/dayjs'
+import {compareDateTime} from '@/utils/datetime/compareDateTime'
 import {roundDownToMinutes} from '@/utils/datetime/roundDownToMinutes'
+import {startOfDay} from '@/utils/datetime/temporal'
 
 type Props = {
-  date: Dayjs
-  maxDate?: Dayjs
-  minDate: Dayjs
+  date: Temporal.ZonedDateTime
+  maxDate?: Temporal.ZonedDateTime
+  minDate: Temporal.ZonedDateTime
   mode: 'date' | 'time' | 'datetime'
-  onChange: (date: Dayjs) => void
+  onChange: (date: Temporal.ZonedDateTime) => void
 }
 
 export const ParkingStartSessionDatePicker = ({
@@ -18,16 +19,16 @@ export const ParkingStartSessionDatePicker = ({
   mode,
 }: Props) => (
   <DatePicker
-    date={date.toDate()}
-    maximumDate={maxDate?.toDate()}
+    date={new Date(date.epochMilliseconds)}
+    maximumDate={maxDate ? new Date(maxDate.epochMilliseconds) : undefined}
     minimumDate={
       mode === 'time'
-        ? roundDownToMinutes(minDate).toDate()
-        : minDate.startOf('day').toDate()
+        ? new Date(roundDownToMinutes(minDate).epochMilliseconds)
+        : new Date(startOfDay(minDate).epochMilliseconds)
     }
     mode={mode}
     onChange={newDate => {
-      if (newDate.isBefore(minDate)) {
+      if (compareDateTime(newDate, minDate) < 0) {
         onChange(minDate)
 
         return

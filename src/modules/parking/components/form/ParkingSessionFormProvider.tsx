@@ -2,9 +2,10 @@ import {ReactNode, useMemo, useRef} from 'react'
 import {FormProvider, useForm} from 'react-hook-form'
 import {useCurrentParkingPermit} from '@/modules/parking/hooks/useCurrentParkingPermit'
 import {ParkingSessionContext} from '@/modules/parking/hooks/useParkingSession'
-import {ParkingSession} from '@/modules/parking/types'
 import type {ParkingLicensePlateBase} from '@/modules/parking/types'
-import {dayjs, type Dayjs} from '@/utils/datetime/dayjs'
+import {ParkingSession} from '@/modules/parking/types'
+import {compareDateTime} from '@/utils/datetime/compareDateTime'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 
 type Props = {
   children: ReactNode
@@ -18,15 +19,15 @@ type Props = {
 )
 
 export type ParkingSessionFormValues = {
-  endTime?: Dayjs
+  endTime?: Temporal.ZonedDateTime
   licensePlate?: ParkingLicensePlateBase
-  originalEndTime?: Dayjs
-  originalStartTime?: Dayjs
+  originalEndTime?: Temporal.ZonedDateTime
+  originalStartTime?: Temporal.ZonedDateTime
   parking_machine?: string
   parking_machine_favorite?: boolean
   ps_right_id?: number
   report_code?: string
-  startTime: Dayjs
+  startTime: Temporal.ZonedDateTime
 }
 
 const getDefaultValues = ({
@@ -42,14 +43,14 @@ const getDefaultValues = ({
         vehicle_id: parkingSession.vehicle_id,
         visitor_name: parkingSession.visitor_name,
       },
-      startTime: dayjs(
+      startTime: toZonedDateTime(
         extendVisitorSession
           ? parkingSession.end_date_time
           : parkingSession.start_date_time,
       ),
-      originalStartTime: dayjs(parkingSession.start_date_time),
-      endTime: dayjs(parkingSession.end_date_time),
-      originalEndTime: dayjs(parkingSession.end_date_time),
+      originalStartTime: toZonedDateTime(parkingSession.start_date_time),
+      endTime: toZonedDateTime(parkingSession.end_date_time),
+      originalEndTime: toZonedDateTime(parkingSession.end_date_time),
       parking_machine: parkingSession.parking_machine,
       ps_right_id: parkingSession.ps_right_id,
       report_code: parkingSession.report_code,
@@ -58,7 +59,10 @@ const getDefaultValues = ({
 
   return {
     licensePlate,
-    startTime: dayjs(startTime).isAfter(dayjs()) ? dayjs(startTime) : dayjs(),
+    startTime:
+      compareDateTime(toZonedDateTime(startTime), toZonedDateTime()) > 0
+        ? toZonedDateTime(startTime)
+        : toZonedDateTime(),
   }
 }
 
@@ -70,9 +74,11 @@ export const ParkingSessionFormProvider = ({
 }: Props) => {
   const {started_at} = useCurrentParkingPermit()
 
-  const isNotYetActivePermit = dayjs(started_at).isAfter(
-    dayjs(defaultValues?.startTime),
-  )
+  const isNotYetActivePermit =
+    compareDateTime(
+      toZonedDateTime(started_at),
+      toZonedDateTime(defaultValues?.startTime),
+    ) > 0
 
   const form = useForm<ParkingSessionFormValues>({
     defaultValues: getDefaultValues({
@@ -84,7 +90,7 @@ export const ParkingSessionFormProvider = ({
       extendVisitorSession,
     }),
   })
-  const startTimeRef = useRef<Dayjs | null>(null)
+  const startTimeRef = useRef<Temporal.ZonedDateTime | null>(null)
   const userHasEditedStart = useRef(false)
 
   const value = useMemo(

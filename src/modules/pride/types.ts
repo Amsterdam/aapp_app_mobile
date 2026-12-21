@@ -1,12 +1,11 @@
 import type {Address} from '@/modules/address/exports/types'
 import type {
   ALL_DATES_LABEL,
+  CHOOSE_DATE_LABEL,
+  THIS_WEEKEND_LABEL,
   TODAY_LABEL,
   TOMORROW_LABEL,
-  THIS_WEEKEND_LABEL,
-  CHOOSE_DATE_LABEL,
 } from '@/modules/pride/constants'
-import type {Dayjs} from '@/utils/datetime/dayjs'
 
 export enum PrideEndpointName {
   events = 'prideEvents',
@@ -26,7 +25,7 @@ export type PrideEvent = {
 }
 
 export type PrideEventFormValues = {
-  customDate: Dayjs
+  customDate: Temporal.ZonedDateTime
   date:
     | typeof ALL_DATES_LABEL
     | typeof TODAY_LABEL

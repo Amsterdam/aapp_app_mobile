@@ -2,7 +2,9 @@ import {type Meta, type StoryObj} from '@storybook/react-native-web-vite'
 import {Fraction} from '@/modules/waste-guide/components/Fraction'
 import {FractionCode, type WasteType} from '@/modules/waste-guide/types'
 import {loadWasteGuideInlineMap} from '@/storybook/mocks/waste-guide/service'
-import {dayjs} from '@/utils/datetime/dayjs'
+import {addDateTime} from '@/utils/datetime/addDateTime'
+import {formatTemporal} from '@/utils/datetime/formatTemporal'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 
 const standardFraction: WasteType = {
   alert: '',
@@ -14,7 +16,10 @@ const standardFraction: WasteType = {
   how: 'Doe restafval in een goed gesloten zak.',
   info_link: 'https://www.amsterdam.nl/afval/',
   label: 'Restafval',
-  next_date: dayjs().add(2, 'day').format('YYYY-MM-DD'),
+  next_date: formatTemporal(
+    addDateTime(toZonedDateTime(), 2, 'day'),
+    'YYYY-MM-DD',
+  ),
   note: '',
   url: '',
   where: 'In de ondergrondse restafvalcontainer bij u in de buurt.',

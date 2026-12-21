@@ -55,7 +55,6 @@
     "aws-amplify": "^6.18.0",
     "base-64": "^1.0.0",
     "crypto-js": "^4.2.0",
-    "dayjs": "^1.11.20",
     "expo": "~57.0.23",
     "expo-brightness": "~57.0.2",
     "expo-clipboard": "~57.0.2",
@@ -104,7 +103,9 @@
     "redux": "5.0.1",
     "redux-devtools-expo-dev-plugin": "^2.0.0",
     "redux-persist": "^6.0.0",
-    "simplur": "^3.0.1"
+    "simplur": "^3.0.1",
+    "temporal-polyfill": "^1.0.9",
+    "temporal-utils": "^1.0.5"
   },
   "devDependencies": {
     "@actions/core": "^3.0.1",
@@ -220,7 +221,7 @@
     }
   },
   "volta": {
-    "node": "24.19.0"
+    "node": "26.15.0"
   },
   "packageManager": "npm@11.13.0"
 }

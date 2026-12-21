@@ -6,7 +6,7 @@
     },
     "incremental": true,
     "tsBuildInfoFile": "tsconfig.tsbuildinfo",
-    "types": ["jest", "node", "react-native"],
+    "types": ["jest", "node", "react-native", "temporal-polyfill/types/global"],
     "sourceMap": true
   },
   "exclude": [

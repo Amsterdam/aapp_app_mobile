@@ -1,15 +1,14 @@
-import {Dayjs} from 'dayjs'
-import {dayjs} from '@/utils/datetime/dayjs'
+import {compareDateTime} from '@/utils/datetime/compareDateTime'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
+import {tryToZonedDateTime} from '@/utils/datetime/tryToZonedDateTime'
 
-export const isBeforeNow = (date: string | Dayjs | null) => {
+export const isBeforeNow = (date: string | Temporal.ZonedDateTime | null) => {
   if (!date) return false
 
-  const now = dayjs()
-  const dateTime = typeof date === 'string' ? dayjs(date) : date
+  const now = toZonedDateTime()
+  const dateTime = tryToZonedDateTime(date)
 
-  if (!dateTime.isValid()) {
-    return false
-  }
+  if (!dateTime) return false
 
-  return dateTime.isBefore(now)
+  return compareDateTime(dateTime, now) < 0
 }

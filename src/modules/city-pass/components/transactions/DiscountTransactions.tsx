@@ -8,9 +8,10 @@ import {SOMETHING_WENT_WRONG_TEXT} from '@/modules/city-pass/constants'
 import {useGetDiscountTransactionsQuery} from '@/modules/city-pass/service'
 import {CityPass, TransactionType} from '@/modules/city-pass/types'
 import {getCurrentPeriodStartDate} from '@/modules/city-pass/utils/getCurrentPeriodStartDate'
-import {dayjs} from '@/utils/datetime/dayjs'
+import {compareDateTime} from '@/utils/datetime/compareDateTime'
 import {formatDate} from '@/utils/datetime/formatDate'
 import {getPreviousYear} from '@/utils/datetime/getPreviousYear'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 import {formatNumber} from '@/utils/formatNumber'
 
 const DiscountTransactionsContent = ({
@@ -50,8 +51,12 @@ const DiscountTransactionsContent = ({
     : getCurrentPeriodStartDate()
   const previousYearFormatted = formatDate(previousYear)
 
-  const transactionsFiltered = transactions.filter(transaction =>
-    previousYear.isBefore(dayjs(transaction.datePublished)),
+  const transactionsFiltered = transactions.filter(
+    transaction =>
+      compareDateTime(
+        previousYear,
+        toZonedDateTime(transaction.datePublished),
+      ) < 0,
   )
 
   const discountAmountTotal = transactionsFiltered.reduce(

@@ -1,3 +1,3 @@
-import {dayjs} from '@/utils/datetime/dayjs'
+import {getWeekdaysStartingFrom} from '@/utils/datetime/getWeekdaysStartingFrom'
 
-export const weekDays = dayjs().localeData().weekdays()
+export const weekDays = getWeekdaysStartingFrom()

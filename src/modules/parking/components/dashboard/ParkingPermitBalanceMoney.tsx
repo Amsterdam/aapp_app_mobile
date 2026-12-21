@@ -13,10 +13,11 @@ import {useCurrentParkingPermit} from '@/modules/parking/hooks/useCurrentParking
 import {useAccountDetailsQuery} from '@/modules/parking/service'
 import {
   setWalletBalanceIncreaseStartedAt,
-  useWalletBalanceIncreaseStartedAt,
   useWalletBalanceIncreaseStartBalance,
+  useWalletBalanceIncreaseStartedAt,
 } from '@/modules/parking/slice'
-import {dayjs} from '@/utils/datetime/dayjs'
+import {diffMinutes} from '@/utils/datetime/temporal'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 import {formatNumber} from '@/utils/formatNumber'
 
 export const ParkingPermitBalanceMoney = () => {
@@ -50,7 +51,8 @@ export const ParkingPermitBalanceMoney = () => {
     isFocused &&
       !isError &&
       walletBalanceIncreaseStartedAt &&
-      dayjs().diff(walletBalanceIncreaseStartedAt, 'minutes') < 15 &&
+      diffMinutes(walletBalanceIncreaseStartedAt, toZonedDateTime(), 'trunc') <
+        15 &&
       typeof walletBalance === 'number' &&
       walletBalance === accountWalletBalance
       ? 5000

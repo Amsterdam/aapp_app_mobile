@@ -1,5 +1,6 @@
-import {dayjs} from '@/utils/datetime/dayjs'
+import {addDateTime} from '@/utils/datetime/addDateTime'
 import {isBeforeNow} from '@/utils/datetime/isBeforeNow'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 
 const now = '2026-07-06T12:00:00+02:00'
 
@@ -11,13 +12,16 @@ describe('isBeforeNow', () => {
   afterEach(() => {
     jest.useRealTimers()
   })
-
   it('returns true when a date is before now', () => {
-    const oneMilliSecondBefore = dayjs(now).subtract(1, 'millisecond')
-    const oneSecondBefore = dayjs(now).subtract(1, 'seconds')
-    const oneMinteBefore = dayjs(now).subtract(1, 'minute')
-    const yesterday = dayjs(now).subtract(1, 'day')
-    const lastYear = dayjs(now).subtract(1, 'year')
+    const oneMilliSecondBefore = addDateTime(
+      toZonedDateTime(now),
+      -1,
+      'millisecond',
+    )
+    const oneSecondBefore = addDateTime(toZonedDateTime(now), -1, 'seconds')
+    const oneMinteBefore = addDateTime(toZonedDateTime(now), -1, 'minute')
+    const yesterday = addDateTime(toZonedDateTime(now), -1, 'day')
+    const lastYear = addDateTime(toZonedDateTime(now), -1, 'year')
 
     expect(isBeforeNow(oneMilliSecondBefore)).toBe(true)
     expect(isBeforeNow(oneSecondBefore)).toBe(true)
@@ -27,23 +31,24 @@ describe('isBeforeNow', () => {
     expect(isBeforeNow('2026-07-05T12:00:00+02:00')).toBe(true)
     expect(isBeforeNow('2020-07-06T12:00:00+02:00')).toBe(true)
   })
-
   it('returns false for now', () => {
     expect(isBeforeNow(now)).toBe(false)
   })
-
   it('returns false for invalid dates', () => {
     expect(isBeforeNow(undefined as unknown as string)).toBe(false)
     expect(isBeforeNow(null)).toBe(false)
     expect(isBeforeNow('undefined')).toBe(false)
   })
-
   it('returns false for future dates', () => {
-    const oneMilliSecondAfter = dayjs(now).add(1, 'millisecond')
-    const oneSecondAfter = dayjs(now).add(1, 'seconds')
-    const oneMinteAfter = dayjs(now).add(1, 'minute')
-    const tomorrow = dayjs(now).add(1, 'day')
-    const nextYear = dayjs(now).add(1, 'year')
+    const oneMilliSecondAfter = addDateTime(
+      toZonedDateTime(now),
+      1,
+      'millisecond',
+    )
+    const oneSecondAfter = addDateTime(toZonedDateTime(now), 1, 'seconds')
+    const oneMinteAfter = addDateTime(toZonedDateTime(now), 1, 'minute')
+    const tomorrow = addDateTime(toZonedDateTime(now), 1, 'day')
+    const nextYear = addDateTime(toZonedDateTime(now), 1, 'year')
 
     expect(isBeforeNow(oneMilliSecondAfter)).toBe(false)
     expect(isBeforeNow(oneSecondAfter)).toBe(false)
