@@ -27,8 +27,9 @@ export const ParkingSessionTodayTomorrowStartTime = () => {
   const {startTimeRef, userHasEditedStart} = useParkingSession()
   const getStartTimeIsToday = useCallback(
     (start: Temporal.ZonedDateTime) =>
+      startTimeRef.current !== null &&
       compareDateTime(start, toZonedDateTime(startTimeRef.current), 'day') ===
-      0,
+        0,
     [startTimeRef],
   )
 
