@@ -1,6 +1,6 @@
 import {useEffect, useState} from 'react'
 import {Button} from '@/components/ui/buttons/Button'
-import {AlertNegative} from '@/components/ui/feedback/alert/AlertNegative'
+import {AlertInline} from '@/components/ui/feedback/alert/AlertInline'
 import {Column} from '@/components/ui/layout/Column'
 import {Paragraph} from '@/components/ui/text/Paragraph'
 import {Title} from '@/components/ui/text/Title'
@@ -31,7 +31,7 @@ export const ManageVisitorCreateAccount = () => {
 
   return (
     <Column gutter="md">
-      {!!isError && <AlertNegative {...alerts.createVisitorAccountFailed} />}
+      {!!isError && <AlertInline {...alerts.createVisitorAccountFailed} />}
       <Title text="Bezoekersaccount" />
       <Paragraph>
         Uw bezoekers plannen en betalen zelf hun parkeersessie. U stelt tijd

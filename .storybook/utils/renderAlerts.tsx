@@ -1,8 +1,8 @@
+import {Alert} from '@/components/ui/feedback/alert/Alert'
 import type {
   AlertsRecord,
   AlertVariant,
 } from '@/components/ui/feedback/alert/Alert.types'
-import {AlertBase} from '@/components/ui/feedback/alert/AlertBase'
 import {Column} from '@/components/ui/layout/Column'
 import {Phrase} from '@/components/ui/text/Phrase'
 
@@ -28,8 +28,7 @@ export const renderAlerts = (alerts: AlertsRecord, variant?: AlertVariant) => {
           gutter="sm"
           key={key}>
           <Phrase>{key}</Phrase>
-          <AlertBase
-            hasCloseIcon
+          <Alert
             hasIcon
             {...alert}
           />

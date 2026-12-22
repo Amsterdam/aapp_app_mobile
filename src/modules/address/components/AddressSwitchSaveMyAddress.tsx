@@ -84,10 +84,7 @@ export const AddressSwitchSaveMyAddress = ({
         </Column>
       )}
       {!!isSuccessAlertVisible && (
-        <AlertInline
-          inset="no"
-          {...alerts.saveMyAddressSuccess}
-        />
+        <AlertInline {...alerts.saveMyAddressSuccess} />
       )}
     </>
   )

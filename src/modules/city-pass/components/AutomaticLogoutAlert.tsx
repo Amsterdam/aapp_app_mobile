@@ -1,7 +1,4 @@
-import {LayoutAnimation} from 'react-native'
-import {Pressable} from '@/components/ui/buttons/Pressable'
-import {AlertBase} from '@/components/ui/feedback/alert/AlertBase'
-import {useIsReduceMotionEnabled} from '@/hooks/accessibility/useIsReduceMotionEnabled'
+import {Alert} from '@/components/ui/feedback/alert/Alert'
 import {useDispatch} from '@/hooks/redux/useDispatch'
 import {useSelector} from '@/hooks/redux/useSelector'
 import {alerts} from '@/modules/city-pass/alerts'
@@ -40,18 +37,11 @@ const shouldShowAlert = () => {
 
 export const AutomaticLogoutAlert = () => {
   const dispatch = useDispatch()
-  const isReduceMotionEnabled = useIsReduceMotionEnabled()
   const isDismissed = useSelector(selectIsAutomaticLogoutAlertDismissed)
   const alert = alerts.automaticLogoutInfo
 
   const onPress = () => {
-    if (!isReduceMotionEnabled) {
-      LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut)
-    }
-
-    if (alert.testID === 'CityPassAutomaticLogoutAlert') {
-      dispatch(setIsAutomaticLogoutAlertDismissed(true))
-    }
+    dispatch(setIsAutomaticLogoutAlertDismissed(true))
   }
 
   if (isDismissed || !shouldShowAlert()) {
@@ -59,14 +49,10 @@ export const AutomaticLogoutAlert = () => {
   }
 
   return (
-    <Pressable
-      onPress={onPress}
-      testID="CityPassAutomaticLogoutAlertButton"
-      variant="transparent">
-      <AlertBase
-        {...alert}
-        inset="md"
-      />
-    </Pressable>
+    <Alert
+      {...alert}
+      inset="md"
+      onClose={onPress}
+    />
   )
 }

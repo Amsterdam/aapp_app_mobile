@@ -3,18 +3,15 @@ import {
   AlertProps,
   AlertVariant,
 } from '@/components/ui/feedback/alert/Alert.types'
-import {AlertBase} from '@/components/ui/feedback/alert/AlertBase'
 import {ParkingRouteName} from '@/modules/parking/routes'
+import {Alert} from './Alert'
 
 const title = 'Titel'
 const text = 'U kunt een dagontheffing of jaarontheffing aanvragen'
 
 const meta = {
-  component: AlertBase,
+  component: Alert,
   argTypes: {
-    hasCloseIcon: {
-      type: 'boolean',
-    },
     navigateTo: {
       control: {type: 'object'},
     },
@@ -39,23 +36,18 @@ const meta = {
     title,
     text,
   },
-} satisfies Meta<typeof AlertBase>
+} satisfies Meta<typeof Alert>
 
 export default meta
 
 type Story = StoryObj<Omit<AlertProps, 'testID' | 'inset'>>
 
-export const Default: Story = {
-  args: {
-    navigateTo: undefined,
-  },
-}
+export const Default: Story = {}
 
 export const WithLink: Story = {
   args: {
     variant: AlertVariant.information,
     hasIcon: true,
-    hasCloseIcon: true,
     title: 'Deze Alert heeft een link',
     text: 'Klik op de link hieronder',
     navigateTo: {
