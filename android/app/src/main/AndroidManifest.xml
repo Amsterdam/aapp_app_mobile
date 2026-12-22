@@ -57,6 +57,10 @@
               android:scheme="https"
               android:host="*.amsterdam.nl"
               android:pathPattern="/afval/afvalinformatie/.*" />
+            <data
+              android:scheme="https"
+              android:host="*.amsterdam.nl"
+              android:pathPattern="/afvalwijzer.*" />
         </intent-filter>
       </activity>
     </application>
