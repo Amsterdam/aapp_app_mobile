@@ -2,7 +2,6 @@ import {ModuleSlug} from '@/modules/generated/slugs.generated'
 import {createClientModule} from '@/modules/utils/createModule'
 import {fractionIconConfig} from '@/modules/waste-guide/constants'
 import {onNotificationEvent} from '@/modules/waste-guide/notifications/onNotificationEvent'
-import {resolvePathFromNotification} from '@/modules/waste-guide/notifications/resolvePathFromNotification'
 import {WasteGuideRouteName} from '@/modules/waste-guide/routes'
 import {wasteGuideSlice} from '@/modules/waste-guide/slice'
 import {PiwikSessionDimension} from '@/processes/piwik/types'
@@ -21,14 +20,13 @@ export const clientModule = createClientModule({
   slug: ModuleSlug['waste-guide'],
   linking: {
     [WasteGuideRouteName.wasteGuide]: {
-      path: '/afval/afvalinformatie/',
+      path: '/afvalwijzer',
       parse: {adres: (address: string) => decodeURIComponent(address)},
-      alias: [ModuleSlug['waste-guide']],
+      alias: [ModuleSlug['waste-guide'], '/afval/afvalinformatie/'],
     },
     [WasteGuideRouteName.wasteGuideFraction]: '/afvalwijzer/:fractionCode',
   },
   icons: fractionIconConfig,
   onNotificationEvent,
-  resolvePathFromNotification,
   extraSaveAddressText: 'U kunt ook meldingen ontvangen voor Mijn adres.',
 })
