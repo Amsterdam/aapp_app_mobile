@@ -83,6 +83,11 @@ const config: StorybookConfig = {
         // this list is ordered: higher items are matched first
         alias: [
           {
+            find: '@/hooks/accessibility/useAccessibilityAutoFocus',
+            replacement:
+              require.resolve('./mocks/accessibility/useAccessibilityAutoFocus.ts'),
+          },
+          {
             find: '@/components/features/map/clusters/Clusterer',
             replacement: require.resolve('./mocks/react-native-maps/index.tsx'),
           },
@@ -132,6 +137,10 @@ const config: StorybookConfig = {
           {
             find: 'react-native-date-picker',
             replacement: require.resolve('./mocks/react-native-date-picker'),
+          },
+          {
+            find: 'expo-brightness',
+            replacement: require.resolve('./mocks/expo-brightness'),
           },
           {
             find: 'expo-clipboard',

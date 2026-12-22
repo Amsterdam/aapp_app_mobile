@@ -12,6 +12,7 @@ export enum CityPassRouteName {
   forgotAccessCode = 'ForgotAccessCode',
   login = 'Login',
   loginSteps = 'LoginSteps',
+  noCityPass = 'CityPassNoCityPass',
   securityCode = 'SecurityCode',
 }
 
@@ -36,6 +37,7 @@ export type ModuleStackParams = {
       }
     | undefined
   [CityPassRouteName.forgotAccessCode]: undefined
+  [CityPassRouteName.noCityPass]: undefined
   [CityPassRouteName.securityCode]: {id: CityPass['id']}
   [CityPassRouteName.cityPassBlockPass]: {passNumber: CityPass['passNumber']}
 }
