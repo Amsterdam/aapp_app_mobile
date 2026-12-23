@@ -1,7 +1,6 @@
 import {spawnSync} from 'node:child_process'
 
-const VERSION_PATTERN =
-  /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/
+const VERSION_PATTERN = /^[1-9]\d*\.\d+\.\d+$/
 
 type CommandOptions = {
   captureOutput?: boolean
