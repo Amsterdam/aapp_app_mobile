@@ -10,6 +10,7 @@
     "android:phone:prod": "expo run:android --variant prodDebug",
     "android:tablet": "emulator @Pixel_C_API_30 & expo run:android --device 'Pixel_C_API_30' --variant devDebug --app-id nl.amsterdam.app.dev",
     "android:deeplink:construction-work-editor": "adb shell am start -a android.intent.action.VIEW -d \"amsterdam://construction-work-editor\"",
+    "bump-version": "node nodescripts/bump-version-pull-request.mts",
     "clean": "react-native-clean-project",
     "format": "oxfmt --check",
     "format:fix": "oxfmt",
