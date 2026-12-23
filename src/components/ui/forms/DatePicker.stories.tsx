@@ -54,3 +54,13 @@ export const ClockChange: Story = {
     theme: 'light',
   },
 }
+
+export const SeasonalBounds: Story = {
+  args: {
+    date: new Date('2027-01-12T14:00:00Z'),
+    maximumDate: new Date('2027-07-12T14:00:00Z'),
+    minimumDate: new Date('2026-10-12T14:00:00Z'),
+    mode: 'datetime',
+    theme: 'light',
+  },
+}

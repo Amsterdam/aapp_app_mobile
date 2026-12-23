@@ -55,6 +55,46 @@ describe('DatePicker Amsterdam input', () => {
     },
   )
 
+  it.each([
+    [
+      '2027-01-12T14:00:00Z',
+      '2026-10-12T14:00:00Z',
+      '2027-07-12T14:00:00Z',
+      '2026-10-12T15:00:00.000Z',
+      '2027-07-12T15:00:00.000Z',
+    ],
+    [
+      '2027-07-12T13:00:00Z',
+      '2027-01-12T14:00:00Z',
+      '2027-12-12T14:00:00Z',
+      '2027-01-12T13:00:00.000Z',
+      '2027-12-12T13:00:00.000Z',
+    ],
+  ])(
+    'encodes minimum and maximum bounds using the selected fixed offset from %s',
+    (
+      initialDate,
+      minimumDate,
+      maximumDate,
+      expectedMinimumDate,
+      expectedMaximumDate,
+    ) => {
+      render(
+        <DatePicker
+          date={new Date(initialDate)}
+          maximumDate={new Date(maximumDate)}
+          minimumDate={new Date(minimumDate)}
+          mode="datetime"
+          onChange={jest.fn()}
+        />,
+      )
+      const props = mockedDatePicker.mock.calls[0][0]
+
+      expect(props.minimumDate?.toISOString()).toBe(expectedMinimumDate)
+      expect(props.maximumDate?.toISOString()).toBe(expectedMaximumDate)
+    },
+  )
+
   it.each([['2027-03-28T01:30:00Z'], ['2027-10-31T01:30:00Z']])(
     'rejects an unavailable or ambiguous Amsterdam clock time for %s',
     nativeDate => {

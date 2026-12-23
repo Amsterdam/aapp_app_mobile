@@ -1,5 +1,6 @@
 import {useCallback, useEffect} from 'react'
 import {useFormContext} from 'react-hook-form'
+import {startOfSecond} from 'temporal-utils'
 import {SelectButtonControlled} from '@/components/ui/forms/SelectButtonControlled'
 import {Column} from '@/components/ui/layout/Column'
 import {useInterval} from '@/hooks/useInterval'
@@ -35,15 +36,13 @@ export const ParkingChooseStartTimeButton = () => {
       ) {
         setValue('startTime', serverNow)
 
-        if (!startTimeRef.current) {
-          startTimeRef.current = serverNow
-        }
+        startTimeRef.current ??= serverNow
       }
 
       return
     }
 
-    const now = withDateField(toZonedDateTime(), 'second', 0)
+    const now = startOfSecond(toZonedDateTime())
 
     startTimeRef.current ??= now
 

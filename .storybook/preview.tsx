@@ -1,3 +1,4 @@
+import 'temporal-polyfill/global'
 import {NavigationContainer} from '@react-navigation/native'
 import {
   Controls,
@@ -15,7 +16,6 @@ import {AppInsightsProvider} from '@/providers/appinsights.provider'
 import {DeviceProvider} from '@/providers/device.provider'
 import {StoreProvider} from '@/providers/store.provider'
 import {baseColor} from '@/themes/tokens/base-color'
-import 'temporal-polyfill/global'
 import {AccessCodeStorybookProvider} from './mocks/access-code'
 import {BottomSheetStorybookProvider} from './mocks/bottom-sheet'
 import {ParkingStorybookProvider} from './mocks/parking'

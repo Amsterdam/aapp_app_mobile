@@ -5,7 +5,8 @@ import DatePickerRN from 'react-native-date-picker'
 import {AlertVariant} from '@/components/ui/feedback/alert/Alert.types'
 import {devError} from '@/processes/development'
 import {useAlert} from '@/store/slices/alert'
-import {DEFAULT_TIMEZONE} from '@/utils/datetime/temporal'
+import {fromFixedOffsetDate} from '@/utils/datetime/fromFixedOffsetDate'
+import {toFixedOffsetDate} from '@/utils/datetime/toFixedOffsetDate'
 import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 
 type DatePickerProps = Omit<
@@ -17,24 +18,20 @@ export const DatePicker = ({onChange, ...props}: DatePickerProps) => {
   const {setAlert} = useAlert()
   const selectedDate = toZonedDateTime(props.date)
   const selectedOffset = selectedDate.offset
+  const minimumDate = toFixedOffsetDate(props.minimumDate, selectedOffset)
+  const maximumDate = toFixedOffsetDate(props.maximumDate, selectedOffset)
 
   const onDateChange = useCallback(
     (date: Date) => {
       let enteredDateTime: Temporal.ZonedDateTime
 
       try {
-        // The native picker reports clock fields using its configured fixed offset.
-        const clockDateTime = Temporal.Instant.fromEpochMilliseconds(
-          date.getTime(),
-        )
-          .toZonedDateTimeISO(selectedOffset)
-          .toPlainDateTime()
-
-        enteredDateTime = clockDateTime.toZonedDateTime(DEFAULT_TIMEZONE, {
-          disambiguation: 'reject',
-        })
+        enteredDateTime = fromFixedOffsetDate(date, selectedOffset)
       } catch (error) {
-        if (!(error instanceof RangeError)) throw error
+        if (!(error instanceof RangeError)) {
+          throw error
+        }
+
         devError(error)
         setAlert({
           testID: 'DatePickerInvalidTimeAlert',
@@ -56,6 +53,8 @@ export const DatePicker = ({onChange, ...props}: DatePickerProps) => {
       {...props}
       is24hourSource="locale"
       locale="nl-NL"
+      maximumDate={maximumDate}
+      minimumDate={minimumDate}
       onDateChange={onDateChange}
       style={[styles.centerSelf, props.style]}
       theme={props.theme || 'light'}

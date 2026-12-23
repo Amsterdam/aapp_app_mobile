@@ -11,7 +11,9 @@ export type Options = {
 }
 
 const formatHours = (hours: number, format: NonNullable<Options['format']>) => {
-  if (format === 'veryShort') return `${hours} u`
+  if (format === 'veryShort') {
+    return `${hours} u`
+  }
 
   return `${hours} uur`
 }
@@ -20,7 +22,9 @@ const formatMinutes = (
   minutes: number,
   format: NonNullable<Options['format']>,
 ) => {
-  if (format !== 'default') return `${minutes} min`
+  if (format !== 'default') {
+    return `${minutes} min`
+  }
 
   return simplur`${minutes} minu[ut|ten]`
 }
@@ -29,7 +33,9 @@ const formatSeconds = (
   seconds: number,
   format: NonNullable<Options['format']>,
 ) => {
-  if (format !== 'default') return `${seconds} sec`
+  if (format !== 'default') {
+    return `${seconds} sec`
+  }
 
   return simplur`${seconds} second[e|en]`
 }

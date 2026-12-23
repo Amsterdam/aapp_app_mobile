@@ -75,6 +75,7 @@ export const ParkingSessionFormProvider = ({
   const {started_at} = useCurrentParkingPermit()
 
   const isNotYetActivePermit =
+    !started_at ||
     compareDateTime(
       toZonedDateTime(started_at),
       toZonedDateTime(defaultValues?.startTime),
