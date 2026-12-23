@@ -140,6 +140,21 @@ const main = () => {
 
   ensureBranchDoesNotExist(gitPath, branchName)
 
+  runCommand(gitPath, ['fetch', 'origin', 'main'], {
+    description: 'Fetching main from origin',
+  })
+  const localMainCommit = runCommand(gitPath, ['rev-parse', 'HEAD'], {
+    captureOutput: true,
+  })
+  const remoteMainCommit = runCommand(gitPath, ['rev-parse', 'FETCH_HEAD'], {
+    captureOutput: true,
+  })
+  if (localMainCommit !== remoteMainCommit) {
+    throw new Error(
+      'Local main differs from origin/main. Synchronize main before retrying.',
+    )
+  }
+
   runCommand(gitPath, ['switch', '-c', branchName], {
     description: 'Creating release branch',
   })
