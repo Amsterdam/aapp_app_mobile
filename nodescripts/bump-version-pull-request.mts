@@ -176,8 +176,8 @@ const main = () => {
         branchName,
         '--title',
         pullRequestTitle,
-        // '--body',
-        // pullRequestTitle,
+        '--body-file',
+        '.github/pull_request_template.md',
       ],
       {
         description: 'Creating pull request',
