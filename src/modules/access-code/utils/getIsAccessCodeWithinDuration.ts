@@ -1,4 +1,5 @@
-import {dayjs} from '@/utils/datetime/dayjs'
+import {diffMilliseconds} from '@/utils/datetime/temporal'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 
 export const getIsAccessCodeWithinDuration = (timestamp?: number) => {
   const codeValidDurationInMinutes = 5
@@ -9,7 +10,13 @@ export const getIsAccessCodeWithinDuration = (timestamp?: number) => {
   }
 
   return (
-    Math.abs(dayjs(Date.now()).diff(dayjs(timestamp))) <=
+    Math.abs(
+      diffMilliseconds(
+        toZonedDateTime(timestamp),
+        toZonedDateTime(Date.now()),
+        'trunc',
+      ),
+    ) <=
     codeValidDurationInMinutes * msToMinutes
   )
 }

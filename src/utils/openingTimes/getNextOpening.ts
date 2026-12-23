@@ -1,22 +1,31 @@
-import type {VisitingHour, ExceptionDate} from '@/types/openingTimes'
-import {dayjs, type Dayjs} from '@/utils/datetime/dayjs'
+import type {ExceptionDate, VisitingHour} from '@/types/openingTimes'
+import {addDateTime} from '@/utils/datetime/addDateTime'
+import {compareDateTime} from '@/utils/datetime/compareDateTime'
+import {formatTemporal} from '@/utils/datetime/formatTemporal'
+import {diffDays, diffMilliseconds, startOfDay} from '@/utils/datetime/temporal'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
+import {withTimeFields} from '@/utils/datetime/withTimeFields'
 
 // Helper to check if an opening time should be returned
 const checkAndReturnOpening = (
-  check: Dayjs,
-  now: Dayjs,
+  check: Temporal.ZonedDateTime,
+  now: Temporal.ZonedDateTime,
   opening: {hours: number; minutes: number} | undefined,
 ): {dayLabel: string; timeLabel: string} | null => {
   if (!opening) {
     return null
   }
 
-  const openingTime = check
-    .set('hour', opening.hours)
-    .set('minute', opening.minutes)
-    .set('second', 0)
+  const openingTime = withTimeFields(check, {
+    hours: opening.hours,
+    minutes: opening.minutes,
+    seconds: 0,
+  })
 
-  if (check.diff(now) === 0 && !openingTime.isAfter(now)) {
+  if (
+    diffMilliseconds(now, check, 'trunc') === 0 &&
+    compareDateTime(openingTime, now) <= 0
+  ) {
     // If today, only return if opening is after now
     // Otherwise, skip to next day
     return null
@@ -26,8 +35,11 @@ const checkAndReturnOpening = (
 }
 
 // Helper to get the day label (vandaag, morgen, or weekday)
-const getDayLabel = (day: Dayjs, now: Dayjs): string => {
-  const diff = day.startOf('day').diff(now.startOf('day'), 'day')
+const getDayLabel = (
+  day: Temporal.ZonedDateTime,
+  now: Temporal.ZonedDateTime,
+): string => {
+  const diff = diffDays(startOfDay(now), startOfDay(day), 'trunc')
 
   if (diff < 0) {
     return ''
@@ -42,32 +54,32 @@ const getDayLabel = (day: Dayjs, now: Dayjs): string => {
   }
 
   if (diff > 6) {
-    return day.format('D MMMM')
+    return formatTemporal(day, 'D MMMM')
   }
 
-  return day.format('dddd')
+  return formatTemporal(day, 'dddd')
 }
 
 // Helper to create the opening result object
 const makeOpeningResult = (
-  day: Dayjs,
-  now: Dayjs,
-  openingTime: Dayjs,
+  day: Temporal.ZonedDateTime,
+  now: Temporal.ZonedDateTime,
+  openingTime: Temporal.ZonedDateTime,
 ): {dayLabel: string; timeLabel: string} => ({
   dayLabel: getDayLabel(day, now),
-  timeLabel: openingTime.format('HH.mm'),
+  timeLabel: formatTemporal(openingTime, 'HH.mm'),
 })
 
 export const getNextOpening = (
   visitingHours: VisitingHour[],
   exceptions: ExceptionDate[],
-  now: Dayjs = dayjs(),
+  now: Temporal.ZonedDateTime = toZonedDateTime(),
   // eslint-disable-next-line sonarjs/cognitive-complexity
 ): {dayLabel: string; timeLabel: string} | null => {
   // Check today and the next 7 days
   for (let i = 0; i <= 7; i++) {
-    const check = now.add(i, 'day')
-    const dateStr = check.format('YYYY-MM-DD')
+    const check = addDateTime(now, i, 'day')
+    const dateStr = formatTemporal(check, 'YYYY-MM-DD')
     // 1. Check exception for that day
     const exception = exceptions.find(e => e.date === dateStr)
 
@@ -90,7 +102,9 @@ export const getNextOpening = (
     }
 
     // 2. Check regular hours, but only if no closed-all-day exception
-    const regular = visitingHours.find(h => h.dayOfWeek % 7 === check.day())
+    const regular = visitingHours.find(
+      h => h.dayOfWeek % 7 === check.dayOfWeek % 7,
+    )
 
     if (regular) {
       const result = checkAndReturnOpening(check, now, regular.opening)

@@ -14,7 +14,8 @@ import {Gutter} from '@/components/ui/layout/Gutter'
 import {ChatStartTime} from '@/modules/chat/components/ChatStartTime'
 import {Entry} from '@/modules/chat/components/conversation/Entry'
 import {useChatContext} from '@/modules/chat/providers/chat.context'
-import {dayjsFromUnix} from '@/utils/datetime/dayjs'
+import {formatTemporal} from '@/utils/datetime/formatTemporal'
+import {fromUnixSeconds} from '@/utils/datetime/fromUnixSeconds'
 
 /**
  * Chats are grouped when they :
@@ -30,8 +31,8 @@ const checkIsMessageLastOfGroup = (
   messages[index + 1]?.sender.role !== message.sender.role ||
   (message.sender.role === ConversationEntrySenderRole.user &&
     messages[index + 1]?.status !== message.status) ||
-  dayjsFromUnix(messages[index + 1]?.timestamp).format('HH:mm') !==
-    dayjsFromUnix(message.timestamp).format('HH:mm')
+  formatTemporal(fromUnixSeconds(messages[index + 1]?.timestamp), 'HH:mm') !==
+    formatTemporal(fromUnixSeconds(message.timestamp), 'HH:mm')
 
 export const ChatHistory = () => {
   const scrollRef = useRef<KeyboardAwareScrollViewRef>(null)

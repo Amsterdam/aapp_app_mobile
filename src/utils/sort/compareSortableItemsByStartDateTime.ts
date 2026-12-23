@@ -1,4 +1,5 @@
-import {dayjs} from '@/utils/datetime/dayjs'
+import {compareDateTime} from '@/utils/datetime/compareDateTime'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 
 /**
  * Compares two sortable items by their start date and time.
@@ -12,8 +13,7 @@ export const compareSortableItemsByStartDateTime = <
   a: T,
   b: T,
 ) =>
-  a.start_date_time === b.start_date_time
-    ? 0
-    : dayjs(a.start_date_time).isBefore(dayjs(b.start_date_time))
-      ? -1
-      : 1
+  compareDateTime(
+    toZonedDateTime(a.start_date_time),
+    toZonedDateTime(b.start_date_time),
+  )

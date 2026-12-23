@@ -11,7 +11,10 @@ import type {ParkingSessionFormValues} from '@/modules/parking/components/form/P
 import {useCurrentParkingPermit} from '@/modules/parking/hooks/useCurrentParkingPermit'
 import {useParkingAccount} from '@/modules/parking/slice'
 import {ParkingPermitScope} from '@/modules/parking/types'
-import {dayjs} from '@/utils/datetime/dayjs'
+import {addDateTime} from '@/utils/datetime/addDateTime'
+import {maxDateTime} from '@/utils/datetime/maxDateTime'
+import {endOfDay} from '@/utils/datetime/temporal'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 
 export const ParkingSessionEndTimeBottomSheetContent = () => {
   const {watch} = useFormContext<ParkingSessionFormValues>()
@@ -32,7 +35,7 @@ export const ParkingSessionEndTimeBottomSheetContent = () => {
 
   const minimumEndTime =
     parkingAccount?.scope === ParkingPermitScope.visitor
-      ? dayjs.max(dayjs(), dayjs(originalEndTime))
+      ? maxDateTime(toZonedDateTime(), toZonedDateTime(originalEndTime))
       : startTime
 
   return (
@@ -51,9 +54,9 @@ export const ParkingSessionEndTimeBottomSheetContent = () => {
           />
           <ParkingSessionDateTime
             dateTime={endTime ?? startTime}
-            maxDateTime={startTime
-              .add(max_session_length_in_days, 'day')
-              .endOf('day')}
+            maxDateTime={endOfDay(
+              addDateTime(startTime, max_session_length_in_days, 'day'),
+            )}
             minDateTime={minimumEndTime}
             setDateTime={onChange}
           />

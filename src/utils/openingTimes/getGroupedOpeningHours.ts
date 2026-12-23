@@ -1,6 +1,8 @@
 import type {VisitingHour} from '@/types/openingTimes'
-import {dayjs} from '@/utils/datetime/dayjs'
+import {formatTemporal} from '@/utils/datetime/formatTemporal'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 import {weekDays} from '@/utils/datetime/weekDays'
+import {withTimeFields} from '@/utils/datetime/withTimeFields'
 
 const groupByOpeningHours = (visitingHours: VisitingHour[]) => {
   const groups: Record<string, number[]> = {}
@@ -18,8 +20,11 @@ const groupByOpeningHours = (visitingHours: VisitingHour[]) => {
   return groups
 }
 
-const formatTime = (h: number, m: number) =>
-  dayjs().hour(h).minute(m).format('HH.mm')
+const formatTime = (hours: number, minutes: number) =>
+  formatTemporal(
+    withTimeFields(toZonedDateTime(), {hours, minutes, seconds: 0}),
+    'HH.mm',
+  )
 
 const joinDays = (days: number[]) => {
   const names = days.map(d => weekDays[d])
@@ -65,7 +70,6 @@ export const getGroupedOpeningHours = (visitingHours: VisitingHour[]) => {
     const [open, close] = key.split('-')
     const [openH, openM] = open.split(':').map(Number)
     const [closeH, closeM] = close.split(':').map(Number)
-
     const sortedDays = Array.from(days).sort((a, b) => a - b)
 
     return `${joinDays(sortedDays)} van ${formatTime(openH, openM)} uur tot ${formatTime(closeH, closeM)} uur`

@@ -5,6 +5,7 @@ import {
 import {MAX_LICENSE_PLATES} from '@/modules/parking/constants'
 import {ParkingRouteName} from '@/modules/parking/routes'
 import {getFirstMonthOfNextQuarter} from '@/modules/parking/utils/getFirstMonthOfNextQuarter'
+import {formatTemporal} from '@/utils/datetime/formatTemporal'
 
 const loginFailedTitle = 'Inloggen mislukt'
 
@@ -123,7 +124,7 @@ export const alerts = {
   },
   insufficientTimeBalanceFailed: {
     variant: AlertVariant.negative,
-    text: `Op 1 ${getFirstMonthOfNextQuarter().format('MMMM')} ontvangt u nieuw tijdsaldo. Probeer eventueel een kortere parkeertijd te kiezen.`,
+    text: `Op 1 ${formatTemporal(getFirstMonthOfNextQuarter(), 'MMMM')} ontvangt u nieuw tijdsaldo. Probeer eventueel een kortere parkeertijd te kiezen.`,
     title: 'Niet genoeg tijdsaldo',
     hasIcon: true,
     hasCloseIcon: false,

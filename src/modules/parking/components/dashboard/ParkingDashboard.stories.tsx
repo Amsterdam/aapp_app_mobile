@@ -16,7 +16,9 @@ import {
 } from '@/modules/parking/types'
 import {setNextResponse} from '@/storybook/mocks/api'
 import type {ParkingStorybookParameters} from '@/storybook/mocks/parking'
-import {dayjs} from '@/utils/datetime/dayjs'
+import {addDateTime} from '@/utils/datetime/addDateTime'
+import {toISOString} from '@/utils/datetime/toISOString'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 import {parkingDashboardMockHandler} from '../../service.mock'
 
 const PARKING_DASHBOARD_VISITOR_VEHICLE_ID = '12AB34'
@@ -38,13 +40,16 @@ function createParkingSessions(
   noEndTime?: boolean,
 ) {
   return Array.from({length: sessionCount}, (_, index) => {
-    const startDateTime = dayjs().subtract(index + 20, 'minute')
-
+    const startDateTime = addDateTime(
+      toZonedDateTime(),
+      -(index + 20),
+      'minute',
+    )
     const defaultSessionData: Partial<ParkingSession> = {
-      end_date_time: startDateTime.add(2, 'hour').toISOString(),
+      end_date_time: toISOString(addDateTime(startDateTime, 2, 'hour')),
       ps_right_id: index + 1,
       remaining_time: 0,
-      start_date_time: startDateTime.toISOString(),
+      start_date_time: toISOString(startDateTime),
       status: ParkingSessionStatus.active,
     }
 
@@ -61,7 +66,7 @@ function createParkingSessions(
         vehicle_id: `12AB${String(index + 34).padStart(2, '0')}`,
         visitor_name: 'Jane Doe',
         report_code: '10000000',
-        created_date_time: startDateTime.toISOString(),
+        created_date_time: toISOString(startDateTime),
         no_endtime: noEndTime,
         is_cancelled: false,
         is_paid: true,
@@ -107,7 +112,6 @@ const ParkingDashboardStoryState = ({
     return () => {
       dispatch(parkingApi.util.resetApiState())
       dispatch(parkingSlice.actions.reset())
-
       dispatch(parkingSlice.actions.removeParkingAccount(reportCode))
       dispatch(parkingSlice.actions.setVisitorVehicleId(undefined))
     }
@@ -183,7 +187,7 @@ export const PermitNotYetActive: Story = {
         permit_name: 'Bezoekersparkeervergunning',
         max_session_length_in_days: 1,
         money_balance_applicable: true,
-        started_at: dayjs().add(3, 'day').toISOString(),
+        started_at: toISOString(addDateTime(toZonedDateTime(), 3, 'day')),
       },
       accountScope: ParkingPermitScope.permitHolder,
     } satisfies ParkingStorybookParameters,

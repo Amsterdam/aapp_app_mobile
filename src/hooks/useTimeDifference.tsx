@@ -1,19 +1,21 @@
 import {skipToken} from '@reduxjs/toolkit/query'
 import {useMemo} from 'react'
 import {useGetServerTimeQuery} from '@/services/bridge.service'
-import {dayjs, dayjsTimeZoneAware, type Dayjs} from '@/utils/datetime/dayjs'
+import {compareDateTime} from '@/utils/datetime/compareDateTime'
 import {isLocalTimeSameAsServerTime} from '@/utils/datetime/isLocalTimeSameAsServerTime'
+import {diffMilliseconds} from '@/utils/datetime/temporal'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 
 const REFRESH_INTERVAL_SECONDS = 30
 
 type UseTimeDifferenceReturnType = {
-  deviceNow: Dayjs
+  deviceNow: Temporal.ZonedDateTime
   differenceMS?: number
   differenceUtcOffset?: number
   isLoading: boolean
   isSameDay: boolean
   isSameTime: boolean
-  serverNow?: Dayjs
+  serverNow?: Temporal.ZonedDateTime
   serverUtcOffset?: number
 }
 
@@ -41,23 +43,25 @@ export const useTimeDifference = (
   })
 
   return useMemo<UseTimeDifferenceReturnType>(() => {
-    const deviceNow = dayjs()
+    const deviceNow = toZonedDateTime()
 
     if (isLoading || isError || !serverTime) {
       return {...DEFAULTS, deviceNow, isLoading}
     }
 
-    const serverNow = dayjsTimeZoneAware(serverTime)
+    const serverNow = toZonedDateTime(serverTime)
 
     return {
       ...DEFAULTS,
       deviceNow,
       serverNow,
-      differenceMS: deviceNow.diff(serverNow),
-      differenceUtcOffset: deviceNow.utcOffset() - serverNow.utcOffset(),
+      differenceMS: diffMilliseconds(serverNow, deviceNow, 'trunc'),
+      differenceUtcOffset:
+        deviceNow.offsetNanoseconds / 60000000000 -
+        serverNow.offsetNanoseconds / 60000000000,
       isSameTime: isLocalTimeSameAsServerTime(serverTime),
-      isSameDay: serverNow.isSame(deviceNow, 'day'),
-      serverUtcOffset: serverNow.utcOffset(),
+      isSameDay: compareDateTime(serverNow, deviceNow, 'day') === 0,
+      serverUtcOffset: serverNow.offsetNanoseconds / 60000000000,
       isLoading,
     }
   }, [isLoading, serverTime, isError])

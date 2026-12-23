@@ -1,26 +1,29 @@
-import {type Dayjs, dayjs} from '@/utils/datetime/dayjs'
-import {processDateInput} from '@/utils/datetime/isDayjsOrDate'
+import {formatTemporal} from '@/utils/datetime/formatTemporal'
+import {diffDays, startOfDay} from '@/utils/datetime/temporal'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 import {weekDays} from '@/utils/datetime/weekDays'
 
-export const formatHistoryDateTime = (date: string | number | Dayjs) => {
+export const formatHistoryDateTime = (
+  date: string | number | Temporal.ZonedDateTime,
+) => {
   if (!date) {
     return ''
   }
 
-  const moment = processDateInput(date)
-  const today = dayjs()
-  const dayDifference = moment.startOf('day').diff(today.startOf('day'), 'days')
+  const moment = toZonedDateTime(date)
+  const today = toZonedDateTime()
+  const dayDifference = diffDays(startOfDay(today), startOfDay(moment), 'trunc')
   const isToday = dayDifference === 0
   const isYesterday = dayDifference === -1
   const isLastSixDays = dayDifference > -7 && dayDifference < -1
 
   if (isToday) {
-    return `${moment.format('HH.mm')} uur`
+    return `${formatTemporal(moment, 'HH.mm')} uur`
   } else if (isYesterday) {
     return 'gisteren'
   } else if (isLastSixDays) {
-    return weekDays[moment.get('day')]
+    return weekDays[moment.dayOfWeek % 7]
   } else {
-    return moment.format('D MMMM')
+    return formatTemporal(moment, 'D MMMM')
   }
 }

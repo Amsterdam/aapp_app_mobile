@@ -1,6 +1,6 @@
 import {crowdStateMap} from '@/modules/elections/constants/crowdDetails'
 import {ElectionsState, type PollingStation} from '@/modules/elections/types'
-import {dayjsFromUnix} from '@/utils/datetime/dayjs'
+import {fromUnixSeconds} from '@/utils/datetime/fromUnixSeconds'
 
 const availableStates = new Set([
   ElectionsState.calm,
@@ -17,5 +17,5 @@ export const getPollingStationCrowdDetails = ({
 
   const {label, icon, color} = parsedState
 
-  return {label, icon, color, time: dayjsFromUnix(Number(time)), available}
+  return {label, icon, color, time: fromUnixSeconds(Number(time)), available}
 }

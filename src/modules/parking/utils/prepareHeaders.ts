@@ -10,14 +10,19 @@ import {getAllowedData} from '@/processes/logging/utils/getAllowedData'
 import {appInsights} from '@/providers/appinsights.provider'
 import {PrepareHeaders} from '@/services/types'
 import {type RootState} from '@/store/types/rootState'
-import {dayjs} from '@/utils/datetime/dayjs'
+import {addDateTime} from '@/utils/datetime/addDateTime'
+import {compareDateTime} from '@/utils/datetime/compareDateTime'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 
 export const prepareHeaders: PrepareHeaders = async (
   headers,
   {dispatch, getState},
 ) => {
   const state = getState() as RootState
-  const accessTokenExpiration = dayjs(selectAccessTokenExpiration(state)) // if accessTokenExpiration is not found in the store, it will be set to now
+  const accessTokenExpiration = toZonedDateTime(
+    selectAccessTokenExpiration(state),
+  ) // if accessTokenExpiration is not found in the store, it will be set to now
+
   const account = selectParkingAccount(state)
 
   if (!account) {
@@ -27,9 +32,9 @@ export const prepareHeaders: PrepareHeaders = async (
   }
 
   let accessToken = selectAccessToken(state)
-  const nowPlusMinute = dayjs().add(1, 'minute')
+  const nowPlusMinute = addDateTime(toZonedDateTime(), 1, 'minute')
 
-  if (accessTokenExpiration.isBefore(nowPlusMinute)) {
+  if (compareDateTime(accessTokenExpiration, nowPlusMinute) < 0) {
     const newAccessToken = await refreshAccessToken(
       account.reportCode,
       account.scope,

@@ -3,7 +3,8 @@ import {useSelector} from '@/hooks/redux/useSelector'
 import {useDynamicForm} from '@/modules/survey/hooks/useDynamicForm'
 import {selectSurveyParams} from '@/modules/survey/slice'
 import {getPassesFraction} from '@/modules/survey/utils/getPassesFraction'
-import {dayjs} from '@/utils/datetime/dayjs'
+import {diffDays} from '@/utils/datetime/temporal'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 
 export const useShouldShowBottomsheetSurvey = (entryPoint: string) => {
   const {data} = useDynamicForm(entryPoint)
@@ -16,7 +17,13 @@ export const useShouldShowBottomsheetSurvey = (entryPoint: string) => {
       return false
     }
 
-    return dayjs().diff(surveyParams.lastSeenAt, 'days') >= cooldown
+    return (
+      diffDays(
+        toZonedDateTime(surveyParams.lastSeenAt),
+        toZonedDateTime(),
+        'trunc',
+      ) >= cooldown
+    )
   }, [cooldown, surveyParams])
 
   const shouldShowSurvey = useMemo(

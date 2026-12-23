@@ -5,7 +5,8 @@ import {useSelector} from '@/hooks/redux/useSelector'
 import {type SurveyConfigParam} from '@/modules/survey/types'
 import {ReduxKey} from '@/store/types/reduxKey'
 import {type RootState} from '@/store/types/rootState'
-import {dayjs} from '@/utils/datetime/dayjs'
+import {toISOString} from '@/utils/datetime/toISOString'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 
 export type SurveyState = Record<number, SurveyConfigParam> & {
   bottomSheetSurveyEntryPoint?: string
@@ -28,7 +29,15 @@ export const surveySlice = createSlice({
     },
     addSurveyParams: (
       state,
-      {payload}: PayloadAction<{actionCount?: number; id?: number} | undefined>,
+      {
+        payload,
+      }: PayloadAction<
+        | {
+            actionCount?: number
+            id?: number
+          }
+        | undefined
+      >,
     ) => {
       const {id, actionCount} = payload ?? {}
 
@@ -39,7 +48,7 @@ export const surveySlice = createSlice({
       state[id] = {
         surveyId: id,
         actionCount: actionCount ?? 0,
-        lastSeenAt: dayjs().toISOString(),
+        lastSeenAt: toISOString(toZonedDateTime()),
       }
     },
     deleteSurveyParams: (
@@ -90,7 +99,7 @@ export const surveySlice = createSlice({
 
       const survey = state[surveyId]
 
-      survey.lastSeenAt = dayjs().toISOString()
+      survey.lastSeenAt = toISOString(toZonedDateTime())
     },
     reset: () => initialState,
   },

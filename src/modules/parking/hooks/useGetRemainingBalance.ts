@@ -1,5 +1,4 @@
 import {skipToken} from '@reduxjs/toolkit/query'
-import {Dayjs} from 'dayjs'
 import {useMemo} from 'react'
 import {useCurrentParkingPermit} from '@/modules/parking/hooks/useCurrentParkingPermit'
 import {useZoneByMachineQuery} from '@/modules/parking/service'
@@ -8,9 +7,9 @@ import {getRemainingTimeBalance} from '@/modules/parking/utils/getRemainingTimeB
 
 export const useGetRemainingBalance = (
   parkingAccount: ParkingAccountDetails | undefined,
-  startTime?: Dayjs,
-  endTime?: Dayjs,
-  originalEndTime?: Dayjs,
+  startTime?: Temporal.ZonedDateTime,
+  endTime?: Temporal.ZonedDateTime,
+  originalEndTime?: Temporal.ZonedDateTime,
   parkingMachineId?: string,
   cost?: number,
 ) => {

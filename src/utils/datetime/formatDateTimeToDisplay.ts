@@ -1,24 +1,29 @@
-import type {Dayjs} from 'dayjs'
 import {cutAmountOfCharsFromString} from '@/utils/cutAmountOfCharsFromString'
+import {compareDateTime} from '@/utils/datetime/compareDateTime'
 import {formatDate} from '@/utils/datetime/formatDate'
-import {processDateInput} from '@/utils/datetime/isDayjsOrDate'
+import {formatTemporal} from '@/utils/datetime/formatTemporal'
 import {isThisYear} from '@/utils/datetime/isThisYear'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
+import type {DateTime} from '@/utils/datetime/types'
 
 export const formatDateTimeToDisplay = (
-  date: string | Dayjs,
+  date: DateTime,
   showTodayAsDate = true,
-  serverTimeDate?: Dayjs,
+  serverTimeDate?: Temporal.ZonedDateTime,
 ) => {
   if (!date) {
     return ''
   }
 
-  const dayjsDate = processDateInput(date)
+  const dateTime = toZonedDateTime(date)
   const dateToDisplay = formatDate(date)
 
-  const time = `${dayjsDate.format('HH.mm')} uur`
+  const time = `${formatTemporal(dateTime, 'HH.mm')} uur`
 
-  if (!showTodayAsDate && dayjsDate.isSame(serverTimeDate, 'day')) {
+  if (
+    !showTodayAsDate &&
+    compareDateTime(dateTime, serverTimeDate, 'day') === 0
+  ) {
     return `Vandaag, ${time}`
   }
 

@@ -27,7 +27,8 @@ export const ParkingChooseEndTimeButton = () => {
       rules={{
         required: 'Kies een eindtijd',
         validate: endTime =>
-          endTime?.isAfter(startTime) || 'Eindtijd moet na starttijd zijn',
+          (endTime && Temporal.ZonedDateTime.compare(endTime, startTime) > 0) ||
+          'Eindtijd moet na starttijd zijn',
       }}
       testID="ParkingChooseEndTimeButton"
       text={endTime =>

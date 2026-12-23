@@ -1,13 +1,15 @@
 import type {ParkingPermit} from '@/modules/parking/types'
-import {dayjs} from '@/utils/datetime/dayjs'
 import {formatDateTimeToDisplay} from '@/utils/datetime/formatDateTimeToDisplay'
+import {tryToZonedDateTime} from '@/utils/datetime/tryToZonedDateTime'
 
 export const BASE_STRING = 'U kunt een parkeersessie starten vanaf'
 
 export const getPermitStartDateString = (
   started_at: ParkingPermit['started_at'],
 ) => {
-  if (!started_at || !dayjs(started_at).isValid()) return ''
+  const startDateTime = tryToZonedDateTime(started_at)
 
-  return `${BASE_STRING} ${formatDateTimeToDisplay(started_at, false).toLowerCase()}.`
+  if (!startDateTime) return ''
+
+  return `${BASE_STRING} ${formatDateTimeToDisplay(startDateTime, false).toLowerCase()}.`
 }

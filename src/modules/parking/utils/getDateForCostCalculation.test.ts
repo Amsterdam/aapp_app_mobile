@@ -1,8 +1,9 @@
 import {getDateForCostCalculation} from '@/modules/parking/utils/getDateForCostCalculation'
-import {dayjs} from '@/utils/datetime/dayjs'
+import {toISOString} from '@/utils/datetime/toISOString'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 
-const END_TIME = dayjs('2025-11-13T12:00:00.000Z')
-const START_TIME = dayjs('2025-11-13T11:00:00.000Z')
+const END_TIME = toZonedDateTime('2025-11-13T12:00:00.000Z')
+const START_TIME = toZonedDateTime('2025-11-13T11:00:00.000Z')
 
 describe('getDateForCostCalculation', () => {
   it('returns endTime and startTime unchanged if no originalEndTime', () => {
@@ -11,17 +12,16 @@ describe('getDateForCostCalculation', () => {
       startTime: START_TIME,
     })
 
-    expect(result.calculatedEndTime?.toISOString()).toBe(
+    expect(toISOString(result.calculatedEndTime)).toBe(
       '2025-11-13T12:00:00.000Z',
     )
-    expect(result.calculatedStartTime?.toISOString()).toBe(
+    expect(toISOString(result.calculatedStartTime)).toBe(
       '2025-11-13T11:00:00.000Z',
     )
     expect(result.isEndTimeBeforeOriginal).toBe(false)
   })
-
   it('returns correct values if endTime > originalEndTime', () => {
-    const endTime = dayjs('2025-11-13T13:00:00.000Z')
+    const endTime = toZonedDateTime('2025-11-13T13:00:00.000Z')
     const originalEndTime = END_TIME
     const result = getDateForCostCalculation({
       endTime,
@@ -30,16 +30,15 @@ describe('getDateForCostCalculation', () => {
     })
 
     expect(result.isEndTimeBeforeOriginal).toBe(false)
-    expect(result.calculatedStartTime?.toISOString()).toBe(
+    expect(toISOString(result.calculatedStartTime)).toBe(
       '2025-11-13T12:00:00.000Z',
     )
-    expect(result.calculatedEndTime?.toISOString()).toBe(
+    expect(toISOString(result.calculatedEndTime)).toBe(
       '2025-11-13T13:00:00.000Z',
     )
   })
-
   it('returns correct values if endTime < originalEndTime', () => {
-    const endTime = dayjs('2025-11-13T11:15:00.000Z')
+    const endTime = toZonedDateTime('2025-11-13T11:15:00.000Z')
     const originalEndTime = END_TIME
     const result = getDateForCostCalculation({
       endTime,
@@ -48,16 +47,15 @@ describe('getDateForCostCalculation', () => {
     })
 
     expect(result.isEndTimeBeforeOriginal).toBe(true)
-    expect(result.calculatedStartTime?.toISOString()).toBe(
+    expect(toISOString(result.calculatedStartTime)).toBe(
       '2025-11-13T11:15:00.000Z',
     )
-    expect(result.calculatedEndTime?.toISOString()).toBe(
+    expect(toISOString(result.calculatedEndTime)).toBe(
       '2025-11-13T12:00:00.000Z',
     )
   })
-
   it('returns correct values if endTime < startTime', () => {
-    const endTime = dayjs('2025-11-13T10:45:00.000Z')
+    const endTime = toZonedDateTime('2025-11-13T10:45:00.000Z')
     const originalEndTime = END_TIME
     const result = getDateForCostCalculation({
       endTime,
@@ -66,14 +64,13 @@ describe('getDateForCostCalculation', () => {
     })
 
     expect(result.isEndTimeBeforeOriginal).toBe(true)
-    expect(result.calculatedStartTime?.toISOString()).toBe(
+    expect(toISOString(result.calculatedStartTime)).toBe(
       '2025-11-13T11:00:00.000Z',
     )
-    expect(result.calculatedEndTime?.toISOString()).toBe(
+    expect(toISOString(result.calculatedEndTime)).toBe(
       '2025-11-13T12:00:00.000Z',
     )
   })
-
   it('returns undefined if no endTime', () => {
     const result = getDateForCostCalculation({})
 

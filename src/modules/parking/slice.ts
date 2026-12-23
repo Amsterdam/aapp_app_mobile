@@ -9,12 +9,15 @@ import type {
 } from '@/modules/parking/types'
 import {ReduxKey} from '@/store/types/reduxKey'
 import {type RootState} from '@/store/types/rootState'
-import {dayjs} from '@/utils/datetime/dayjs'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 
 export type ParkingState = {
   accessTokens: Record<
     string,
-    {accessToken: string; accessTokenExpiration: string}
+    {
+      accessToken: string
+      accessTokenExpiration: string
+    }
   >
   accounts: Record<string, ParkingAccount>
   currentAccount?: string
@@ -266,7 +269,7 @@ export const useCurrentParkingAccount = () =>
 export const useWalletBalanceIncreaseStartedAt = () => {
   const value = useSelector(selectWalletBalanceIncreaseStartedAt)
 
-  return value ? dayjs(value) : undefined
+  return value ? toZonedDateTime(value) : undefined
 }
 
 export const useWalletBalanceIncreaseStartBalance = () =>

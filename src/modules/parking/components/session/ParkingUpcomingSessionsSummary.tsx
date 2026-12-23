@@ -17,7 +17,9 @@ import {ParkingRouteName} from '@/modules/parking/routes'
 import {parkingApi} from '@/modules/parking/service'
 import {useParkingAccount} from '@/modules/parking/slice'
 import {ParkingPermitScope} from '@/modules/parking/types'
-import {dayjs} from '@/utils/datetime/dayjs'
+import {compareDateTime} from '@/utils/datetime/compareDateTime'
+import {diffMilliseconds, endOfMinute} from '@/utils/datetime/temporal'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 
 const PARKING_SESSIONS_AMOUNT_CUTOFF = 4
 
@@ -32,7 +34,7 @@ export const ParkingUpcomingSessionsSummary = () => {
   const parkingAccount = useParkingAccount()
   // refetch sessions when there are sessions returned without a ps_right_id, because somehow, directly after making them it can occur that they do not have them
   const {value: isRefetched, enable: setRefetched} = useBoolean(false)
-  const now = dayjs()
+  const now = toZonedDateTime()
 
   useEffect(() => {
     if (parkingAccount?.scope === ParkingPermitScope.visitor) {
@@ -75,23 +77,23 @@ export const ParkingUpcomingSessionsSummary = () => {
 
     const nextRefreshDateTime = parkingSessions
       .flatMap(session => {
-        const startDateTime = dayjs(session.start_date_time)
-        const endDateTime = dayjs(session.end_date_time)
+        const startDateTime = toZonedDateTime(session.start_date_time)
+        const endDateTime = toZonedDateTime(session.end_date_time)
 
-        return startDateTime.isAfter(now)
+        return compareDateTime(startDateTime, now) > 0
           ? [startDateTime, endDateTime]
           : [endDateTime]
       })
       .reduce(
         (earliestDateTime, candidateDateTime) =>
-          candidateDateTime.isBefore(earliestDateTime)
+          compareDateTime(candidateDateTime, earliestDateTime) < 0
             ? candidateDateTime
             : earliestDateTime,
-        dayjs(parkingSessions[0].end_date_time),
+        toZonedDateTime(parkingSessions[0].end_date_time),
       )
 
     return Math.max(
-      nextRefreshDateTime.endOf('minute').diff(now, 'milliseconds'),
+      diffMilliseconds(now, endOfMinute(nextRefreshDateTime), 'trunc'),
       30000,
     )
   }, [parkingSessions, now, isError, isFocused])

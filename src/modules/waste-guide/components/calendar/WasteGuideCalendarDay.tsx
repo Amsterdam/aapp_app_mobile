@@ -1,4 +1,3 @@
-import type {Dayjs} from 'dayjs'
 import {useMemo} from 'react'
 import {Phrase} from '@/components/ui/text/Phrase'
 import {WasteGuideCalendarCell} from '@/modules/waste-guide/components/calendar/WasteGuideCalendarCell'
@@ -7,10 +6,11 @@ import {
   WasteGuideCalendarDayEvents,
 } from '@/modules/waste-guide/components/calendar/WasteGuideCalendarDayEvents'
 import {useEventsByDate} from '@/modules/waste-guide/hooks/useEventsByDate'
+import {formatTemporal} from '@/utils/datetime/formatTemporal'
 import {isToday} from '@/utils/datetime/isToday'
 import {isTomorrow} from '@/utils/datetime/isTomorrow'
 
-type Props = {day: Dayjs | null}
+type Props = {day: Temporal.ZonedDateTime | null}
 
 export const WasteGuideCalendarDay = ({day}: Props) => {
   const eventsByDate = useEventsByDate()
@@ -25,13 +25,12 @@ export const WasteGuideCalendarDay = ({day}: Props) => {
       return {}
     }
 
-    const events = eventsByDate[day.format('YYYY-MM-DD')]
+    const events = eventsByDate[formatTemporal(day, 'YYYY-MM-DD')]
     const isTomorrowDay = isTomorrow(day)
     const isTodayDay = isToday(day)
-    const isWeekendDay = day.day() === 6 || day.day() === 0
-
+    const isWeekendDay = day.dayOfWeek % 7 === 6 || day.dayOfWeek % 7 === 0
     const label = [
-      day.format('dddd D MMMM'),
+      formatTemporal(day, 'dddd D MMMM'),
       isTodayDay && 'vandaag',
       isTomorrowDay && 'morgen',
       events?.length
@@ -59,7 +58,7 @@ export const WasteGuideCalendarDay = ({day}: Props) => {
             accessible={false}
             color={secondary ? 'secondary' : undefined}
             emphasis={emphasis ? 'strong' : undefined}>
-            {day.date()}
+            {day.day}
           </Phrase>
           {dayEvents?.length ? (
             <WasteGuideCalendarDayEvents dayEvents={dayEvents} />

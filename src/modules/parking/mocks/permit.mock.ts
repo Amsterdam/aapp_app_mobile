@@ -27,7 +27,7 @@ export const permitMock: ParkingPermit = {
   report_code: '123456789',
   time_balance: 56000000,
   time_balance_applicable: true,
-  time_valid_until: '31 december 2025',
+  time_valid_until: '2026-12-31T23:59:59+01:00',
   visitor_account: {
     seconds_remaining: 0,
     pin: '',

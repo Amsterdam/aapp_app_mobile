@@ -1,6 +1,6 @@
 import type {Meta, StoryObj} from '@storybook/react-native-web-vite'
 import {ScrollView, StyleSheet, Text, View} from 'react-native'
-import {dayjs} from '@/utils/datetime/dayjs'
+import {addDateTime} from '@/utils/datetime/addDateTime'
 import {formatDate} from '@/utils/datetime/formatDate'
 import {formatDateTime} from '@/utils/datetime/formatDateTime'
 import {formatDateTimeToDisplay} from '@/utils/datetime/formatDateTimeToDisplay'
@@ -8,10 +8,12 @@ import {formatDateToDisplay} from '@/utils/datetime/formatDateToDisplay'
 import {formatDayName} from '@/utils/datetime/formatDayName'
 import {formatHistoryDateTime} from '@/utils/datetime/formatHistoryDateTime'
 import {formatSecondsTimeRangeToDisplay} from '@/utils/datetime/formatSecondsTimeRangeToDisplay'
+import {formatTemporal} from '@/utils/datetime/formatTemporal'
 import {formatTimeDurationToDisplay} from '@/utils/datetime/formatTimeDurationToDisplay'
 import {formatTimeRangeToDisplay} from '@/utils/datetime/formatTimeRangeToDisplay'
 import {formatTimeToDisplay} from '@/utils/datetime/formatTimeToDisplay'
 import {formatWeekdayNumberToDisplay} from '@/utils/datetime/formatWeekdayNumberToDisplay'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 import {weekDayMapping} from '@/utils/datetime/weekdayToNumber'
 
 type Example = {
@@ -34,11 +36,14 @@ const timeRangeExampleStart = '2023-10-01T12:00:00'
 const timeRangeExampleEnd = '2023-10-01T14:30:00'
 
 const DatetimeFormatUtilitiesDocs = () => {
-  const currentDate = dayjs()
-  const currentYear = currentDate.year()
+  const currentDate = toZonedDateTime()
+  const currentYear = currentDate.year
   const previousYear = currentYear - 1
-  const todayIsoString = currentDate.format('YYYY-MM-DD')
-  const yesterdayIsoString = currentDate.subtract(1, 'day').format('YYYY-MM-DD')
+  const todayIsoString = formatTemporal(currentDate, 'YYYY-MM-DD')
+  const yesterdayIsoString = formatTemporal(
+    addDateTime(currentDate, -1, 'day'),
+    'YYYY-MM-DD',
+  )
   const exampleSections: UtilitySection[] = [
     {
       functionName: 'formatDate',
@@ -142,7 +147,7 @@ const DatetimeFormatUtilitiesDocs = () => {
           result: formatDateTimeToDisplay(
             '2026-06-29T12:01:00',
             false,
-            dayjs('2026-06-29T00:00:00'),
+            toZonedDateTime('2026-06-29T00:00:00'),
           ),
         },
       ],
@@ -153,12 +158,20 @@ const DatetimeFormatUtilitiesDocs = () => {
         'Returns a weekday name and maps tomorrow to a localized label.',
       examples: [
         {
-          label: "formatDayName(dayjs('2026-07-31'), dayjs('2026-07-30'))",
-          result: formatDayName(dayjs('2026-07-31'), dayjs('2026-07-30')),
+          label:
+            "formatDayName(toZonedDateTime('2026-07-31'), toZonedDateTime('2026-07-30'))",
+          result: formatDayName(
+            toZonedDateTime('2026-07-31'),
+            toZonedDateTime('2026-07-30'),
+          ),
         },
         {
-          label: "formatDayName(dayjs('2026-08-01'), dayjs('2026-07-30'))",
-          result: formatDayName(dayjs('2026-08-01'), dayjs('2026-07-30')),
+          label:
+            "formatDayName(toZonedDateTime('2026-08-01'), toZonedDateTime('2026-07-30'))",
+          result: formatDayName(
+            toZonedDateTime('2026-08-01'),
+            toZonedDateTime('2026-07-30'),
+          ),
         },
       ],
     },
@@ -168,20 +181,23 @@ const DatetimeFormatUtilitiesDocs = () => {
         'Formats historic timestamps relative to now for activity-style UIs.',
       examples: [
         {
-          label: `formatHistoryDateTime(dayjs().set('hour', ${historyExampleHour}).set('minute', ${historyExampleMinute}))`,
+          label: `formatHistoryDateTime(toZonedDateTime().with({hour: ${historyExampleHour}, minute: ${historyExampleMinute}}))`,
           result: formatHistoryDateTime(
-            dayjs()
-              .set('hour', historyExampleHour)
-              .set('minute', historyExampleMinute),
+            toZonedDateTime().with({
+              hour: historyExampleHour,
+              minute: historyExampleMinute,
+            }),
           ),
         },
         {
-          label: "formatHistoryDateTime(dayjs().subtract(1, 'day'))",
-          result: formatHistoryDateTime(dayjs().subtract(1, 'day')),
+          label: 'formatHistoryDateTime(toZonedDateTime().subtract({days: 1}))',
+          result: formatHistoryDateTime(toZonedDateTime().subtract({days: 1})),
         },
         {
-          label: "formatHistoryDateTime(dayjs().subtract(7, 'day'))",
-          result: formatHistoryDateTime(dayjs().subtract(oneWeekInDays, 'day')),
+          label: 'formatHistoryDateTime(toZonedDateTime().subtract({days: 7}))',
+          result: formatHistoryDateTime(
+            toZonedDateTime().subtract({days: oneWeekInDays}),
+          ),
         },
       ],
     },
@@ -219,7 +235,7 @@ const DatetimeFormatUtilitiesDocs = () => {
     {
       functionName: 'formatTimeDurationToDisplay',
       description:
-        'Formats a duration described as a numeric value plus a Day.js unit.',
+        'Formats a duration described by a numeric value and a time unit.',
       examples: [
         {
           label: "formatTimeDurationToDisplay(90, 'minute')",
@@ -285,6 +301,17 @@ const DatetimeFormatUtilitiesDocs = () => {
       description:
         'Formats a timestamp or plain time into HH.mm, with optional hour labels.',
       examples: [
+        {
+          label:
+            "formatTimeToDisplay('2026-12-31T23:30:00-05:00[America/New_York]')",
+          result: formatTimeToDisplay(
+            '2026-12-31T23:30:00-05:00[America/New_York]',
+          ),
+        },
+        {
+          label: "formatTimeToDisplay('24:00')",
+          result: formatTimeToDisplay('24:00'),
+        },
         {
           label: "formatTimeToDisplay('12:00:00')",
           result: formatTimeToDisplay('12:00:00'),

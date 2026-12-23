@@ -7,7 +7,7 @@ import {Phrase} from '@/components/ui/text/Phrase'
 import {Title} from '@/components/ui/text/Title'
 import {useNewsArticle} from '@/modules/news/hooks/useNewsArticle'
 import type {NewsArticleBase} from '@/modules/news/types'
-import {dayjs} from '@/utils/datetime/dayjs'
+import {formatTemporal} from '@/utils/datetime/formatTemporal'
 
 type Props = {
   id: NewsArticleBase['id']
@@ -38,7 +38,7 @@ export const NewsArticle = ({id}: Props) => {
           testID="NewsArticleTitle"
           text={title}
         />
-        <Phrase color="secondary">{`${dayjs(publication_datetime).format('DD MMMM, HH.mm')} uur`}</Phrase>
+        <Phrase color="secondary">{`${formatTemporal(publication_datetime, 'DD MMMM, HH.mm')} uur`}</Phrase>
       </Column>
       <LazyImage
         aspectRatio="wide"

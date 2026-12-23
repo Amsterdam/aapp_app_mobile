@@ -7,7 +7,7 @@ import {useNavigation} from '@/hooks/navigation/useNavigation'
 import {useCurrentParkingPermit} from '@/modules/parking/hooks/useCurrentParkingPermit'
 import {ParkingRouteName} from '@/modules/parking/routes'
 import {ParkingLicensePlate} from '@/modules/parking/types'
-import {dayjs} from '@/utils/datetime/dayjs'
+import {formatTemporal} from '@/utils/datetime/formatTemporal'
 
 type Props = {
   licensePlate: ParkingLicensePlate
@@ -25,7 +25,7 @@ export const LicensePlateListItem = ({
   const title = `${is_future ? '-' : number + '.'}  ${licensePlate}`
   const description =
     is_future && activated_at
-      ? `Actief vanaf ${dayjs(activated_at).format('D MMMM YYYY')}`
+      ? `Actief vanaf ${formatTemporal(activated_at, 'D MMMM YYYY')}`
       : undefined
 
   if (forced_license_plate_list) {
