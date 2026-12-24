@@ -1,4 +1,6 @@
-Never abbreviate variable names. For example, use `district` instead of `dist` and `selectedDistrict` instead of `selDist`.
+# Copilot Instructions
+
+## Folder structure
 
 In /src/modules we have several mini projects called 'modules'.
 
@@ -17,3 +19,4 @@ In /src/modules we have several mini projects called 'modules'.
 ## Coding rules
 
 - Whenever new UI elements are build or existing UI elements are changed, add- or change Storybook stories.
+- Never abbreviate variable names. For example, use `district` instead of `dist` and `selectedDistrict` instead of `selDist`.

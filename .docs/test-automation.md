@@ -2,6 +2,10 @@
 
 We use [Detox](https://wix.github.io/Detox/) to automatically perform end-to-end regression tests.
 
+To prepare user journeys and states for the separate e2e test repository from
+your editor, use `/e2e-specs`. See
+[E2E specification preparation](./e2e-specifications.md).
+
 To allow the test library to consistently target components, we assign test identifiers to them through a `testID` prop. Most of our components accept this, reused from React Native’s `ViewPort` props.
 
 ## Naming convention
