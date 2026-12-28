@@ -1,5 +1,6 @@
 import {addDateTime} from '@/utils/datetime/addDateTime'
 import {formatTemporal} from '@/utils/datetime/formatTemporal'
+import {secondsToNanoseconds} from '@/utils/datetime/secondsToNanoseconds'
 import {serializeDateTime} from '@/utils/datetime/serializeDateTime'
 import {
   diffDays,
@@ -84,7 +85,7 @@ describe('Amsterdam date-time parsing', () => {
     const parsed = toZonedDateTime('2026-08-19 14:10:50')
 
     expect(formatTemporal(parsed)).toBe('2026-08-19T14:10:50+02:00')
-    expect(parsed.offsetNanoseconds / 60000000000).toBe(120)
+    expect(parsed.offsetNanoseconds / secondsToNanoseconds(60)).toBe(120)
   })
 
   it('keeps calendar days distinct from elapsed hours across a clock change', () => {

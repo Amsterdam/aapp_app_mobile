@@ -3,6 +3,7 @@ import {useMemo} from 'react'
 import {useGetServerTimeQuery} from '@/services/bridge.service'
 import {compareDateTime} from '@/utils/datetime/compareDateTime'
 import {isLocalTimeSameAsServerTime} from '@/utils/datetime/isLocalTimeSameAsServerTime'
+import {secondsToNanoseconds} from '@/utils/datetime/secondsToNanoseconds'
 import {diffMilliseconds} from '@/utils/datetime/temporal'
 import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 
@@ -57,11 +58,11 @@ export const useTimeDifference = (
       serverNow,
       differenceMS: diffMilliseconds(serverNow, deviceNow, 'trunc'),
       differenceUtcOffset:
-        deviceNow.offsetNanoseconds / 60000000000 -
-        serverNow.offsetNanoseconds / 60000000000,
+        deviceNow.offsetNanoseconds / secondsToNanoseconds(60) -
+        serverNow.offsetNanoseconds / secondsToNanoseconds(60),
       isSameTime: isLocalTimeSameAsServerTime(serverTime),
       isSameDay: compareDateTime(serverNow, deviceNow, 'day') === 0,
-      serverUtcOffset: serverNow.offsetNanoseconds / 60000000000,
+      serverUtcOffset: serverNow.offsetNanoseconds / secondsToNanoseconds(60),
       isLoading,
     }
   }, [isLoading, serverTime, isError])

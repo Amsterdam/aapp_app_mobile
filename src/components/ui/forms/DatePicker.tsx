@@ -6,6 +6,7 @@ import {AlertVariant} from '@/components/ui/feedback/alert/Alert.types'
 import {devError} from '@/processes/development'
 import {useAlert} from '@/store/slices/alert'
 import {fromFixedOffsetDate} from '@/utils/datetime/fromFixedOffsetDate'
+import {secondsToNanoseconds} from '@/utils/datetime/secondsToNanoseconds'
 import {toFixedOffsetDate} from '@/utils/datetime/toFixedOffsetDate'
 import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 
@@ -58,7 +59,9 @@ export const DatePicker = ({onChange, ...props}: DatePickerProps) => {
       onDateChange={onDateChange}
       style={[styles.centerSelf, props.style]}
       theme={props.theme || 'light'}
-      timeZoneOffsetInMinutes={selectedDate.offsetNanoseconds / 60000000000}
+      timeZoneOffsetInMinutes={
+        selectedDate.offsetNanoseconds / secondsToNanoseconds(60)
+      }
     />
   )
 }

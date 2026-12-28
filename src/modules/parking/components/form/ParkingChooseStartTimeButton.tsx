@@ -1,6 +1,5 @@
 import {useCallback, useEffect} from 'react'
 import {useFormContext} from 'react-hook-form'
-import {startOfMinute} from 'temporal-utils'
 import {SelectButtonControlled} from '@/components/ui/forms/SelectButtonControlled'
 import {Column} from '@/components/ui/layout/Column'
 import {useInterval} from '@/hooks/useInterval'
@@ -13,6 +12,7 @@ import {useParkingSession} from '@/modules/parking/hooks/useParkingSession'
 import {getPermitStartDateString} from '@/modules/parking/utils/getPermitStartDateString'
 import {compareDateTime} from '@/utils/datetime/compareDateTime'
 import {formatDateTimeToDisplay} from '@/utils/datetime/formatDateTimeToDisplay'
+import {startOfMinute} from '@/utils/datetime/temporal'
 import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 
 export const ParkingChooseStartTimeButton = () => {

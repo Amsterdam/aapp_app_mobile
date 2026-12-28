@@ -36,8 +36,6 @@ describe('getNextCollectionDate', () => {
     )
     const fraction = {...baseFraction, next_date: tomorrow}
 
-    // For debugging: log the parsed dates
-    // console.log('now:', toZonedDateTime().format(), 'tomorrow:', tomorrow, 'fraction:', fraction.next_date)
     expect(getNextCollectionDate(fraction).toLowerCase()).toBe('morgen')
   })
   it('returns formatted date for other days', () => {

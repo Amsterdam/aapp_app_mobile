@@ -3,6 +3,10 @@ import type {DateUnit} from '@/utils/datetime/types'
 
 export const addDateTime = (
   value: Temporal.ZonedDateTime,
+  /**
+   * The amount to add to the date-time value.
+   * Can be positive to add time or negative to subtract time.
+   */
   amount: number,
   unit: DateUnit,
 ): Temporal.ZonedDateTime => {

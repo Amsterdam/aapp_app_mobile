@@ -10,6 +10,7 @@ import {useParkingAccount} from '@/modules/parking/slice'
 import {ParkingPermitScope} from '@/modules/parking/types'
 import {useAlert} from '@/store/slices/alert'
 import type {NonOptional} from '@/types/utils'
+import {compareDateTime} from '@/utils/datetime/compareDateTime'
 import {serializeDateTime} from '@/utils/datetime/serializeDateTime'
 
 type FieldValues = NonOptional<
@@ -35,7 +36,7 @@ export const ParkingVisitorExtendSessionButton = () => {
       licensePlate: {vehicle_id},
       parking_machine,
     }: FieldValues) => {
-      if (endTime && Temporal.ZonedDateTime.compare(startTime, endTime) < 0) {
+      if (endTime && compareDateTime(startTime, endTime) < 0) {
         return startSession({
           parking_session: {
             report_code,
