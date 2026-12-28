@@ -114,12 +114,6 @@ module.exports = {
                 message: 'Import DatePicker from @/components/ui/forms',
               },
               {
-                name: 'dayjs',
-                importNames: ['default'],
-                message:
-                  'Import dayjs from @/utils/datetime to prevent timezone issues.',
-              },
-              {
                 name: 'react-native-device-info',
                 importNames: ['getUniqueId', 'getUniqueIdSync'],
                 message:

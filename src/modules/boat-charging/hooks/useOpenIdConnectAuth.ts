@@ -7,24 +7,26 @@ import {useOpenIdConnect} from '@/modules/boat-charging/hooks/useOpenIdConnect'
 import {useStoreSession} from '@/modules/boat-charging/hooks/useStoreSession'
 import {BoatChargingRouteName} from '@/modules/boat-charging/routes'
 import {
+  removeAccount,
   selectBoatChargingAccessToken,
   selectBoatChargingAccessTokenExpiration,
   selectBoatChargingLoggedInUsername,
-  removeAccount,
   setBoatChargingTemporaryUsername,
 } from '@/modules/boat-charging/slice'
 import {
   getStoredOpenIdConnectSession,
-  signOutFromOpenIdConnect,
-  signInWithOpenIdConnect,
   resendSignUpCodeWithOpenIdConnect,
+  signInWithOpenIdConnect,
+  signOutFromOpenIdConnect,
 } from '@/modules/boat-charging/utils/openIdConnect'
 import {devError} from '@/processes/development'
 import {
   ExceptionLogKey,
   useTrackException,
 } from '@/processes/logging/hooks/useTrackException'
-import {dayjs} from '@/utils/datetime/dayjs'
+import {compareDateTime} from '@/utils/datetime/compareDateTime'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
+import {tryToZonedDateTime} from '@/utils/datetime/tryToZonedDateTime'
 
 export const useOpenIdConnectAuth = () => {
   const dispatch = useDispatch()
@@ -44,13 +46,13 @@ export const useOpenIdConnectAuth = () => {
       return false
     }
 
-    const expirationTime = dayjs(accessTokenExpiration)
+    const expirationTime = tryToZonedDateTime(accessTokenExpiration)
 
-    if (!expirationTime.isValid()) {
+    if (!expirationTime) {
       return false
     }
 
-    return expirationTime.isAfter(dayjs())
+    return compareDateTime(expirationTime, toZonedDateTime()) > 0
   }, [accessToken, accessTokenExpiration])
 
   useAsync(async () => {

@@ -12,6 +12,6 @@ describe('getOpeningTimes', () => {
   it('formats a single opening time', () => {
     const input = [[1717651800, 1717686000]]
 
-    expect(getOpeningTimes(input)).toBe('04.30 tot 14.00 uur')
+    expect(getOpeningTimes(input)).toBe('07.30 tot 17.00 uur')
   })
 })

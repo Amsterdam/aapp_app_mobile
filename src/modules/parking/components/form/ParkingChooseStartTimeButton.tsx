@@ -10,8 +10,10 @@ import {ParkingSessionBottomSheetVariant} from '@/modules/parking/constants'
 import {useCurrentParkingPermit} from '@/modules/parking/hooks/useCurrentParkingPermit'
 import {useParkingSession} from '@/modules/parking/hooks/useParkingSession'
 import {getPermitStartDateString} from '@/modules/parking/utils/getPermitStartDateString'
-import {dayjs} from '@/utils/datetime/dayjs'
+import {compareDateTime} from '@/utils/datetime/compareDateTime'
 import {formatDateTimeToDisplay} from '@/utils/datetime/formatDateTimeToDisplay'
+import {startOfMinute} from '@/utils/datetime/temporal'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 
 export const ParkingChooseStartTimeButton = () => {
   const {setValue, watch} = useFormContext<ParkingSessionFormValues>()
@@ -27,22 +29,23 @@ export const ParkingChooseStartTimeButton = () => {
     }
 
     if (!isSameTime && serverNow) {
-      if (!userHasEditedStart.current || startTimeField.isBefore(serverNow)) {
+      if (
+        !userHasEditedStart.current ||
+        compareDateTime(startTimeField, serverNow) < 0
+      ) {
         setValue('startTime', serverNow)
 
-        if (!startTimeRef.current) {
-          startTimeRef.current = serverNow
-        }
+        startTimeRef.current ??= serverNow
       }
 
       return
     }
 
-    const now = dayjs().set('second', 0)
+    const now = startOfMinute(toZonedDateTime())
 
     startTimeRef.current ??= now
 
-    if (!originalEndTime && now.isAfter(startTimeField)) {
+    if (!originalEndTime && compareDateTime(now, startTimeField) > 0) {
       setValue('startTime', now)
       startTimeRef.current = now
     }
@@ -73,15 +76,18 @@ export const ParkingChooseStartTimeButton = () => {
         rules={{
           required: 'Kies een starttijd',
           validate: startTime => {
-            if (started_at && startTime.isBefore(dayjs(started_at))) {
+            if (
+              started_at &&
+              compareDateTime(startTime, toZonedDateTime(started_at)) < 0
+            ) {
               return getPermitStartDateString(started_at)
             }
 
             const currentTime = !isSameTime
               ? serverNow
-              : dayjs().set('second', 0)
+              : startOfMinute(toZonedDateTime())
 
-            if (startTime.isBefore(currentTime, 'minute')) {
+            if (compareDateTime(startTime, currentTime, 'minute') < 0) {
               return 'Starttijd mag niet in het verleden liggen'
             }
 

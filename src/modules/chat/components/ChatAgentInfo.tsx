@@ -1,4 +1,4 @@
-import {View, StyleSheet} from 'react-native'
+import {StyleSheet, View} from 'react-native'
 import {
   ConversationEntry,
   ConversationEntrySenderRole,
@@ -9,7 +9,8 @@ import {Phrase} from '@/components/ui/text/Phrase'
 import {useChatContext} from '@/modules/chat/providers/chat.context'
 import {Theme} from '@/themes/themes'
 import {useThemable} from '@/themes/useThemable'
-import {dayjsFromUnix} from '@/utils/datetime/dayjs'
+import {formatTemporal} from '@/utils/datetime/formatTemporal'
+import {fromUnixSeconds} from '@/utils/datetime/fromUnixSeconds'
 
 const BOT_NAME = 'Chatbot Gemeente Amsterdam'
 
@@ -43,7 +44,7 @@ const getChatAgentInfo = (
   status: ConversationEntryStatus,
   agentInChat: boolean,
 ) => {
-  const formattedTimestamp = dayjsFromUnix(timestamp).format('HH:mm')
+  const formattedTimestamp = formatTemporal(fromUnixSeconds(timestamp), 'HH:mm')
 
   if (agent === ConversationEntrySenderRole.user) {
     if (agentInChat) {

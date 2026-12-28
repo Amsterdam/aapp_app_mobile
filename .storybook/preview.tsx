@@ -1,11 +1,12 @@
+import 'temporal-polyfill/global'
 import {NavigationContainer} from '@react-navigation/native'
 import {
-  Title,
-  Subtitle,
+  Controls,
   Description,
   Primary,
-  Controls,
   Stories,
+  Subtitle,
+  Title,
 } from '@storybook/addon-docs/blocks'
 import {Preview, type StoryContext} from '@storybook/react-native-web-vite'
 import {FC} from 'react'
@@ -18,8 +19,8 @@ import {baseColor} from '@/themes/tokens/base-color'
 import {AccessCodeStorybookProvider} from './mocks/access-code'
 import {BottomSheetStorybookProvider} from './mocks/bottom-sheet'
 import {ParkingStorybookProvider} from './mocks/parking'
-import './preview.css'
 import {WasteGuideStorybookProvider} from './mocks/waste-guide'
+import './preview.css'
 
 const MainDecorator = (Story: FC, context: StoryContext) => {
   const theme = context.globals.theme as 'dark' | 'light'

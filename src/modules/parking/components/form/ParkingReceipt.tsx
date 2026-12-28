@@ -22,7 +22,8 @@ import {ParkingLicensePlate, ParkingPermitScope} from '@/modules/parking/types'
 import {getDateForCostCalculation} from '@/modules/parking/utils/getDateForCostCalculation'
 import {getReceiptTexts} from '@/modules/parking/utils/getReceiptTexts'
 import {parseError} from '@/modules/parking/utils/parseError'
-import {Dayjs} from '@/utils/datetime/dayjs'
+import {serializeDateTime} from '@/utils/datetime/serializeDateTime'
+import {diffSeconds} from '@/utils/datetime/temporal'
 import {isObjectWithKeys} from '@/utils/isObjectWithKeys'
 
 export const ParkingReceipt = () => {
@@ -38,12 +39,12 @@ export const ParkingReceipt = () => {
     setError,
   } = useFormContext<{
     amount?: number
-    endTime?: Dayjs
+    endTime?: Temporal.ZonedDateTime
     licensePlate?: ParkingLicensePlate
-    originalEndTime?: Dayjs
+    originalEndTime?: Temporal.ZonedDateTime
     parking_machine?: string
     ps_right_id?: number
-    startTime: Dayjs
+    startTime: Temporal.ZonedDateTime
   }>()
 
   const {
@@ -67,7 +68,7 @@ export const ParkingReceipt = () => {
     !!calculatedEndTime &&
     !!calculatedStartTime &&
     (parking_machine || !currentPermit.can_select_zone) &&
-    endTime?.diff(startTime, 'second') > 30
+    diffSeconds(startTime, endTime, 'trunc') > 30
 
   const {
     currentData: data,
@@ -77,9 +78,9 @@ export const ParkingReceipt = () => {
     isAllDataEntered && !isOpen
       ? {
           report_code: currentPermit.report_code.toString(),
-          end_date_time: calculatedEndTime?.toJSON(),
+          end_date_time: serializeDateTime(calculatedEndTime),
           parking_machine,
-          start_date_time: calculatedStartTime?.toJSON(),
+          start_date_time: serializeDateTime(calculatedStartTime),
           vehicle_id: licensePlate?.vehicle_id ?? '111111',
           ps_right_id,
         }

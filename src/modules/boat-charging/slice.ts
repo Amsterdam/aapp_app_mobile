@@ -10,7 +10,9 @@ import type {
 } from '@/modules/boat-charging/types'
 import {ReduxKey} from '@/store/types/reduxKey'
 import type {RootState} from '@/store/types/rootState'
-import {dayjs} from '@/utils/datetime/dayjs'
+import {addDateTime} from '@/utils/datetime/addDateTime'
+import {toISOString} from '@/utils/datetime/toISOString'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 
 export type BoatChargingState = {
   accessToken?: {accessToken: string; accessTokenExpiration: string}
@@ -56,9 +58,13 @@ export const boatChargingSlice = createSlice({
     ) => {
       state.accessToken = {
         accessToken: payload.accessToken,
-        accessTokenExpiration: dayjs()
-          .add(payload.accessTokenExpiration, 'second')
-          .toISOString(),
+        accessTokenExpiration: toISOString(
+          addDateTime(
+            toZonedDateTime(),
+            payload.accessTokenExpiration,
+            'second',
+          ),
+        ),
       }
     },
     removeAccount: state => {

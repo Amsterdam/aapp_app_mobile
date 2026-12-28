@@ -7,7 +7,19 @@ import {
   type ParkingSession,
   type VisitorParkingSession,
 } from '@/modules/parking/types'
-import {dayjs} from '@/utils/datetime/dayjs'
+import {addDateTime} from '@/utils/datetime/addDateTime'
+import {compareDateTime} from '@/utils/datetime/compareDateTime'
+import {formatTemporal} from '@/utils/datetime/formatTemporal'
+import {
+  endOfMonth,
+  endOfYear,
+  startOfDay,
+  startOfMonth,
+  startOfYear,
+} from '@/utils/datetime/temporal'
+import {toISOString} from '@/utils/datetime/toISOString'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
+import {withTimeFields} from '@/utils/datetime/withTimeFields'
 
 const MOCK_PARKING_SESSION: ParkingSession = {
   vehicle_id: 'ABC123',
@@ -49,9 +61,10 @@ const determineStatus = (
   startTime: string,
   endTime?: string,
 ): ParkingSessionStatus => {
-  const now = dayjs()
-  const startIsBeforeNow = dayjs(startTime).isBefore(now)
-  const endTimeIsAfterNow = !!endTime && dayjs(endTime).isAfter(now)
+  const now = toZonedDateTime()
+  const startIsBeforeNow = compareDateTime(toZonedDateTime(startTime), now) < 0
+  const endTimeIsAfterNow =
+    !!endTime && compareDateTime(toZonedDateTime(endTime), now) > 0
 
   if (startIsBeforeNow && endTimeIsAfterNow) {
     return ParkingSessionStatus.active
@@ -70,11 +83,11 @@ const meta = {
     <ParkingSessionNavigationButton
       parkingSession={{
         ...parkingSession,
-        start_date_time: dayjs(startTime).toISOString(),
+        start_date_time: toISOString(toZonedDateTime(startTime)),
         end_date_time:
           endTime === undefined
             ? parkingSession.end_date_time
-            : dayjs(endTime).toISOString(),
+            : toISOString(toZonedDateTime(endTime)),
       }}
     />
   ),
@@ -106,7 +119,7 @@ type SessionOptions = {
   visitor?: boolean
 }
 
-const today = dayjs().startOf('day')
+const today = startOfDay(toZonedDateTime())
 
 const createStory = (
   startDateTime: string,
@@ -120,8 +133,10 @@ const createStory = (
   }: SessionOptions = {},
 ): Story => ({
   args: {
-    startTime: dayjs(startDateTime).valueOf(),
-    endTime: noEndTime ? undefined : dayjs(endDateTime).valueOf(),
+    startTime: toZonedDateTime(startDateTime).epochMilliseconds,
+    endTime: noEndTime
+      ? undefined
+      : toZonedDateTime(endDateTime).epochMilliseconds,
     parkingSession: {
       ...(visitor ? MOCK_VISITOR_PARKING_SESSION : MOCK_PARKING_SESSION),
       start_date_time: startDateTime,
@@ -148,11 +163,11 @@ const createSameDayStory = (
   dayOffset: number,
   options?: SessionOptions,
 ): Story => {
-  const date = today.add(dayOffset, 'day')
+  const date = addDateTime(today, dayOffset, 'day')
 
   return createStory(
-    date.hour(10).minute(12).format(),
-    date.hour(12).minute(46).format(),
+    formatTemporal(withTimeFields(date, {hours: 10, minutes: 12, seconds: 0})),
+    formatTemporal(withTimeFields(date, {hours: 12, minutes: 46, seconds: 0})),
     options,
   )
 }
@@ -164,33 +179,97 @@ export const Past: Story = createSameDayStory(-10)
 export const Future: Story = createSameDayStory(10)
 
 export const PreviousYear: Story = createStory(
-  today.subtract(1, 'year').hour(10).minute(12).format(),
-  today.subtract(1, 'year').hour(12).minute(46).format(),
+  formatTemporal(
+    withTimeFields(addDateTime(today, -1, 'year'), {
+      hours: 10,
+      minutes: 12,
+      seconds: 0,
+    }),
+  ),
+  formatTemporal(
+    withTimeFields(addDateTime(today, -1, 'year'), {
+      hours: 12,
+      minutes: 46,
+      seconds: 0,
+    }),
+  ),
 )
 export const NextYear: Story = createStory(
-  today.add(1, 'year').hour(10).minute(12).format(),
-  today.add(1, 'year').hour(12).minute(46).format(),
+  formatTemporal(
+    withTimeFields(addDateTime(today, 1, 'year'), {
+      hours: 10,
+      minutes: 12,
+      seconds: 0,
+    }),
+  ),
+  formatTemporal(
+    withTimeFields(addDateTime(today, 1, 'year'), {
+      hours: 12,
+      minutes: 46,
+      seconds: 0,
+    }),
+  ),
 )
 
 export const OvernightYesterday: Story = createStory(
-  today.subtract(1, 'day').hour(22).minute(12).format(),
-  today.hour(2).minute(46).format(),
+  formatTemporal(
+    withTimeFields(addDateTime(today, -1, 'day'), {
+      hours: 22,
+      minutes: 12,
+      seconds: 0,
+    }),
+  ),
+  formatTemporal(withTimeFields(today, {hours: 2, minutes: 46, seconds: 0})),
 )
 export const OvernightToday: Story = createStory(
-  today.hour(22).minute(12).format(),
-  today.add(1, 'day').hour(2).minute(46).format(),
+  formatTemporal(withTimeFields(today, {hours: 22, minutes: 12, seconds: 0})),
+  formatTemporal(
+    withTimeFields(addDateTime(today, 1, 'day'), {
+      hours: 2,
+      minutes: 46,
+      seconds: 0,
+    }),
+  ),
 )
 export const OvernightTomorrow: Story = createStory(
-  today.add(1, 'day').hour(22).minute(12).format(),
-  today.add(2, 'day').hour(2).minute(46).format(),
+  formatTemporal(
+    withTimeFields(addDateTime(today, 1, 'day'), {
+      hours: 22,
+      minutes: 12,
+      seconds: 0,
+    }),
+  ),
+  formatTemporal(
+    withTimeFields(addDateTime(today, 2, 'day'), {
+      hours: 2,
+      minutes: 46,
+      seconds: 0,
+    }),
+  ),
 )
 export const MonthBoundary: Story = createStory(
-  today.endOf('month').hour(22).minute(12).second(0).format(),
-  today.add(1, 'month').startOf('month').hour(2).minute(46).format(),
+  formatTemporal(
+    withTimeFields(endOfMonth(today), {hours: 22, minutes: 12, seconds: 0}),
+  ),
+  formatTemporal(
+    withTimeFields(startOfMonth(addDateTime(today, 1, 'month')), {
+      hours: 2,
+      minutes: 46,
+      seconds: 0,
+    }),
+  ),
 )
 export const YearBoundary: Story = createStory(
-  today.endOf('year').hour(22).minute(12).second(0).format(),
-  today.add(1, 'year').startOf('year').hour(2).minute(46).format(),
+  formatTemporal(
+    withTimeFields(endOfYear(today), {hours: 22, minutes: 12, seconds: 0}),
+  ),
+  formatTemporal(
+    withTimeFields(startOfYear(addDateTime(today, 1, 'year')), {
+      hours: 2,
+      minutes: 46,
+      seconds: 0,
+    }),
+  ),
 )
 
 export const ActiveUntilToday: Story = createSameDayStory(0, {
@@ -198,8 +277,14 @@ export const ActiveUntilToday: Story = createSameDayStory(0, {
   overruleStatus: true,
 })
 export const ActiveUntilTomorrow: Story = createStory(
-  today.hour(10).minute(12).format(),
-  today.add(1, 'day').hour(12).minute(46).format(),
+  formatTemporal(withTimeFields(today, {hours: 10, minutes: 12, seconds: 0})),
+  formatTemporal(
+    withTimeFields(addDateTime(today, 1, 'day'), {
+      hours: 12,
+      minutes: 46,
+      seconds: 0,
+    }),
+  ),
   {status: ParkingSessionStatus.active},
 )
 

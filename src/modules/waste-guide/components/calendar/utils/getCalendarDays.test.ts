@@ -1,5 +1,7 @@
 import {getCalendarDays} from '@/modules/waste-guide/components/calendar/utils/getCalendarDays'
-import {dayjs} from '@/utils/datetime/dayjs'
+import {addDateTime} from '@/utils/datetime/addDateTime'
+import {diffDays} from '@/utils/datetime/temporal'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 
 describe('getCalendarDays', () => {
   const FIXED_DATE = new Date('2026-03-18T12:00:00.000Z')
@@ -8,11 +10,9 @@ describe('getCalendarDays', () => {
     jest.useFakeTimers()
     jest.setSystemTime(FIXED_DATE)
   })
-
   afterAll(() => {
     jest.useRealTimers()
   })
-
   it.each([
     {days: 999, expectedLength: 999},
     {days: 10, expectedLength: 10},
@@ -26,24 +26,23 @@ describe('getCalendarDays', () => {
       expect(getCalendarDays(days)).toHaveLength(expectedLength)
     },
   )
-
   it.each([10, 100, 1])(
     'should return the days from today until %i days in the future',
     days => {
-      const now = dayjs()
-
-      const lastDayDifference = getCalendarDays(days)
-        [days - 1].add(1, 'day') // in order to include last day in count
-        .diff(now, 'day') // in order to include today in count
+      const now = toZonedDateTime()
+      const lastDayDifference = diffDays(
+        now,
+        addDateTime(getCalendarDays(days)[days - 1], 1, 'day'),
+        'trunc',
+      ) // in order to include today in count
 
       expect(lastDayDifference).toBe(days)
     },
   )
-
-  it('should return an array of Dayjs days', () => {
+  it('should return an array of Temporal.ZonedDateTime days', () => {
     getCalendarDays(10).forEach(day => {
       expect(day).not.toBeNull()
-      expect(day.date()).not.toBeNaN()
+      expect(day.day).not.toBeNaN()
     })
   })
 })

@@ -1,4 +1,3 @@
-import type {Dayjs} from 'dayjs'
 import type {
   BurningGuideApiResponse,
   ListItem,
@@ -7,7 +6,7 @@ import {getTimeZones} from '@/modules/burning-guide/utils/getTimeZones'
 import {mapAdviceToVariant} from '@/modules/burning-guide/utils/mapAdviceToVariant'
 
 export const getForecast = (
-  now: Dayjs,
+  now: Temporal.ZonedDateTime,
   data?: BurningGuideApiResponse,
 ): ListItem[] =>
   data

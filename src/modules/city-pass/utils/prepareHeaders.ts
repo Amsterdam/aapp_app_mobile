@@ -5,7 +5,9 @@ import {
 import {refreshTokens} from '@/modules/city-pass/utils/refreshTokens'
 import {PrepareHeaders} from '@/services/types'
 import {type RootState} from '@/store/types/rootState'
-import {dayjs} from '@/utils/datetime/dayjs'
+import {addDateTime} from '@/utils/datetime/addDateTime'
+import {compareDateTime} from '@/utils/datetime/compareDateTime'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 import {getSecureItem, SecureItemKey} from '@/utils/secureStorage'
 
 export const prepareHeaders: PrepareHeaders = async (
@@ -13,16 +15,20 @@ export const prepareHeaders: PrepareHeaders = async (
   {dispatch, getState},
 ) => {
   const state = getState() as RootState
-  const accessTokenExpiration = dayjs(selectAccessTokenExpiration(state))
-  const refreshTokenExpiration = dayjs(selectRefreshTokenExpiration(state))
+  const accessTokenExpiration = toZonedDateTime(
+    selectAccessTokenExpiration(state),
+  )
+  const refreshTokenExpiration = toZonedDateTime(
+    selectRefreshTokenExpiration(state),
+  )
 
   let accessToken = await getSecureItem(SecureItemKey.cityPassAccessToken)
 
-  const nowPlusMinute = dayjs().add(1, 'minute')
+  const nowPlusMinute = addDateTime(toZonedDateTime(), 1, 'minute')
 
   if (
-    accessTokenExpiration.isBefore(nowPlusMinute) ||
-    refreshTokenExpiration.isBefore(nowPlusMinute)
+    compareDateTime(accessTokenExpiration, nowPlusMinute) < 0 ||
+    compareDateTime(refreshTokenExpiration, nowPlusMinute) < 0
   ) {
     const {accessToken: newAccessToken} = await refreshTokens(dispatch)
 

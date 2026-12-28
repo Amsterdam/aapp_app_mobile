@@ -1,8 +1,8 @@
-import type {Dayjs} from 'dayjs'
 import {PaymentZone, PaymentZoneDay} from '@/modules/parking/types'
 import {formatTimeToDisplay} from '@/utils/datetime/formatTimeToDisplay'
 import {formatWeekdayNumberToDisplay} from '@/utils/datetime/formatWeekdayNumberToDisplay'
 import {
+  weekDayNumber,
   type WeekdayNumber,
   weekDayNumbers,
   weekdayToNumber,
@@ -43,9 +43,9 @@ export const areAllPaymentZonesEqual = (paymentZones: PaymentZone[]) =>
 
 export const getParkingMachineDetailsLabel = (
   parkingMachineDetails: PaymentZone | undefined,
-  startTime: Dayjs,
+  startTime: Temporal.ZonedDateTime,
 ) => {
-  const startTimeDayOfWeek = startTime.day()
+  const startTimeDayOfWeek = weekDayNumber(startTime)
 
   const startTimePaymentZoneDay = parkingMachineDetails
     ? getPaymentZoneDay(parkingMachineDetails, startTimeDayOfWeek)

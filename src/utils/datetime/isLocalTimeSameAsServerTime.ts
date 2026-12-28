@@ -1,8 +1,6 @@
-import {
-  dayjs,
-  dayjsTimeZoneAware,
-  DEFAULT_TIMEZONE as serverTimezone,
-} from '@/utils/datetime/dayjs'
+import {DEFAULT_TIMEZONE} from '@/utils/datetime/temporal'
+import {diffSeconds} from '@/utils/datetime/temporal'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 
 const MARGIN = 120 // seconds
 
@@ -11,16 +9,13 @@ export const isLocalTimeSameAsServerTime = (serverTime?: string) => {
     return true
   }
 
-  const localTimeZone = dayjs.tz.guess()
   const isTimeZoneSame =
-    // Double check timezone using different API's
-    serverTimezone === localTimeZone ||
-    serverTimezone === Intl.DateTimeFormat().resolvedOptions().timeZone
+    DEFAULT_TIMEZONE === Intl.DateTimeFormat().resolvedOptions().timeZone
 
-  const localNow = dayjs()
-  const serverNow = dayjsTimeZoneAware(serverTime)
+  const localNow = toZonedDateTime()
+  const serverNow = toZonedDateTime(serverTime)
 
-  const diffInSeconds = Math.abs(localNow.diff(serverNow, 'seconds'))
+  const diffInSeconds = Math.abs(diffSeconds(serverNow, localNow, 'trunc'))
 
   return diffInSeconds < MARGIN && isTimeZoneSame
 }

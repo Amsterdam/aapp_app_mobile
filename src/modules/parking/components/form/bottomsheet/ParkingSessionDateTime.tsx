@@ -1,15 +1,14 @@
 import {Column} from '@/components/ui/layout/Column'
 import {Tabs} from '@/components/ui/Tabs' // Updated import
 import {ParkingStartSessionDatePicker} from '@/modules/parking/components/form/bottomsheet/ParkingStartSessionDatePicker'
-import {Dayjs} from '@/utils/datetime/dayjs'
 import {formatDateToDisplay} from '@/utils/datetime/formatDateToDisplay'
 import {formatTimeToDisplay} from '@/utils/datetime/formatTimeToDisplay'
 
 type Props = {
-  dateTime: Dayjs | null
-  maxDateTime?: Dayjs
-  minDateTime?: Dayjs | null
-  setDateTime: (time: Dayjs) => void
+  dateTime: Temporal.ZonedDateTime | null
+  maxDateTime?: Temporal.ZonedDateTime
+  minDateTime?: Temporal.ZonedDateTime | null
+  setDateTime: (time: Temporal.ZonedDateTime) => void
 }
 
 export const ParkingSessionDateTime = ({
@@ -43,10 +42,11 @@ export const ParkingSessionDateTime = ({
         <Tabs.Tab label={formatDateToDisplay(dateTime, {todayAsDate: false})}>
           <ParkingStartSessionDatePicker
             date={dateTime}
-            maxDate={maxDateTime
-              ?.set('hours', dateTime.hour())
-              .set('minute', dateTime.minute())
-              .set('second', dateTime.second())}
+            maxDate={maxDateTime?.with({
+              hour: dateTime.hour,
+              minute: dateTime.minute,
+              second: dateTime.second,
+            })}
             minDate={minDateTime ?? dateTime}
             mode="date"
             onChange={newDateTime => {

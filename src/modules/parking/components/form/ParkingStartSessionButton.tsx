@@ -18,6 +18,7 @@ import {useOpenBottomsheetIfSurveyShouldShow} from '@/modules/survey/exports/use
 import {useAlert} from '@/store/slices/alert'
 import {Duration} from '@/types/duration'
 import type {NonOptional} from '@/types/utils'
+import {serializeDateTime} from '@/utils/datetime/serializeDateTime'
 
 type FieldValues = NonOptional<ParkingSessionFormValues, 'licensePlate'>
 
@@ -73,11 +74,11 @@ export const ParkingStartSessionButton = () => {
 
         return startSession({
           parking_session: {
-            end_date_time: endTime?.toJSON(),
+            end_date_time: endTime ? serializeDateTime(endTime) : undefined,
             parking_machine,
             parking_machine_favorite: !!parking_machine_favorite,
             report_code: report_code.toString(),
-            start_date_time: startTime.toJSON(),
+            start_date_time: serializeDateTime(startTime),
             vehicle_id: licensePlate?.vehicle_id,
           },
           ...paymentData,

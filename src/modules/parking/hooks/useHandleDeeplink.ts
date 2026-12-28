@@ -7,7 +7,8 @@ import {useConfirmBalanceMutation} from '@/modules/parking/service'
 import {setWalletBalanceIncreaseStartedAt} from '@/modules/parking/slice'
 import {baseApi} from '@/services/baseApi'
 import {useAlert} from '@/store/slices/alert'
-import {dayjs} from '@/utils/datetime/dayjs'
+import {toISOString} from '@/utils/datetime/toISOString'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 
 export const useHandleDeeplink = (
   route: RouteProp<ParkingRouteName.dashboard>,
@@ -21,7 +22,9 @@ export const useHandleDeeplink = (
     if (params?.action === 'increase-balance') {
       if (params.status === 'COMPLETED') {
         setAlert(alerts.increaseBalanceSuccess)
-        dispatch(setWalletBalanceIncreaseStartedAt(dayjs().toISOString()))
+        dispatch(
+          setWalletBalanceIncreaseStartedAt(toISOString(toZonedDateTime())),
+        )
         void confirmBalance({
           order_id: params.order_id,
           status: params.status,

@@ -18,13 +18,10 @@ describe('getPreviousYear', () => {
 
   it('should handle invalid dates', () => {
     const invalidDate = 'invalid-date'
-    const result = getPreviousYear(invalidDate)
 
-    expect(formatDate(result)).toBe('Invalid Date')
+    expect(() => getPreviousYear(invalidDate)).toThrow(RangeError)
   })
   it('should handle nullish date', () => {
-    const result1 = getPreviousYear(null)
-
-    expect(formatDate(result1)).toBe('Invalid Date')
+    expect(() => getPreviousYear(null)).toThrow(RangeError)
   })
 })

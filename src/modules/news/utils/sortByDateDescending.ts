@@ -1,4 +1,5 @@
-import {dayjs} from '@/utils/datetime/dayjs'
+import {compareDateTime} from '@/utils/datetime/compareDateTime'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 
 export const sortByDateDescending = <
   T extends Record<K, string | number>,
@@ -8,12 +9,12 @@ export const sortByDateDescending = <
   key: K,
 ) =>
   array.slice().sort((a, b) => {
-    const aDate = dayjs(a[key])
-    const bDate = dayjs(b[key])
+    const aDate = toZonedDateTime(a[key])
+    const bDate = toZonedDateTime(b[key])
 
-    if (aDate.isSame(bDate)) {
+    if (compareDateTime(aDate, bDate) === 0) {
       return 0
     }
 
-    return aDate.isBefore(bDate) ? 1 : -1
+    return compareDateTime(aDate, bDate) < 0 ? 1 : -1
   })

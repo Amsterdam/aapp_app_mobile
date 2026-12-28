@@ -3,12 +3,13 @@ import {
   type ParkingSession,
   type VisitorParkingSession,
 } from '@/modules/parking/types'
-import {dayjs} from '@/utils/datetime/dayjs'
+import {compareDateTime} from '@/utils/datetime/compareDateTime'
 import {formatDateTimeToDisplay} from '@/utils/datetime/formatDateTimeToDisplay'
 import {formatDateToDisplay} from '@/utils/datetime/formatDateToDisplay'
 import {formatTimeToDisplay} from '@/utils/datetime/formatTimeToDisplay'
 import {isToday} from '@/utils/datetime/isToday'
 import {isTomorrow} from '@/utils/datetime/isTomorrow'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 
 const formatActiveDateTime = (date: string) =>
   isToday(date)
@@ -32,7 +33,13 @@ export const getParkingSessionDurationDescription = (
     return formatDateTimeToDisplay(start_date_time)
   }
 
-  if (!dayjs(start_date_time).isSame(dayjs(end_date_time), 'day')) {
+  if (
+    compareDateTime(
+      toZonedDateTime(start_date_time),
+      toZonedDateTime(end_date_time),
+      'day',
+    ) !== 0
+  ) {
     return `${formatDateTimeToDisplay(start_date_time, false)} tot ${formatDateTimeToDisplay(end_date_time, false).toLowerCase()}`
   }
 

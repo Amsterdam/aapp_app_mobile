@@ -10,12 +10,12 @@ import {Gutter} from '@/components/ui/layout/Gutter'
 import {Row} from '@/components/ui/layout/Row'
 import {useNavigation} from '@/hooks/navigation/useNavigation'
 import {
-  ALL_TYPES_LABEL,
   ALL_DATES_LABEL,
-  TODAY_LABEL,
-  TOMORROW_LABEL,
+  ALL_TYPES_LABEL,
   CHOOSE_DATE_LABEL,
   THIS_WEEKEND_LABEL,
+  TODAY_LABEL,
+  TOMORROW_LABEL,
 } from '@/modules/pride/constants'
 import {usePrideEvents} from '@/modules/pride/hooks/usePrideEvents'
 import {PrideRouteName} from '@/modules/pride/routes'
@@ -23,8 +23,10 @@ import type {PrideEventFormValues} from '@/modules/pride/types'
 import {eventIsOnDay} from '@/modules/pride/utils/eventIsOnDay'
 import {eventIsThisWeekend} from '@/modules/pride/utils/eventIsThisWeekend'
 import {formatMeta} from '@/modules/pride/utils/formatMeta'
-import {dayjs} from '@/utils/datetime/dayjs'
+import {addDateTime} from '@/utils/datetime/addDateTime'
 import {formatDateToDisplay} from '@/utils/datetime/formatDateToDisplay'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
+import {withDateField} from '@/utils/datetime/withDateField'
 
 export const PrideEventsList = () => {
   const {navigate} = useNavigation()
@@ -38,7 +40,7 @@ export const PrideEventsList = () => {
       return []
     }
 
-    const today = dayjs().set('hour', 5)
+    const today = withDateField(toZonedDateTime(), 'hour', 5)
 
     return events.filter(event => {
       const matchesType =
@@ -47,10 +49,13 @@ export const PrideEventsList = () => {
         selectedDate === ALL_DATES_LABEL ||
         (selectedDate === TODAY_LABEL && eventIsOnDay(today, event)) ||
         (selectedDate === TOMORROW_LABEL &&
-          eventIsOnDay(today.add(1, 'day'), event)) ||
+          eventIsOnDay(addDateTime(today, 1, 'day'), event)) ||
         (selectedDate === THIS_WEEKEND_LABEL && eventIsThisWeekend(event)) ||
         (selectedDate === CHOOSE_DATE_LABEL &&
-          eventIsOnDay(dayjs(customDate).set('hour', 5), event))
+          eventIsOnDay(
+            withDateField(toZonedDateTime(customDate), 'hour', 5),
+            event,
+          ))
 
       return matchesType && matchesDate
     })

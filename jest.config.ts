@@ -35,6 +35,7 @@ const config: Config = {
       '<rootDir>/.storybook/mocks/application-insights-web',
   },
   setupFiles: [
+    'temporal-polyfill/global',
     './.config/jest-init.js',
     '<rootDir>/node_modules/react-native-gesture-handler/jestSetup.js',
     '<rootDir>/node_modules/@react-native/jest-preset/jest/setup.js',
@@ -79,7 +80,7 @@ const config: Config = {
   ],
   testTimeout: 30000,
   transformIgnorePatterns: [
-    'node_modules/(?!(jest-)?react-native|@react-native|@notifee|@react-navigation|@reduxjs|react-redux|redux|redux-persist|immer|reselect)',
+    'node_modules/(?!(jest-)?react-native|@react-native|@notifee|@react-navigation|@reduxjs|react-redux|redux|redux-persist|immer|reselect|temporal-polyfill|temporal-utils)',
   ],
   globals: {
     API_KEY_DEV: '',

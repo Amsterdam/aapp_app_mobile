@@ -7,24 +7,30 @@ import {
   ParkingSessionStatus,
   type ParkingSession,
 } from '@/modules/parking/types'
-import {dayjs} from '@/utils/datetime/dayjs'
+import {addDateTime} from '@/utils/datetime/addDateTime'
+import {startOfDay} from '@/utils/datetime/temporal'
+import {toISOString} from '@/utils/datetime/toISOString'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
+import {withTimeFields} from '@/utils/datetime/withTimeFields'
 
 const createParkingSession = (
   dayOffset: number,
   vehicleId: string,
 ): ParkingSession => {
-  const startDateTime = dayjs()
-    .subtract(7, 'day')
-    .startOf('day')
-    .add(dayOffset, 'day')
-    .hour(9)
-    .minute(30)
+  const startDateTime = withTimeFields(
+    addDateTime(
+      startOfDay(addDateTime(toZonedDateTime(), -7, 'day')),
+      dayOffset,
+      'day',
+    ),
+    {hours: 9, minutes: 30, seconds: 0},
+  )
 
   return {
     vehicle_id: vehicleId,
     visitor_name: 'John Doe',
-    created_date_time: startDateTime.toISOString(),
-    end_date_time: startDateTime.add(2, 'hour').toISOString(),
+    created_date_time: toISOString(startDateTime),
+    end_date_time: toISOString(addDateTime(startDateTime, 2, 'hour')),
     no_endtime: false,
     is_cancelled: false,
     is_paid: false,
@@ -35,7 +41,7 @@ const createParkingSession = (
     ps_right_id: 0,
     remaining_time: 0,
     report_code: '',
-    start_date_time: startDateTime.toISOString(),
+    start_date_time: toISOString(startDateTime),
     status: ParkingSessionStatus.planned,
   }
 }

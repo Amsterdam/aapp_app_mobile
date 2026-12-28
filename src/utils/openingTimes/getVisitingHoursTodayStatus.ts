@@ -1,5 +1,8 @@
 import type {ExceptionDate, VisitingHour} from '@/types/openingTimes'
-import {dayjs} from '@/utils/datetime/dayjs'
+import {compareDateTime} from '@/utils/datetime/compareDateTime'
+import {formatTemporal} from '@/utils/datetime/formatTemporal'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
+import {withTimeFields} from '@/utils/datetime/withTimeFields'
 
 type OpeningAndClosing = {
   closing: {hours: number; minutes: number}
@@ -10,9 +13,9 @@ type ExceptionOpeningResult = OpeningAndClosing | 'closed-all-day' | null
 
 const getTodayExceptionOpeningAndClosing = (
   exceptions: ExceptionDate[],
-  now = dayjs(),
+  now = toZonedDateTime(),
 ): ExceptionOpeningResult => {
-  const todayStr = now.format('YYYY-MM-DD')
+  const todayStr = formatTemporal(now, 'YYYY-MM-DD')
   const exception = exceptions.find(e => e.date === todayStr)
 
   if (exception) {
@@ -30,9 +33,9 @@ const getTodayExceptionOpeningAndClosing = (
 
 const getTodayRegularOpeningAndClosing = (
   visitingHours: VisitingHour[],
-  now = dayjs(),
+  now = toZonedDateTime(),
 ): OpeningAndClosing | null => {
-  const today = now.day()
+  const today = now.dayOfWeek % 7
   const regular = visitingHours.find(h => h.dayOfWeek % 7 === today)
 
   if (regular) {
@@ -45,12 +48,12 @@ const getTodayRegularOpeningAndClosing = (
 export const getVisitingHoursTodayStatus = (
   visitingHours: VisitingHour[],
   exceptions: ExceptionDate[],
-  nowArg?: import('dayjs').Dayjs,
+  nowArg?: Temporal.ZonedDateTime,
 ): {
   closingTime?: string
   status: 'open-exception' | 'closed' | 'open-regular'
 } => {
-  const now = nowArg ?? dayjs()
+  const now = nowArg ?? toZonedDateTime()
   // 1. Check exception for today
   const exceptionResult = getTodayExceptionOpeningAndClosing(exceptions, now)
 
@@ -64,17 +67,22 @@ export const getVisitingHoursTodayStatus = (
     closing: {hours: number; minutes: number},
     openType: 'open-exception' | 'open-regular',
   ) => {
-    const openTime = now
-      .set('hour', opening.hours)
-      .set('minute', opening.minutes)
-      .set('second', 0)
-    const closeTime = now
-      .set('hour', closing.hours)
-      .set('minute', closing.minutes)
-      .set('second', 0)
+    const openTime = withTimeFields(now, {
+      hours: opening.hours,
+      minutes: opening.minutes,
+      seconds: 0,
+    })
+    const closeTime = withTimeFields(now, {
+      hours: closing.hours,
+      minutes: closing.minutes,
+      seconds: 0,
+    })
 
-    if (now.isAfter(openTime) && now.isBefore(closeTime)) {
-      return {status: openType, closingTime: closeTime.format('HH.mm')}
+    if (
+      compareDateTime(now, openTime) > 0 &&
+      compareDateTime(now, closeTime) < 0
+    ) {
+      return {status: openType, closingTime: formatTemporal(closeTime, 'HH.mm')}
     }
 
     return null

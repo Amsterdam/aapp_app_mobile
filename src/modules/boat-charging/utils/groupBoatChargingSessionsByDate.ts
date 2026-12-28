@@ -1,6 +1,7 @@
 import type {BoatChargingSession} from '@/modules/boat-charging/types'
-import {dayjs} from '@/utils/datetime/dayjs'
+import {compareDateTime} from '@/utils/datetime/compareDateTime'
 import {formatDateToDisplay} from '@/utils/datetime/formatDateToDisplay'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 
 export type Section = {
   data: BoatChargingSession[]
@@ -14,11 +15,10 @@ export const groupBoatChargingSessionsByDate = (
     .sort((a, b) =>
       a.start_date_time === b.start_date_time
         ? 0
-        : dayjs(a.start_date_time ?? a.created_date_time).isBefore(
-              dayjs(b.start_date_time ?? b.created_date_time),
-            )
-          ? 1
-          : -1,
+        : compareDateTime(
+            toZonedDateTime(b.start_date_time ?? b.created_date_time),
+            toZonedDateTime(a.start_date_time ?? a.created_date_time),
+          ),
     )
     .reduce<Section[]>((result, session) => {
       const date = formatDateToDisplay(

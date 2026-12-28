@@ -3,7 +3,8 @@ import {Row} from '@/components/ui/layout/Row'
 import {Icon, type IconProps} from '@/components/ui/media/Icon'
 import {Phrase} from '@/components/ui/text/Phrase'
 import {TestProps} from '@/components/ui/types'
-import {dayjsFromUnix} from '@/utils/datetime/dayjs'
+import {formatTemporal} from '@/utils/datetime/formatTemporal'
+import {fromUnixSeconds} from '@/utils/datetime/fromUnixSeconds'
 
 type Props = {
   icon: IconProps
@@ -26,7 +27,7 @@ export const ChatSystemEntry = ({icon, text, testID, timestamp}: Props) => (
         flexShrink={0}
         testID={`${testID}Phrase`}
         textAlign="center">
-        {text} - {dayjsFromUnix(timestamp).format('HH:mm')}
+        {text} - {formatTemporal(fromUnixSeconds(timestamp), 'HH:mm')}
       </Phrase>
     </Row>
   </View>

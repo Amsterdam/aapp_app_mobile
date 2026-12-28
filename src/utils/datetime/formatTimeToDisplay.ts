@@ -1,6 +1,5 @@
-import type {Dayjs} from '@/utils/datetime/dayjs'
-import {processDateInput} from '@/utils/datetime/isDayjsOrDate'
-import {parseTimeToDayjs} from '@/utils/datetime/parseTimeToDayjs'
+import {tryToPlainTime} from '@/utils/datetime/tryToPlainTime'
+import {type Time} from '@/utils/datetime/types'
 
 type Options = {
   hoursLabelShort?: boolean
@@ -9,32 +8,28 @@ type Options = {
 }
 
 export const formatTimeToDisplay = (
-  date: string | number | Dayjs,
+  date: Time,
   {
     includeHoursLabel = false,
     hoursLabelShort = false,
     replaceMidnightBy24,
   }: Options = {},
 ) => {
-  let parsedTime = processDateInput(date)
-
-  if (!parsedTime.isValid() && typeof date === 'string') {
-    parsedTime = parseTimeToDayjs(date)
+  if (date === '') {
+    return ''
   }
 
-  let time = parsedTime.format('HH.mm')
+  const clockTime = tryToPlainTime(date)
+
+  let time = `${clockTime.hour.toString().padStart(2, '0')}.${clockTime.minute.toString().padStart(2, '0')}`
 
   if (replaceMidnightBy24 && time === '00.00') {
     time = '24.00'
   }
 
-  if (includeHoursLabel) {
-    if (hoursLabelShort) {
-      return `${time}u`
-    }
-
-    return `${time} uur`
-  } else {
+  if (!includeHoursLabel) {
     return time
   }
+
+  return `${time}${hoursLabelShort ? 'u' : ' uur'}`
 }

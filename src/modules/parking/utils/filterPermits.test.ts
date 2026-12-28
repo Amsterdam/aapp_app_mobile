@@ -17,7 +17,7 @@ describe('filterPermits', () => {
     report_code: '',
     time_balance: 0,
     time_balance_applicable: false,
-    time_valid_until: '',
+    time_valid_until: '2026-12-31T23:59:59+01:00',
     visitor_account_allowed: false,
     cancelled_at: null,
     ended_at: null,

@@ -1,13 +1,14 @@
 import {cutAmountOfCharsFromString} from '@/utils/cutAmountOfCharsFromString'
-import {dayjs, Dayjs} from '@/utils/datetime/dayjs'
 import {formatDate} from '@/utils/datetime/formatDate'
+import {formatTemporal} from '@/utils/datetime/formatTemporal'
 import {isThisYear} from '@/utils/datetime/isThisYear'
 import {isToday} from '@/utils/datetime/isToday'
 import {isYesterday} from '@/utils/datetime/isYesterday'
+import type {DateTime, DateType} from '@/utils/datetime/types'
 import {capitalizeString} from '@/utils/transform/capitalizeString'
 
 export const formatDateToDisplay = (
-  date: string | Dayjs,
+  date: DateTime | DateType,
   {todayAsDate = true, yesterdayAsDate = true, showDayOfWeek = false} = {},
 ) => {
   const dateToDisplay = formatDate(date)
@@ -29,7 +30,7 @@ export const formatDateToDisplay = (
     : dateToDisplay
 
   if (showDayOfWeek) {
-    const dayOfWeek = capitalizeString(dayjs(date).format('dddd'))
+    const dayOfWeek = capitalizeString(formatTemporal(date, 'dddd'))
 
     return `${dayOfWeek}, ${dayMonthYear}`
   }

@@ -1,20 +1,22 @@
-import {dayjs} from '@/utils/datetime/dayjs'
+import {startOfMonth} from '@/utils/datetime/temporal'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
+import {withDateField} from '@/utils/datetime/withDateField'
 
 export const getFirstMonthOfNextQuarter = () => {
-  const now = dayjs()
-  const month = now.month()
+  const now = toZonedDateTime()
+  const month = now.month - 1
 
   if (month < 3) {
-    return dayjs().month(3).startOf('month')
+    return startOfMonth(withDateField(toZonedDateTime(), 'month', 3))
   }
 
   if (month < 6) {
-    return dayjs().month(6).startOf('month')
+    return startOfMonth(withDateField(toZonedDateTime(), 'month', 6))
   }
 
   if (month < 9) {
-    return dayjs().month(9).startOf('month')
+    return startOfMonth(withDateField(toZonedDateTime(), 'month', 9))
   }
 
-  return dayjs().month(12).startOf('month')
+  return startOfMonth(withDateField(toZonedDateTime(), 'month', 12))
 }

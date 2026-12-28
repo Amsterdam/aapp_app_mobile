@@ -16,8 +16,9 @@ import {
   type BoatChargingSession,
   type BoatChargingSettings,
 } from '@/modules/boat-charging/types'
-import {dayjs} from '@/utils/datetime/dayjs'
 import {formatTimeRangeToDisplay} from '@/utils/datetime/formatTimeRangeToDisplay'
+import {diffHours} from '@/utils/datetime/temporal'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 
 type Props = {
   children: ReactNode
@@ -89,7 +90,7 @@ export const BoatChargingSessionProvider = ({
   const [chargingTimeString, chargingTimeVeryShortString] = useMemo(() => {
     const endDateTime =
       session?.status === SessionStatus.ACTIVE
-        ? dayjs()
+        ? toZonedDateTime()
         : session?.end_date_time
           ? session.end_date_time
           : undefined
@@ -118,11 +119,13 @@ export const BoatChargingSessionProvider = ({
     [settingsServerData],
   )
 
-  const chargingTimeHours = (
+  const chargingTimeHours = diffHours(
+    toZonedDateTime(session?.start_date_time),
     session?.status === SessionStatus.ACTIVE
-      ? dayjs()
-      : dayjs(session?.end_date_time)
-  ).diff(dayjs(session?.start_date_time), 'hours')
+      ? toZonedDateTime()
+      : toZonedDateTime(session?.end_date_time),
+    'trunc',
+  )
 
   const isSessionExpired =
     settings.session_expiry_hours &&
@@ -146,7 +149,9 @@ export const BoatChargingSessionProvider = ({
       isPluggedIn,
       isNotPluggedInErrorVisible,
       onPressStartButtonNotPluggedIn,
-      lastUpdated: fulfilledTimeStamp ? dayjs(fulfilledTimeStamp) : undefined,
+      lastUpdated: fulfilledTimeStamp
+        ? toZonedDateTime(fulfilledTimeStamp)
+        : undefined,
       chargingTimeString,
       chargingTimeVeryShortString,
       sessionLengthStatus,

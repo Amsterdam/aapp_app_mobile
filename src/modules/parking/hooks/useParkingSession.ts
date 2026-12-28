@@ -1,8 +1,7 @@
 import {createContext, type RefObject, useContext} from 'react'
-import type {Dayjs} from '@/utils/datetime/dayjs'
 
 export const ParkingSessionContext = createContext<{
-  startTimeRef: RefObject<Dayjs | null>
+  startTimeRef: RefObject<Temporal.ZonedDateTime | null>
   userHasEditedStart: RefObject<boolean>
 } | null>(null)
 

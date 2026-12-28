@@ -11,6 +11,8 @@ describe('isLocalTimeSameAsServerTime', () => {
       }),
       format: () => '',
       formatToParts: () => [],
+      formatRange: () => '',
+      formatRangeToParts: () => [],
     })
   })
   afterEach(() => {
@@ -57,6 +59,8 @@ describe('isLocalTimeSameAsServerTime', () => {
       }),
       format: () => '',
       formatToParts: () => [],
+      formatRange: () => '',
+      formatRangeToParts: () => [],
     })
 
     expect(isLocalTimeSameAsServerTime('2026-05-19T09:58:30.000Z')).toBe(false)

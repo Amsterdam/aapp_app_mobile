@@ -1,17 +1,18 @@
-import {type ManipulateType} from 'dayjs'
 import {devError} from '@/processes/development'
-import {dayjs} from '@/utils/datetime/dayjs'
+import {addDateTime} from '@/utils/datetime/addDateTime'
 import {
   formatTimeRangeToDisplay,
   Options,
 } from '@/utils/datetime/formatTimeRangeToDisplay'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
+import {type DateUnit} from '@/utils/datetime/types'
 
 export const formatTimeDurationToDisplay = (
   value: number,
-  unit: ManipulateType,
+  unit: DateUnit,
   options?: Options,
 ) => {
-  const now = dayjs()
+  const now = toZonedDateTime()
 
   const isInvalid =
     Number.isNaN(Number(value)) || !Number.isFinite(Number(value))
@@ -23,5 +24,9 @@ export const formatTimeDurationToDisplay = (
     )
   }
 
-  return formatTimeRangeToDisplay(now, now.add(valueGuard, unit), options)
+  return formatTimeRangeToDisplay(
+    now,
+    addDateTime(now, valueGuard, unit),
+    options,
+  )
 }

@@ -1,9 +1,9 @@
-import {dayjs} from '@/utils/datetime/dayjs'
+import {tryToCalendarDate} from '@/utils/datetime/tryToCalendarDate'
 
 export const getYearOfPublicationDate = (date: string | number) => {
   if (!date) {
     return ''
   }
 
-  return dayjs(date).format('YYYY')
+  return tryToCalendarDate(date)?.year.toString().padStart(4, '0') ?? ''
 }

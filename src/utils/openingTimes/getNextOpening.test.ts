@@ -1,14 +1,13 @@
-import type {VisitingHour, ExceptionDate} from '@/types/openingTimes'
-import {dayjs} from '@/utils/datetime/dayjs'
+import type {ExceptionDate, VisitingHour} from '@/types/openingTimes'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 import {getNextOpening} from '@/utils/openingTimes/getNextOpening'
 
 describe('getNextOpening', () => {
   const baseDate = '2025-09-05' // Friday
   const getNow = (date: string, hour: number, minute: number = 0) =>
-    dayjs(
+    toZonedDateTime(
       `${date}T${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}:00`,
     )
-
   const visitingHours: VisitingHour[] = [
     {
       dayOfWeek: 5,
@@ -28,21 +27,18 @@ describe('getNextOpening', () => {
 
     expect(result).toEqual({dayLabel: 'vandaag', timeLabel: '09.00'})
   })
-
   it('returns next opening on Monday if today is Friday after closing', () => {
     const now = getNow(baseDate, 18)
     const result = getNextOpening(visitingHours, [], now)
 
     expect(result).toEqual({dayLabel: 'maandag', timeLabel: '08.30'})
   })
-
   it('skips weekends and finds next Monday', () => {
     const now = getNow('2025-09-06', 10) // Saturday
     const result = getNextOpening(visitingHours, [], now)
 
     expect(result).toEqual({dayLabel: 'maandag', timeLabel: '08.30'})
   })
-
   it('returns next exception opening if it exists before regular', () => {
     const now = getNow(baseDate, 18)
     const exceptions: ExceptionDate[] = [
@@ -57,7 +53,6 @@ describe('getNextOpening', () => {
 
     expect(result).toEqual({dayLabel: 'maandag', timeLabel: '10.00'})
   })
-
   it('skips closed-all-day exceptions', () => {
     const now = getNow(baseDate, 18)
     const exceptions: ExceptionDate[] = [
@@ -68,7 +63,6 @@ describe('getNextOpening', () => {
     // Next available opening is Friday 2025-09-12 (diff > 6)
     expect(result).toEqual({dayLabel: '12 september', timeLabel: '09.00'})
   })
-
   it('returns null if no opening in next 8 days', () => {
     const now = getNow(baseDate, 18)
     const result = getNextOpening([], [], now)

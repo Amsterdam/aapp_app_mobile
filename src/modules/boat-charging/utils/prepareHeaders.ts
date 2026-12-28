@@ -5,7 +5,10 @@ import {
 import {refreshAccessToken} from '@/modules/boat-charging/utils/refreshAccessToken'
 import {PrepareHeaders} from '@/services/types'
 import type {RootState} from '@/store/types/rootState'
-import {dayjs} from '@/utils/datetime/dayjs'
+import {addDateTime} from '@/utils/datetime/addDateTime'
+import {compareDateTime} from '@/utils/datetime/compareDateTime'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
+import {tryToZonedDateTime} from '@/utils/datetime/tryToZonedDateTime'
 
 export const prepareHeaders: PrepareHeaders = async (
   headers,
@@ -16,14 +19,14 @@ export const prepareHeaders: PrepareHeaders = async (
   let accessToken = selectBoatChargingAccessToken(state)
 
   const accessTokenExpiration = selectBoatChargingAccessTokenExpiration(state)
-  const expiration = accessTokenExpiration ? dayjs(accessTokenExpiration) : null
+  const expiration = tryToZonedDateTime(accessTokenExpiration)
 
-  const nowPlusMinute = dayjs().add(1, 'minute')
+  const nowPlusMinute = addDateTime(toZonedDateTime(), 1, 'minute')
 
   const shouldRefresh =
     Boolean(accessToken) &&
-    Boolean(expiration?.isValid()) &&
-    Boolean(expiration?.isBefore(nowPlusMinute))
+    expiration !== null &&
+    compareDateTime(expiration, nowPlusMinute) < 0
 
   if (shouldRefresh) {
     const newAccessToken = await refreshAccessToken(dispatch, state, () => null)

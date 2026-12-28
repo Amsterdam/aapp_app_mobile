@@ -4,6 +4,7 @@ import type {ParkingSessionFormValues} from '@/modules/parking/components/form/P
 import {ParkingSessionBottomSheetVariant} from '@/modules/parking/constants'
 import {useCurrentParkingPermit} from '@/modules/parking/hooks/useCurrentParkingPermit'
 import {useParkingSession} from '@/modules/parking/hooks/useParkingSession'
+import {compareDateTime} from '@/utils/datetime/compareDateTime'
 import {formatDateTimeToDisplay} from '@/utils/datetime/formatDateTimeToDisplay'
 
 export const ParkingChooseEndTimeButton = () => {
@@ -27,7 +28,8 @@ export const ParkingChooseEndTimeButton = () => {
       rules={{
         required: 'Kies een eindtijd',
         validate: endTime =>
-          endTime?.isAfter(startTime) || 'Eindtijd moet na starttijd zijn',
+          (endTime && compareDateTime(endTime, startTime) > 0) ||
+          'Eindtijd moet na starttijd zijn',
       }}
       testID="ParkingChooseEndTimeButton"
       text={endTime =>

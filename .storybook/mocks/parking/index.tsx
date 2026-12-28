@@ -9,7 +9,9 @@ import type {
   ParkingSession,
   VisitorParkingSession,
 } from '@/modules/parking/types'
-import {dayjs} from '@/utils/datetime/dayjs'
+import {addDateTime} from '@/utils/datetime/addDateTime'
+import {compareDateTime} from '@/utils/datetime/compareDateTime'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 
 type LicensePlateMutationOverrides = {
   deleteLicensePlate?: (
@@ -78,7 +80,11 @@ export const useCurrentParkingPermit = () => {
   const isPermitStartedAtInFuture =
     permit.max_session_length_in_days === 1 &&
     !!permit.started_at &&
-    dayjs(permit.started_at).isAfter(dayjs().add(1, 'day'), 'day')
+    compareDateTime(
+      toZonedDateTime(permit.started_at),
+      addDateTime(toZonedDateTime(), 1, 'day'),
+      'day',
+    ) > 0
 
   return {...permit, isPermitStartedAtInFuture}
 }

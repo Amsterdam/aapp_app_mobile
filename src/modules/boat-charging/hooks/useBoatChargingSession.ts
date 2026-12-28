@@ -4,7 +4,6 @@ import type {
   BoatChargingSettings,
   SessionLengthStatus,
 } from '@/modules/boat-charging/types'
-import type {Dayjs} from '@/utils/datetime/dayjs'
 
 export const BoatChargingSessionContext = createContext<{
   chargingTimeString?: string
@@ -13,7 +12,7 @@ export const BoatChargingSessionContext = createContext<{
   isLoading: boolean
   isNotPluggedInErrorVisible: boolean
   isPluggedIn: boolean
-  lastUpdated?: Dayjs
+  lastUpdated?: Temporal.ZonedDateTime
   onPressStartButtonNotPluggedIn: () => void
   session?: BoatChargingSession
   sessionLengthStatus: SessionLengthStatus

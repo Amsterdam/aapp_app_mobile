@@ -1,5 +1,6 @@
-import type {ConfigType} from 'dayjs'
-import {processDateInput} from '@/utils/datetime/isDayjsOrDate'
+import {addDateTime} from '@/utils/datetime/addDateTime'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
+import {type DateTimeInput} from '@/utils/datetime/types'
 
-export const getPreviousYear = (date: ConfigType) =>
-  processDateInput(date).subtract(1, 'year').add(1, 'day')
+export const getPreviousYear = (date: DateTimeInput) =>
+  addDateTime(addDateTime(toZonedDateTime(date), -1, 'year'), 1, 'day')

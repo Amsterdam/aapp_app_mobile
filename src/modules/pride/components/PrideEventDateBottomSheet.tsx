@@ -17,7 +17,8 @@ import {
 } from '@/modules/pride/constants'
 import {usePrideEvents} from '@/modules/pride/hooks/usePrideEvents'
 import type {PrideEventFormValues} from '@/modules/pride/types'
-import {dayjs, dayjsFromUnix} from '@/utils/datetime/dayjs'
+import {fromUnixSeconds} from '@/utils/datetime/fromUnixSeconds'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 
 const options = [
   {label: ALL_DATES_LABEL, value: ALL_DATES_LABEL},
@@ -33,12 +34,16 @@ export const PrideEventDateBottomSheet = () => {
     new Set(events?.flatMap(event => [event.date_start, event.date_end]) ?? []),
   )
     .filter(Boolean)
-    .map(date => dayjs(date).unix())
-  const firstDate = dayjsFromUnix(
-    dates.length ? Math.min(...dates) : dayjs().unix(),
+    .map(date => Math.floor(toZonedDateTime(date).epochMilliseconds / 1000))
+  const firstDate = fromUnixSeconds(
+    dates.length
+      ? Math.min(...dates)
+      : Math.floor(toZonedDateTime().epochMilliseconds / 1000),
   )
-  const lastDate = dayjsFromUnix(
-    dates.length ? Math.max(...dates) : dayjs().unix(),
+  const lastDate = fromUnixSeconds(
+    dates.length
+      ? Math.max(...dates)
+      : Math.floor(toZonedDateTime().epochMilliseconds / 1000),
   )
   const {watch, setValue} = useFormContext<PrideEventFormValues>()
   const selectedDate = watch('date')
@@ -63,9 +68,9 @@ export const PrideEventDateBottomSheet = () => {
         />
         {selectedDate === CHOOSE_DATE_LABEL && (
           <DatePicker
-            date={customDate.toDate()}
-            maximumDate={lastDate?.toDate()}
-            minimumDate={firstDate.toDate()}
+            date={new Date(customDate.epochMilliseconds)}
+            maximumDate={new Date(lastDate.epochMilliseconds)}
+            minimumDate={new Date(firstDate.epochMilliseconds)}
             mode={'date'}
             onChange={date => setValue('customDate', date)}
             theme="light"

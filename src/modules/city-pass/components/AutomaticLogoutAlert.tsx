@@ -9,31 +9,25 @@ import {
   selectIsAutomaticLogoutAlertDismissed,
   setIsAutomaticLogoutAlertDismissed,
 } from '@/modules/city-pass/slice'
-import {dayjs} from '@/utils/datetime/dayjs'
+import {compareDateTime} from '@/utils/datetime/compareDateTime'
+import {diffDays} from '@/utils/datetime/temporal'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 
 const getNextLogoutDate = () => {
-  const now = dayjs()
-  let year = now.year()
-  const july31 = dayjs()
-    .set('month', 7)
-    .set('date', 1)
-    .set('hour', 0)
-    .set('minute', 0)
-    .set('second', 0)
+  const now = toZonedDateTime()
+  const logoutDate = now.with({month: 8, day: 1}).startOfDay()
 
-  if (now.isAfter(july31)) {
-    year += 1
-  }
-
-  return july31.set('year', year)
+  return compareDateTime(now, logoutDate) > 0
+    ? logoutDate.add({years: 1})
+    : logoutDate
 }
 
 const SHOW_ALERT_DAYS_BEFORE = 21
 
 const shouldShowAlert = () => {
-  const now = dayjs()
+  const now = toZonedDateTime()
   const logoutDate = getNextLogoutDate()
-  const diff = logoutDate.diff(now, 'day')
+  const diff = diffDays(now, logoutDate, 'trunc')
 
   return diff <= SHOW_ALERT_DAYS_BEFORE && diff > 0
 }

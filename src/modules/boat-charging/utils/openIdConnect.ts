@@ -1,20 +1,22 @@
 import {Amplify} from 'aws-amplify'
 import {
-  confirmSignUp,
+  autoSignIn,
   confirmResetPassword,
+  confirmSignUp,
   fetchAuthSession,
   getCurrentUser,
   resendSignUpCode,
+  resetPassword,
   signIn,
   signOut,
   signUp,
-  autoSignIn,
-  resetPassword,
   type AuthSession,
   type AuthUser,
 } from 'aws-amplify/auth'
 import {type BoatChargingOIDCConfigResponse} from '@/modules/boat-charging/types'
-import {dayjs, dayjsFromUnix} from '@/utils/datetime/dayjs'
+import {fromUnixSeconds} from '@/utils/datetime/fromUnixSeconds'
+import {diffSeconds} from '@/utils/datetime/temporal'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 
 export type BoatChargingOpenIdConnectTokens = {
   accessToken: string
@@ -57,9 +59,11 @@ const getAccessTokenExpirationInSeconds = (
     return DEFAULT_ACCESS_TOKEN_EXPIRATION_IN_SECONDS
   }
 
-  const secondsUntilExpiration = dayjsFromUnix(
-    accessTokenExpirationInSeconds,
-  ).diff(dayjs(), 'second')
+  const secondsUntilExpiration = diffSeconds(
+    toZonedDateTime(),
+    fromUnixSeconds(accessTokenExpirationInSeconds),
+    'trunc',
+  )
 
   return Math.max(secondsUntilExpiration, 0)
 }
@@ -115,8 +119,14 @@ export const signInWithOpenIdConnect = async (
   config: BoatChargingOIDCConfigResponse,
 ): Promise<
   Or<
-    {isSignedIn: true; session: BoatChargingOpenIdConnectTokens},
-    {isSignedIn: false; nextStep: string}
+    {
+      isSignedIn: true
+      session: BoatChargingOpenIdConnectTokens
+    },
+    {
+      isSignedIn: false
+      nextStep: string
+    }
   >
 > => {
   initBoatChargingOpenIdConnectConfig(config)

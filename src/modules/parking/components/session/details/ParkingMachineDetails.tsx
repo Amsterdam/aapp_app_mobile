@@ -11,7 +11,7 @@ import {
   useZoneByMachineQuery,
 } from '@/modules/parking/service'
 import {getParkingMachineDetailsLabel} from '@/modules/parking/utils/paymentZone'
-import {dayjs} from '@/utils/datetime/dayjs'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 
 type Props = ParkingSessionProps & {report_code?: string}
 
@@ -44,7 +44,7 @@ export const ParkingMachineDetails = ({parkingSession, report_code}: Props) => {
     lon: parkingMachine?.lon,
   })
 
-  const startTime = dayjs(parkingSession.start_date_time)
+  const startTime = toZonedDateTime(parkingSession.start_date_time)
 
   const machineDetailsLabel = useMemo(
     () => getParkingMachineDetailsLabel(parkingZoneData, startTime),

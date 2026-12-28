@@ -3,7 +3,7 @@ import {
   type BurningGuideApiResponse,
 } from '@/modules/burning-guide/types'
 import {getForecast} from '@/modules/burning-guide/utils/getForecast'
-import {dayjs} from '@/utils/datetime/dayjs'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 
 const validResponse: BurningGuideApiResponse = {
   advice_0: 0,
@@ -20,24 +20,21 @@ const validResponse: BurningGuideApiResponse = {
 
 describe('getForecast', () => {
   it('returns an empty array when data is undefined', () => {
-    expect(getForecast(dayjs('2026-07-27T05:00:00'))).toEqual([])
+    expect(getForecast(toZonedDateTime('2026-07-27T05:00:00'))).toEqual([])
   })
-
   it('returns an empty array when data is null', () => {
     expect(
       getForecast(
-        dayjs('2026-07-27T05:00:00'),
+        toZonedDateTime('2026-07-27T05:00:00'),
         null as unknown as BurningGuideApiResponse,
       ),
     ).toEqual([])
   })
-
   it('does not read now when data is undefined', () => {
     expect(
       getForecast(undefined as unknown as Parameters<typeof getForecast>[0]),
     ).toEqual([])
   })
-
   it('throws when now is undefined and data is present', () => {
     expect(() =>
       getForecast(
@@ -46,9 +43,10 @@ describe('getForecast', () => {
       ),
     ).toThrow()
   })
-
   it('maps a valid response into forecast items', () => {
-    expect(getForecast(dayjs('2026-07-27T05:00:00'), validResponse)).toEqual([
+    expect(
+      getForecast(toZonedDateTime('2026-07-27T05:00:00'), validResponse),
+    ).toEqual([
       {
         id: '0',
         isFixed: true,
@@ -75,7 +73,6 @@ describe('getForecast', () => {
       },
     ])
   })
-
   it.each([
     ['advice_0', '0'],
     ['advice_6', '6'],
@@ -90,13 +87,12 @@ describe('getForecast', () => {
       }
 
       expect(
-        getForecast(dayjs('2026-07-27T05:00:00'), response).find(
+        getForecast(toZonedDateTime('2026-07-27T05:00:00'), response).find(
           forecastItem => forecastItem.id === itemId,
         ),
       ).toMatchObject({variant: BurningGuideCodeVariant.yellow})
     },
   )
-
   it.each([
     ['advice_0', '0'],
     ['advice_6', '6'],
@@ -109,12 +105,11 @@ describe('getForecast', () => {
     }
 
     expect(
-      getForecast(dayjs('2026-07-27T05:00:00'), response).find(
+      getForecast(toZonedDateTime('2026-07-27T05:00:00'), response).find(
         forecastItem => forecastItem.id === itemId,
       ),
     ).toMatchObject({variant: BurningGuideCodeVariant.yellow})
   })
-
   it.each([
     ['definitive_0', '0'],
     ['definitive_6', '6'],
@@ -129,13 +124,12 @@ describe('getForecast', () => {
       }
 
       expect(
-        getForecast(dayjs('2026-07-27T05:00:00'), response).find(
+        getForecast(toZonedDateTime('2026-07-27T05:00:00'), response).find(
           forecastItem => forecastItem.id === itemId,
         ),
       ).toHaveProperty('isFixed', undefined)
     },
   )
-
   it.each([
     ['definitive_0', '0'],
     ['definitive_6', '6'],
@@ -148,7 +142,7 @@ describe('getForecast', () => {
     }
 
     expect(
-      getForecast(dayjs('2026-07-27T05:00:00'), response).find(
+      getForecast(toZonedDateTime('2026-07-27T05:00:00'), response).find(
         forecastItem => forecastItem.id === itemId,
       ),
     ).toMatchObject({isFixed: null})

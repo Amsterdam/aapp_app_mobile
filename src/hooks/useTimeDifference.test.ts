@@ -1,10 +1,9 @@
-/* eslint-disable @typescript-eslint/no-require-imports */
 import {skipToken} from '@reduxjs/toolkit/query'
 import {renderHook} from '@testing-library/react-native'
 import {useTimeDifference} from '@/hooks/useTimeDifference'
 import {useGetServerTimeQuery} from '@/services/bridge.service'
-import type {Dayjs} from '@/utils/datetime/dayjs'
 import {isLocalTimeSameAsServerTime} from '@/utils/datetime/isLocalTimeSameAsServerTime'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 
 jest.mock('@/services/bridge.service', () => ({
   useGetServerTimeQuery: jest.fn(),
@@ -20,36 +19,22 @@ const mockedIsLocalTimeSameAsServerTime = jest.mocked(
   isLocalTimeSameAsServerTime,
 )
 
-type DayjsMockProps = {
-  differenceInMilliseconds?: number
-  isSameDay?: boolean
-  utcOffsetMinutes?: number
-}
-const dayjsMock = ({
-  differenceInMilliseconds = 0,
-  isSameDay = true,
-  utcOffsetMinutes = 0,
-}: DayjsMockProps = {}) =>
-  ({
-    diff: jest.fn().mockReturnValue(differenceInMilliseconds),
-    isSame: jest.fn().mockReturnValue(isSameDay),
-    utcOffset: jest.fn().mockReturnValue(utcOffsetMinutes),
-  }) as unknown as Dayjs
-
 describe('useTimeDifference', () => {
   beforeEach(() => {
     jest.clearAllMocks()
+    jest.useFakeTimers()
+    jest.setSystemTime(new Date('2026-08-20T10:15:00Z'))
     mockedIsLocalTimeSameAsServerTime.mockReturnValue(true)
+  })
+
+  afterEach(() => {
+    jest.useRealTimers()
   })
 
   it.each([{isError: true}, {isLoading: true}])(
     'returns defaults when the query is %p',
     props => {
-      const deviceNow = dayjsMock()
-
-      jest
-        .spyOn(require('@/utils/datetime/dayjs'), 'dayjs')
-        .mockReturnValue(deviceNow)
+      const deviceNow = toZonedDateTime()
 
       useGetServerTimeQueryMock.mockReturnValue(props as never)
 
@@ -70,11 +55,7 @@ describe('useTimeDifference', () => {
   it.each([undefined, null])(
     'returns defaults when server time is %p',
     serverTime => {
-      const deviceNow = dayjsMock()
-
-      jest
-        .spyOn(require('@/utils/datetime/dayjs'), 'dayjs')
-        .mockReturnValue(deviceNow)
+      const deviceNow = toZonedDateTime()
 
       useGetServerTimeQueryMock.mockReturnValue({
         data: serverTime,
@@ -95,23 +76,10 @@ describe('useTimeDifference', () => {
   )
 
   it('returns the computed difference and offsets for a valid server time', () => {
-    const deviceNow = dayjsMock({
-      differenceInMilliseconds: 0,
-      utcOffsetMinutes: 120,
-    })
-    const serverNow = dayjsMock({
-      isSameDay: false,
-      utcOffsetMinutes: 0,
-    })
+    jest.setSystemTime(new Date('2026-08-21T00:15:00Z'))
+    const deviceNow = toZonedDateTime()
     const serverTime = '2026-08-20T10:15:00+02:00'
-
-    jest
-      .spyOn(require('@/utils/datetime/dayjs'), 'dayjs')
-      .mockReturnValue(deviceNow)
-
-    jest
-      .spyOn(require('@/utils/datetime/dayjs'), 'dayjsTimeZoneAware')
-      .mockReturnValue(serverNow)
+    const serverNow = toZonedDateTime(serverTime)
 
     useGetServerTimeQueryMock.mockReturnValue({
       data: serverTime,
@@ -125,12 +93,12 @@ describe('useTimeDifference', () => {
 
     expect(result.current).toEqual({
       deviceNow,
-      differenceMS: 0,
-      differenceUtcOffset: 120,
+      differenceMS: 16 * 60 * 60 * 1000,
+      differenceUtcOffset: 0,
       isSameDay: false,
       isSameTime: false,
       serverNow,
-      serverUtcOffset: 0,
+      serverUtcOffset: 120,
       isLoading: false,
     })
 

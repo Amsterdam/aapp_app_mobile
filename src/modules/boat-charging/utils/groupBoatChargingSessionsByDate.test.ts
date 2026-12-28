@@ -97,7 +97,7 @@ describe('groupBoatChargingSessionsByDate', () => {
 
     const previousYearSession = createBoatChargingSession(
       'session-4',
-      '2025-12-31T23:00:00Z',
+      '2025-12-31T23:00:00+01:00',
     )
 
     expect(groupBoatChargingSessionsByDate([previousYearSession])).toEqual([

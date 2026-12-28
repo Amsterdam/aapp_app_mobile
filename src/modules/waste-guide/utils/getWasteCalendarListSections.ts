@@ -1,5 +1,8 @@
 import {WasteGuideResponse} from '@/modules/waste-guide/types'
-import {Dayjs, dayjs} from '@/utils/datetime/dayjs'
+import {compareDateTime} from '@/utils/datetime/compareDateTime'
+import {formatTemporal} from '@/utils/datetime/formatTemporal'
+import {startOfDay} from '@/utils/datetime/temporal'
+import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
 
 export const getWasteCalendarListSections = (
   calendar: WasteGuideResponse['calendar'],
@@ -16,17 +19,17 @@ export const getWasteCalendarListSections = (
   }
 
   // Find events for today
-  const today = dayjs().startOf('day')
-  const eventsToday = eventsByDate[today.format('YYYY-MM-DD')] || []
+  const today = startOfDay(toZonedDateTime())
+  const eventsToday = eventsByDate[formatTemporal(today, 'YYYY-MM-DD')] || []
 
   // Group by month, but each item is a date with all its events
   const dateGroups = Object.values(eventsByDate)
   const sections = dateGroups.reduce(
     (acc, events) => {
       const date = events[0].date
-      const eventDate = dayjs(date)
-      const isToday = eventDate.isSame(today, 'day')
-      const month = eventDate.format('MMMM YYYY')
+      const eventDate = toZonedDateTime(date)
+      const isToday = compareDateTime(eventDate, today, 'day') === 0
+      const month = formatTemporal(eventDate, 'MMMM YYYY')
 
       if (!acc[month]) {
         acc[month] = {title: month, data: []}
@@ -41,7 +44,7 @@ export const getWasteCalendarListSections = (
       {
         data: {
           date: string
-          eventDate: Dayjs
+          eventDate: Temporal.ZonedDateTime
           events: typeof calendar
           isToday: boolean
         }[]
