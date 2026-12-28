@@ -1,6 +1,5 @@
 import {spawnSync} from 'node:child_process'
-
-const VERSION_PATTERN = /^[1-9]\d*\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/
+import {RELEASE_VERSION_PATTERN} from './sync-release-dates/constants.mts'
 
 type CommandOptions = {
   captureOutput?: boolean
@@ -55,8 +54,6 @@ const ensureCleanWorkingTree = (gitPath: string) => {
     captureOutput: true,
     description: 'Checking git status',
   })
-
-  console.log(statusOutput)
 
   if (
     statusOutput.length > 0 &&
@@ -123,7 +120,7 @@ const main = () => {
     process.exit(requestedVersion ? 0 : 1)
   }
 
-  if (!VERSION_PATTERN.test(requestedVersion)) {
+  if (!RELEASE_VERSION_PATTERN.test(requestedVersion)) {
     throw new Error(`Invalid version: ${requestedVersion}`)
   }
 
@@ -134,8 +131,7 @@ const main = () => {
   ensureCleanWorkingTree(gitPath)
   ensureOnMainBranch(gitPath)
 
-  const branchVersionSegment = requestedVersion.replace(/[^0-9A-Za-z._-]/g, '-')
-  const branchName = `chore/bump-version-to-${branchVersionSegment}`
+  const branchName = `chore/bump-version-to-${requestedVersion}`
   const pullRequestTitle = `Bump version to ${requestedVersion}`
 
   ensureBranchDoesNotExist(gitPath, branchName)
@@ -149,6 +145,7 @@ const main = () => {
   const remoteMainCommit = runCommand(gitPath, ['rev-parse', 'FETCH_HEAD'], {
     captureOutput: true,
   })
+
   if (localMainCommit !== remoteMainCommit) {
     throw new Error(
       'Local main differs from origin/main. Synchronize main before retrying.',
