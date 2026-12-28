@@ -1,6 +1,6 @@
 import {useCallback, useEffect} from 'react'
 import {useFormContext} from 'react-hook-form'
-import {startOfSecond} from 'temporal-utils'
+import {startOfMinute} from 'temporal-utils'
 import {SelectButtonControlled} from '@/components/ui/forms/SelectButtonControlled'
 import {Column} from '@/components/ui/layout/Column'
 import {useInterval} from '@/hooks/useInterval'
@@ -14,7 +14,6 @@ import {getPermitStartDateString} from '@/modules/parking/utils/getPermitStartDa
 import {compareDateTime} from '@/utils/datetime/compareDateTime'
 import {formatDateTimeToDisplay} from '@/utils/datetime/formatDateTimeToDisplay'
 import {toZonedDateTime} from '@/utils/datetime/toZonedDateTime'
-import {withDateField} from '@/utils/datetime/withDateField'
 
 export const ParkingChooseStartTimeButton = () => {
   const {setValue, watch} = useFormContext<ParkingSessionFormValues>()
@@ -42,7 +41,7 @@ export const ParkingChooseStartTimeButton = () => {
       return
     }
 
-    const now = startOfSecond(toZonedDateTime())
+    const now = startOfMinute(toZonedDateTime())
 
     startTimeRef.current ??= now
 
@@ -86,7 +85,7 @@ export const ParkingChooseStartTimeButton = () => {
 
             const currentTime = !isSameTime
               ? serverNow
-              : withDateField(toZonedDateTime(), 'second', 0)
+              : startOfMinute(toZonedDateTime())
 
             if (compareDateTime(startTime, currentTime, 'minute') < 0) {
               return 'Starttijd mag niet in het verleden liggen'
