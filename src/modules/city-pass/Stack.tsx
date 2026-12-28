@@ -6,11 +6,11 @@ import {useSelector} from '@/hooks/redux/useSelector'
 import {useAccessCodeGate} from '@/modules/access-code/exports/useAccessCodeGate'
 import {CityPassRouteName} from '@/modules/city-pass/routes'
 import {
-  cityPassScreenConfig,
+  screenConfig,
+  screenConfigLoggedOut,
   type CityPassScreenConfigRoutes,
 } from '@/modules/city-pass/screenConfig'
 import {CityPassForgotAccessCodeScreen} from '@/modules/city-pass/screens/CityPassForgotAccessCode.screen'
-import {CityPassIntroScreen} from '@/modules/city-pass/screens/CityPassIntro.screen'
 import {LoginStepsScreen} from '@/modules/city-pass/screens/LoginSteps.screen'
 import {selectIsCityPassOwnerRegistered} from '@/modules/city-pass/slice'
 import {ModuleSlug} from '@/modules/generated/slugs.generated'
@@ -24,7 +24,7 @@ export const ModuleStack = () => {
 
   const pendingScreen = usePendingScreen<CityPassScreenConfigRoutes>()
   const screenConfigPendingFirst = sortEntriesByKeyFirst(
-    Object.entries(cityPassScreenConfig),
+    Object.entries(screenConfig),
     pendingScreen,
   )
 
@@ -58,16 +58,12 @@ export const ModuleStack = () => {
         )
       ) : (
         <>
-          <Stack.Screen
-            component={CityPassIntroScreen}
-            name={CityPassRouteName.login}
-            options={{headerTitle: 'Stadspas'}}
-          />
-          <Stack.Screen
-            component={LoginStepsScreen}
-            name={CityPassRouteName.loginSteps}
-            options={{headerTitle: 'Inloggen'}}
-          />
+          {Object.entries(screenConfigLoggedOut).map(([key, route]) => (
+            <Stack.Screen
+              key={key}
+              {...route}
+            />
+          ))}
         </>
       )}
     </Stack.Navigator>

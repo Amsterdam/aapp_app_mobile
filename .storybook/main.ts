@@ -144,6 +144,10 @@ const config: StorybookConfig = {
             replacement: require.resolve('./mocks/react-native-date-picker'),
           },
           {
+            find: 'expo-brightness',
+            replacement: require.resolve('./mocks/expo-brightness'),
+          },
+          {
             find: 'expo-clipboard',
             replacement: require.resolve('./mocks/expo-clipboard'),
           },

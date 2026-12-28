@@ -1,5 +1,6 @@
 import type {Meta, StoryObj} from '@storybook/react-native-web-vite'
 import {createStackNavigator} from '@/app/navigation/createStackNavigator'
+import {useScreenOptions} from '@/app/navigation/useScreenOptions'
 import type {MetaArgs} from '@/storybook/types'
 import {UserRouteName} from '../../routes'
 import {screenConfig} from '../../screenConfig'
@@ -14,7 +15,7 @@ type Args = {errors?: string[]; success: boolean} & Parameters<
 const meta = {
   component: RemoveAllDataResultScreen,
   render: ({errors, success}) => (
-    <Stack.Navigator>
+    <Stack.Navigator screenOptions={useScreenOptions()}>
       <Stack.Screen
         key="removeAllDataResult"
         {...screenConfig[UserRouteName.removeAllDataResult]}

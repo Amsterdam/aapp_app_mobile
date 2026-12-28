@@ -9,8 +9,11 @@ import {BudgetScreen} from '@/modules/city-pass/screens/Budget.screen'
 import {CityPassBlockPassScreen} from '@/modules/city-pass/screens/CityPassBlockPass.screen'
 import {CityPassDetailsScreen} from '@/modules/city-pass/screens/CityPassDetails.screen'
 import {CityPassesScreen} from '@/modules/city-pass/screens/CityPasses.screen'
+import {CityPassIntroScreen} from '@/modules/city-pass/screens/CityPassIntro.screen'
 import {DashboardScreen} from '@/modules/city-pass/screens/Dashboard.screen'
+import {LoginStepsScreen} from '@/modules/city-pass/screens/LoginSteps.screen'
 import {LogoutScreen} from '@/modules/city-pass/screens/Logout.screen'
+import {NoCityPassScreen} from '@/modules/city-pass/screens/NoCityPass.screen'
 import {SecurityCodeScreen} from '@/modules/city-pass/screens/SecurityCode.screen'
 
 export type CityPassScreenConfigRoutes =
@@ -22,7 +25,12 @@ export type CityPassScreenConfigRoutes =
   | CityPassRouteName.cityPasses
   | CityPassRouteName.securityCode
 
-export const cityPassScreenConfig: StackNavigationRoutes<
+export type CityPassLoggedOutScreenConfigRoutes =
+  | CityPassRouteName.login
+  | CityPassRouteName.loginSteps
+  | CityPassRouteName.noCityPass
+
+export const screenConfig: StackNavigationRoutes<
   ModuleStackParams,
   CityPassScreenConfigRoutes
 > = {
@@ -77,6 +85,33 @@ export const cityPassScreenConfig: StackNavigationRoutes<
     name: CityPassRouteName.cityPassBlockPass,
     options: {
       headerTitle: 'Pas blokkeren',
+    },
+  },
+}
+
+export const screenConfigLoggedOut: StackNavigationRoutes<
+  ModuleStackParams,
+  CityPassLoggedOutScreenConfigRoutes
+> = {
+  [CityPassRouteName.login]: {
+    component: CityPassIntroScreen,
+    name: CityPassRouteName.login,
+    options: {
+      headerTitle: 'Stadspas',
+    },
+  },
+  [CityPassRouteName.loginSteps]: {
+    component: LoginStepsScreen,
+    name: CityPassRouteName.loginSteps,
+    options: {
+      headerTitle: 'Inloggen',
+    },
+  },
+  [CityPassRouteName.noCityPass]: {
+    component: NoCityPassScreen,
+    name: CityPassRouteName.noCityPass,
+    options: {
+      headerTitle: 'Stadspas',
     },
   },
 }

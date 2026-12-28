@@ -1,7 +1,9 @@
 import {useEffect} from 'react'
+import {useNavigation} from '@/hooks/navigation/useNavigation'
 import {useDispatch} from '@/hooks/redux/useDispatch'
 import {useSetSecureItem} from '@/hooks/secureStorage/useSetSecureItem'
 import {alerts} from '@/modules/city-pass/alerts'
+import {CityPassRouteName} from '@/modules/city-pass/routes'
 import {setIsCityPassOwnerRegistered} from '@/modules/city-pass/slice'
 import {useTrackException} from '@/processes/logging/hooks/useTrackException'
 import {ExceptionLogKey} from '@/processes/logging/types'
@@ -28,6 +30,7 @@ export const useRegisterCityPassOwner = ({
   const dispatch = useDispatch()
   const {setAlert} = useAlert()
   const trackException = useTrackException()
+  const navigation = useNavigation()
 
   const setSecureItem = useSetSecureItem()
 
@@ -47,11 +50,15 @@ export const useRegisterCityPassOwner = ({
       }
     } else if (loginResult === LoginResult.failed) {
       dispatch(setIsCityPassOwnerRegistered(false))
-      setAlert(
+
+      if (
         errorCode === RedirectErrorCodes['Geen administratienummer gevonden']
-          ? alerts.noPassesInfo
-          : alerts.retrievePassesFailed,
-      )
+      ) {
+        navigation.replace(CityPassRouteName.noCityPass)
+      } else {
+        setAlert(alerts.retrievePassesFailed)
+      }
+
       trackException(ExceptionLogKey.deepLink, 'useRegisterCityPassOwner.ts', {
         error: {
           deeplinkAccessToken,

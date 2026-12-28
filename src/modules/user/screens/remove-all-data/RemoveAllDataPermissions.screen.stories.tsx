@@ -1,6 +1,7 @@
 import type {Meta, StoryObj} from '@storybook/react-native-web-vite'
 import {useEffect} from 'react'
 import {createStackNavigator} from '@/app/navigation/createStackNavigator'
+import {useScreenOptions} from '@/app/navigation/useScreenOptions'
 import {useDispatch} from '@/hooks/redux/useDispatch'
 import {setPermission} from '@/store/slices/permissions'
 import type {MetaArgs} from '@/storybook/types'
@@ -23,7 +24,7 @@ const meta = {
     }, [granted, dispatch])
 
     return (
-      <Stack.Navigator>
+      <Stack.Navigator screenOptions={useScreenOptions()}>
         <Stack.Screen
           key="removeAllDataPermissions"
           {...screenConfig[UserRouteName.removeAllDataPermissions]}
