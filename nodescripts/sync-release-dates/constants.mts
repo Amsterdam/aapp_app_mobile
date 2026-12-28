@@ -1,7 +1,8 @@
 import type {EnvironmentSubDomain} from './types.mts'
 
 export const MAX_SUPPORTED_VERSIONS = 2 // 1 supported + 1 deprecated
-export const RELEASE_VERSION_PATTERN = /^\d+\.\d+\.\d+$/
+export const RELEASE_VERSION_PATTERN =
+  /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/
 
 const MINUTE = 60 * 1000
 const HOUR = 60 * MINUTE
