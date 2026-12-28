@@ -146,6 +146,8 @@ const preview: Preview = {
         'logName',
         'testID',
         'logValue',
+        'navigation',
+        'route',
       ],
       sort: 'requiredFirst', // 'none', 'alpha', or 'requiredFirst'
       expanded: true,

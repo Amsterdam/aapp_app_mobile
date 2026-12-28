@@ -83,6 +83,11 @@ const config: StorybookConfig = {
         // this list is ordered: higher items are matched first
         alias: [
           {
+            find: '@/hooks/accessibility/useAccessibilityAutoFocus',
+            replacement:
+              require.resolve('./mocks/accessibility/useAccessibilityAutoFocus.ts'),
+          },
+          {
             find: '@/components/features/map/clusters/Clusterer',
             replacement: require.resolve('./mocks/react-native-maps/index.tsx'),
           },
