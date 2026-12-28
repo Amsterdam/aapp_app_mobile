@@ -4,6 +4,11 @@ import {HeaderBase} from './HeaderBase'
 
 const meta = {
   component: HeaderBase,
+  argTypes: {
+    backgroundColor: {
+      type: 'string',
+    },
+  },
 } satisfies Meta<typeof HeaderBase>
 
 export default meta

@@ -21,6 +21,11 @@ const meta = {
     navigation,
     route,
   },
+  argTypes: {
+    backgroundColor: {
+      type: 'string',
+    },
+  },
 } satisfies Meta<typeof HeaderContent>
 
 export default meta
