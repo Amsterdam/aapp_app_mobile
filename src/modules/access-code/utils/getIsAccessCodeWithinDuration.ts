@@ -13,7 +13,7 @@ export const getIsAccessCodeWithinDuration = (timestamp?: number) => {
     Math.abs(
       diffMilliseconds(
         toZonedDateTime(timestamp),
-        toZonedDateTime(Date.now()),
+        toZonedDateTime(),
         'trunc',
       ),
     ) <=
