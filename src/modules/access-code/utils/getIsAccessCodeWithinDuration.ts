@@ -11,11 +11,7 @@ export const getIsAccessCodeWithinDuration = (timestamp?: number) => {
 
   return (
     Math.abs(
-      diffMilliseconds(
-        toZonedDateTime(timestamp),
-        toZonedDateTime(),
-        'trunc',
-      ),
+      diffMilliseconds(toZonedDateTime(timestamp), toZonedDateTime(), 'trunc'),
     ) <=
     codeValidDurationInMinutes * msToMinutes
   )
