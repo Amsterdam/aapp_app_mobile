@@ -1,5 +1,6 @@
 import {type ReactNode} from 'react'
 import type {AccessibilityProps} from 'react-native'
+import {PressableBase} from '@/components/ui/buttons/PressableBase'
 import {Gutter} from '@/components/ui/layout/Gutter'
 import {Icon, type IconProps} from '@/components/ui/media/Icon'
 import {Phrase, type PhraseProps} from '@/components/ui/text/Phrase'
@@ -19,6 +20,11 @@ type ConfigurableIconProps = Omit<IconProps, 'size' | 'path' | 'color'>
 
 export type InlineLinkProps = {
   children: ReactNode
+  /**
+   * Preserves text flow when embedded inside another text element.
+   * Native text accessibility limitations still apply.
+   */
+  isInline?: boolean
   /**
    * Inverts the color when set to true.
    */
@@ -63,9 +69,51 @@ const VARIANT_ICON_MAP: Record<
   },
 } as const
 
+type InlineLinkPhraseProps = PhraseProps & {
+  iconPlacement: 'start' | 'end'
+  iconProps: Omit<ConfigurableIconProps, 'testID'>
+} & TestProps
+
+const InlineLinkPhrase = ({
+  children,
+  color,
+  iconPlacement,
+  iconProps,
+  testID,
+  variant,
+  ...phraseProps
+}: InlineLinkPhraseProps) => (
+  <Phrase
+    testID={testID}
+    {...phraseProps}
+    color={color}
+    variant={variant}>
+    {iconPlacement === 'end' && (
+      <>
+        {children}
+        <Gutter width="xs" />
+      </>
+    )}
+    <Icon
+      color={color}
+      containerPhraseVariant={variant}
+      size={variant === 'intro' ? 'ml' : 'md'}
+      testID={`${testID}Icon`}
+      {...iconProps}
+    />
+    {iconPlacement === 'start' && (
+      <>
+        <Gutter width="xs" />
+        {children}
+      </>
+    )}
+  </Phrase>
+)
+
 export const InlineLink = ({
   accessibilityRole = 'button',
   children,
+  isInline = false,
   isInverse,
   onPress,
   phraseVariant = 'body',
@@ -73,6 +121,10 @@ export const InlineLink = ({
   testID,
   variant = 'internal',
   actionIcon,
+  ellipsizeMode,
+  flexShrink = 1,
+  numberOfLines,
+  textAlign,
   ...otherProps
 }: InlineLinkProps) => {
   const onEvent = usePiwikTrackCustomEventFromProps({
@@ -81,46 +133,52 @@ export const InlineLink = ({
     logAction,
     onEvent: onPress,
   })
-
   const icon = VARIANT_ICON_MAP[variant]
-
   const {placement = 'end'} = icon
-
   const iconProps = variant === 'action' ? (actionIcon ?? icon) : icon
-
   const color = isInverse ? 'inverse' : 'link'
+  const resolvedAccessibilityRole =
+    variant === 'external' ? 'link' : accessibilityRole
 
-  const IconComponent = (
-    <Icon
-      color={color}
-      containerPhraseVariant={phraseVariant}
-      size={phraseVariant === 'intro' ? 'ml' : 'md'}
-      testID={`${testID}Icon`}
-      {...iconProps}
-    />
-  )
+  const phraseProps: InlineLinkPhraseProps = {
+    children,
+    color,
+    ellipsizeMode,
+    flexShrink,
+    iconPlacement: placement,
+    iconProps,
+    testID,
+    numberOfLines,
+    textAlign,
+    variant: phraseVariant,
+  }
+
+  if (isInline) {
+    return (
+      <InlineLinkPhrase
+        {...phraseProps}
+        {...otherProps}
+        accessibilityRole={resolvedAccessibilityRole}
+        accessible={otherProps.accessible ?? true}
+        onPress={onEvent}
+        testID={testID}
+      />
+    )
+  }
 
   return (
-    <Phrase
-      accessibilityRole={variant === 'external' ? 'link' : accessibilityRole}
-      color={color}
-      onPress={onEvent}
+    <PressableBase
+      accessibilityRole={resolvedAccessibilityRole}
+      logAction={logAction}
+      onPress={onPress}
+      style={{flexShrink}}
       testID={testID}
-      variant={phraseVariant}
       {...otherProps}>
-      {placement === 'start' && (
-        <>
-          {IconComponent}
-          <Gutter width="xs" />
-        </>
-      )}
-      {children}
-      {placement === 'end' && (
-        <>
-          <Gutter width="xs" />
-          {IconComponent}
-        </>
-      )}
-    </Phrase>
+      <InlineLinkPhrase
+        {...phraseProps}
+        accessible={false}
+        testID={`${testID}Phrase`}
+      />
+    </PressableBase>
   )
 }
