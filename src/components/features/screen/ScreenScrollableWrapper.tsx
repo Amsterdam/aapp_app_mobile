@@ -1,5 +1,7 @@
+import {useCallback} from 'react'
 import {ScrollView} from 'react-native'
 import {KeyboardAwareScrollView} from 'react-native-keyboard-controller'
+import type {KeyboardAwareScrollViewRef} from 'react-native-keyboard-controller'
 import {selectSeenTips} from '@/components/features/product-tour/slice'
 import {
   KeyboardAwareTrackScrollView,
@@ -15,10 +17,21 @@ export const ScreenScrollableWrapper = ({
   scrollViewStyle,
   scrollViewContentStyle,
   trackScroll,
+  ref,
 }: ScreenWrapperProps) => {
   const seenTips = useSelector(selectSeenTips)
   const hasUnseenTips = trackScroll?.some(t => seenTips.includes(t))
   const {size} = useTheme()
+  const setKeyboardAwareScrollViewRef = useCallback(
+    (scrollView: KeyboardAwareScrollViewRef | null) => {
+      if (typeof ref === 'function') {
+        ref(scrollView)
+      } else if (ref) {
+        ref.current = scrollView
+      }
+    },
+    [ref],
+  )
 
   if (keyboardAware) {
     const CustomKeyboardAwareScrollView = hasUnseenTips
@@ -30,6 +43,7 @@ export const ScreenScrollableWrapper = ({
         bottomOffset={size.spacing.lg}
         contentContainerStyle={scrollViewContentStyle}
         keyboardShouldPersistTaps="handled"
+        ref={setKeyboardAwareScrollViewRef}
         style={scrollViewStyle}>
         {children}
       </CustomKeyboardAwareScrollView>
@@ -42,6 +56,7 @@ export const ScreenScrollableWrapper = ({
     <CustomScrollView
       contentContainerStyle={scrollViewContentStyle}
       keyboardShouldPersistTaps="handled"
+      ref={ref}
       style={scrollViewStyle}>
       {children}
     </CustomScrollView>

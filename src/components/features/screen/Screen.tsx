@@ -1,4 +1,5 @@
-import {type ReactNode} from 'react'
+import {type ReactNode, type Ref} from 'react'
+import type {ScrollView} from 'react-native'
 import {HeaderProps} from '@/components/features/header/types'
 import {type Tip} from '@/components/features/product-tour/types'
 import {ScreenBase} from '@/components/features/screen/ScreenBase'
@@ -30,6 +31,7 @@ export type ScreenProps = {
    * If omitted, no alerts will render on the screen.
    */
   moduleAlertsSlug?: ModuleSlug
+  ref?: Ref<ScrollView | null>
   scroll?: boolean
   stickyFooter?: ReactNode
   stickyHeader?: ReactNode
