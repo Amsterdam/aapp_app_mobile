@@ -1,5 +1,5 @@
 import {useFormContext} from 'react-hook-form'
-import {AlertNegative} from '@/components/ui/feedback/alert/AlertNegative'
+import {Alert} from '@/components/ui/feedback/alert/Alert'
 import {SomethingWentWrong} from '@/components/ui/feedback/SomethingWentWrong'
 import {alerts} from '@/modules/parking/alerts'
 import {useParkingAccount} from '@/modules/parking/slice'
@@ -24,7 +24,7 @@ export const ParkingReceiptErrors = ({
       {(!!remainingTimeBalanceError ||
         errors.root?.serverError?.message ===
           'SSP_TIME_BALANCE_INSUFFICIENT') && (
-        <AlertNegative
+        <Alert
           {...alerts[
             parkingAccount?.scope === ParkingPermitScope.permitHolder
               ? 'insufficientTimeBalanceFailed'
@@ -34,7 +34,7 @@ export const ParkingReceiptErrors = ({
       )}
       {(!!remainingWalletBalanceError ||
         errors.root?.serverError?.message === 'SSP_BALANCE_TOO_LOW') && (
-        <AlertNegative {...alerts.insufficientMoneyBalanceFailed} />
+        <Alert {...alerts.insufficientMoneyBalanceFailed} />
       )}
       {errors.root?.serverError &&
         errors.root?.serverError?.message !== 'SSP_TIME_BALANCE_INSUFFICIENT' &&

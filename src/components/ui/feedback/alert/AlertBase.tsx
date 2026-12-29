@@ -1,4 +1,5 @@
 import {StyleSheet, View} from 'react-native'
+import {Pressable} from '@/components/ui/buttons/Pressable'
 import {Box} from '@/components/ui/containers/Box'
 import {SingleSelectable} from '@/components/ui/containers/SingleSelectable'
 import {AlertVariant} from '@/components/ui/feedback/alert/Alert.types'
@@ -17,9 +18,10 @@ import {SpacingTokens} from '@/themes/tokens/size'
 import {useThemable} from '@/themes/useThemable'
 import {Duration} from '@/types/duration'
 
-export type AlertBaseProps = {
+type AlertBaseProps = {
   accessibilityLabel?: string
   inset?: keyof SpacingTokens
+  onClose?: () => void
 } & AlertProps
 
 /**
@@ -36,6 +38,7 @@ export const AlertBase = ({
   navigateTo,
   externalLink,
   title,
+  onClose,
   variant = AlertVariant.information,
 }: AlertBaseProps) => {
   const setAccessibilityFocus = useAccessibilityFocus(Duration.long)
@@ -110,17 +113,28 @@ export const AlertBase = ({
           )}
         </View>
         {!!hasCloseIcon && (
-          <View
-            accessibilityLabel="Sluit melding"
-            accessibilityLanguage="nl-NL"
-            accessible
-            style={styles.iconWrapper}>
-            <Icon
-              name="close"
-              size="ml"
-              testID={`${testID}CloseIcon`}
-            />
-          </View>
+          <Column>
+            <Pressable
+              accessibilityElementsHidden={!onClose}
+              accessibilityHint="Dubbeltik om deze melding te sluiten."
+              accessibilityLabel="Sluit melding"
+              accessible={!!onClose}
+              focusable={!!onClose}
+              importantForAccessibility={
+                onClose ? 'yes' : 'no-hide-descendants'
+              }
+              onPress={onClose}
+              pointerEvents={onClose ? 'auto' : 'none'}
+              style={styles.iconWrapper}
+              testID={`${testID}CloseButton`}
+              variant="transparent">
+              <Icon
+                name="close"
+                size="ml"
+                testID={`${testID}CloseIcon`}
+              />
+            </Pressable>
+          </Column>
         )}
       </View>
     </Box>

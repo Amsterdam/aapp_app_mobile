@@ -1,5 +1,6 @@
 import {ExternalLinkButton} from '@/components/ui/buttons/ExternalLinkButton'
-import {AlertWarning} from '@/components/ui/feedback/alert/AlertWarning'
+import {Alert} from '@/components/ui/feedback/alert/Alert'
+import {AlertVariant} from '@/components/ui/feedback/alert/Alert.types'
 import {Column} from '@/components/ui/layout/Column'
 import type {TestProps} from '@/components/ui/types'
 import {FractionButtonSection} from '@/modules/waste-guide/components/FractionButtonSection'
@@ -42,14 +43,15 @@ export const Fraction = ({fraction, testID}: Props) => {
         />
       </Column>
       {!!fraction.alert && (
-        <AlertWarning
+        <Alert
           hasIcon
-          testID={`${testID}TimeboundNotification`}>
+          testID={`${testID}TimeboundNotification`}
+          variant={AlertVariant.warning}>
           <FractionContent
             content={fraction.alert}
             testID={`${testID}Content`}
           />
-        </AlertWarning>
+        </Alert>
       )}
       <Column gutter="md">
         <Column
