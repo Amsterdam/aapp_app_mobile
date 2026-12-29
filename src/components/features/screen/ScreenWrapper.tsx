@@ -1,5 +1,4 @@
-import {MutableRefObject} from 'react'
-import {StyleProp, ViewStyle, View} from 'react-native'
+import {StyleProp, ViewStyle} from 'react-native'
 import {KeyboardAvoidingView} from 'react-native-keyboard-controller'
 import {ScreenProps} from '@/components/features/screen/Screen'
 import {ScreenScrollableWrapper} from '@/components/features/screen/ScreenScrollableWrapper'
@@ -7,11 +6,11 @@ import {useIsScreenScrollDisabled} from '@/hooks/useScreenScrollDisable'
 
 export type ScreenWrapperProps = Pick<
   ScreenProps,
-  'children' | 'keyboardAware' | 'scroll' | 'trackScroll'
+  'children' | 'keyboardAware' | 'scroll' | 'trackScroll' | 'ref'
 > & {
   scrollViewContentStyle: StyleProp<ViewStyle>
   scrollViewStyle: StyleProp<ViewStyle>
-} & {elementRef?: MutableRefObject<View | null>}
+}
 
 export const ScreenWrapper = ({
   children,
@@ -20,6 +19,7 @@ export const ScreenWrapper = ({
   scrollViewContentStyle,
   scroll = true,
   trackScroll,
+  ref,
 }: ScreenWrapperProps) => {
   const isScrollDisabled = useIsScreenScrollDisabled()
 
@@ -27,6 +27,7 @@ export const ScreenWrapper = ({
     return (
       <ScreenScrollableWrapper
         keyboardAware={keyboardAware}
+        ref={ref}
         scrollViewContentStyle={scrollViewContentStyle}
         scrollViewStyle={scrollViewStyle}
         trackScroll={trackScroll}>

@@ -36,6 +36,7 @@ export const ScreenBase = ({route, ...props}: Props) => {
     headerOptions,
     isOutsideNavigation = false,
     stickyFooter,
+    ref,
     stickyHeader,
     withBottomInset = true,
     withLeftInset = true,
@@ -118,6 +119,7 @@ export const ScreenBase = ({route, ...props}: Props) => {
             hide={isContentHiddenFromAccessibility}
             style={[styles.scrollViewContent, styles.scrollView]}>
             <ScreenWrapper
+              ref={ref}
               scrollViewContentStyle={styles.scrollViewContent}
               scrollViewStyle={styles.scrollView}
               trackScroll={trackScroll}

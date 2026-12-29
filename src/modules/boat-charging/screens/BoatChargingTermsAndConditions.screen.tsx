@@ -1,4 +1,5 @@
-import {useCallback} from 'react'
+import {useCallback, useEffect, useRef} from 'react'
+import type {ScrollView} from 'react-native'
 import {Screen} from '@/components/features/screen/Screen'
 import {Button} from '@/components/ui/buttons/Button'
 import {Box} from '@/components/ui/containers/Box'
@@ -25,13 +26,26 @@ const AGREED_TO_TERMS_ERROR_MESSAGE =
 export const BoatChargingTermsAndConditionsScreen = () => {
   const {
     onPress,
-    form: {handleSubmit, setError, watch},
+    form: {
+      handleSubmit,
+      setError,
+      watch,
+      formState: {errors, submitCount},
+    },
   } = useInitSession(BoatChargingRouteName.termsAndConditions)
 
   const {data: terms, isLoading, isError, refetch} = useBoatChargingTermsQuery()
   const dispatch = useDispatch()
   const {isLoggedIn} = useIsLoggedIn()
   const agreedToTerms = watch('approvedTerms')
+  const screenRef = useRef<ScrollView>(null)
+  const approvedTermsError = errors.approvedTerms?.message
+
+  useEffect(() => {
+    if (approvedTermsError) {
+      screenRef.current?.scrollToEnd({animated: true})
+    }
+  }, [approvedTermsError, submitCount])
 
   const onSubmit = useCallback(
     (params: NewSessionFormValues) => {
@@ -56,6 +70,7 @@ export const BoatChargingTermsAndConditionsScreen = () => {
   return (
     <Screen
       hasStickyAlert
+      ref={screenRef}
       stickyFooter={
         <Box>
           <Button

@@ -1,6 +1,6 @@
 import {
   ComponentType,
-  ForwardedRef,
+  Ref,
   useCallback,
   useEffect,
   useMemo,
@@ -23,8 +23,7 @@ import {ScrollViewProps} from '@/components/ui/layout/ScrollView'
 export type ScrollViewRef = ScrollView | KeyboardAwareScrollViewRef
 
 type ScrollViewWrapperProps = ScrollViewProps & {
-  childRef?: ForwardedRef<ScrollViewRef> | null
-  ref?: ForwardedRef<ScrollViewRef> | null
+  ref?: Ref<ScrollView | null>
 }
 
 const withTrackScroll = (
@@ -33,10 +32,27 @@ const withTrackScroll = (
     | ComponentType<KeyboardAwareScrollViewProps>,
   refPropName = 'ref',
 ) => {
-  const ScrollViewWrapper = ({children, ...props}: ScrollViewWrapperProps) => {
+  const ScrollViewWrapper = ({
+    children,
+    ref,
+    ...props
+  }: ScrollViewWrapperProps) => {
     const scrollViewRef = useRef<ScrollViewRef | null>(null)
     const [elementRef, setElementRef] = useState<View | null>(null)
     const [isElementVisible, setIsElementVisible] = useState<boolean>(false)
+
+    const setScrollViewRef = useCallback(
+      (scrollView: ScrollViewRef | null) => {
+        scrollViewRef.current = scrollView
+
+        if (typeof ref === 'function') {
+          ref(scrollView)
+        } else if (ref) {
+          ref.current = scrollView
+        }
+      },
+      [ref],
+    )
 
     const getIsElementVisible = useCallback(async () => {
       if (!scrollViewRef?.current || !elementRef) {
@@ -57,7 +73,7 @@ const withTrackScroll = (
       ...props,
       onLayout: getIsElementVisible,
       onScroll: getIsElementVisible,
-      [refPropName]: scrollViewRef,
+      [refPropName]: setScrollViewRef,
       scrollEventThrottle: 16,
     }
 
@@ -77,16 +93,10 @@ const withTrackScroll = (
     )
   }
 
-  return ({ref, ...props}: ScrollViewWrapperProps) => (
-    <ScrollViewWrapper
-      {...props}
-      childRef={ref}
-    />
-  )
+  return ScrollViewWrapper
 }
 
 export const KeyboardAwareTrackScrollView = withTrackScroll(
   KeyboardAwareScrollView,
-  'innerRef',
 )
 export const TrackScrollView = withTrackScroll(ScrollView)
