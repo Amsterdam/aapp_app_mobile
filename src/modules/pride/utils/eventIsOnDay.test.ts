@@ -97,7 +97,7 @@ describe('eventIsOnDay', () => {
         toZonedDateTime('2026-08-01T12:00:00.000Z'),
         null as unknown as PrideEvent,
       ),
-    ).toThrow()
+    ).toThrow('date_start')
   })
   it('throws when event is undefined', () => {
     expect(() =>
@@ -105,6 +105,6 @@ describe('eventIsOnDay', () => {
         toZonedDateTime('2026-08-01T12:00:00.000Z'),
         undefined as unknown as PrideEvent,
       ),
-    ).toThrow()
+    ).toThrow('date_start')
   })
 })

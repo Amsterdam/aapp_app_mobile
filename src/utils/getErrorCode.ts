@@ -5,7 +5,7 @@ const DEFAULT_ERROR_CODE = '0'
 
 const isFetchBaseQueryError = (
   error: FetchBaseQueryError | SerializedError,
-  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+  // oxlint-disable-next-line typescript/ban-ts-comment
   // @ts-ignore
 ): error is FetchBaseQueryError => !!error?.status
 

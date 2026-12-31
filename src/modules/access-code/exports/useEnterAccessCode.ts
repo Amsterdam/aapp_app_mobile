@@ -52,7 +52,7 @@ export const useEnterAccessCode = () => {
         setCode({code: [], type: AccessCodeType.codeEntered})
       }
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
     [codeEntered, dispatch, resetError, secureAccessCode],
   )
 

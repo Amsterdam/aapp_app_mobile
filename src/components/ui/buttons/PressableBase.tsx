@@ -1,8 +1,8 @@
 import {useMemo, type Ref} from 'react'
 import {
-  // eslint-disable-next-line no-restricted-imports
+  // oxlint-disable-next-line no-restricted-imports
   Pressable as PressableRN,
-  // eslint-disable-next-line no-restricted-imports
+  // oxlint-disable-next-line no-restricted-imports
   type PressableProps as PressableRNProps,
   View,
   type GestureResponderEvent,

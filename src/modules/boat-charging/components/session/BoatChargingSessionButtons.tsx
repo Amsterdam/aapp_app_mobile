@@ -41,7 +41,7 @@ export const BoatChargingSessionButtons = () => {
     ) {
       void startSession(session.id)
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
   }, [session?.nrg_status, isPluggedIn, startSession, session?.id])
 
   const stop = useCallback(() => {

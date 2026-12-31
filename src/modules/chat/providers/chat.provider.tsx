@@ -49,7 +49,7 @@ export const ChatProvider = ({children}: Props) => {
     if (isMinimized && isNewMessage(messages[messages.length - 1]?.format)) {
       setNewMessagesCount(count => count + 1)
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
   }, [messages.length])
 
   useEffect(() => {

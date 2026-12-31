@@ -12,7 +12,7 @@ export type ApiMockHandler<
   params: FetchArgs & {params: Args},
 ) => {status: number} & Or<{data: Return}, {error: QueryError}>
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+// oxlint-disable-next-line typescript/no-explicit-any
 let nextResponse: ApiMockHandler<any, unknown, unknown> = _params => ({
   data: null,
   status: 200,
@@ -31,7 +31,7 @@ export const setNextResponse = <
 export const fetchBaseQuery: typeof fetchBaseQueryOriginal =
   () => async args => {
     const {status, ...result} = nextResponse(
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      // oxlint-disable-next-line typescript/no-explicit-any
       args as FetchArgs & {params: any},
     )
 

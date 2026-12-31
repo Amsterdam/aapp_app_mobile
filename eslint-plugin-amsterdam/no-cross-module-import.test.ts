@@ -1,13 +1,18 @@
 import path from 'node:path'
 import {rule} from './no-cross-module-import.mts'
-import {ruleTester} from './utils/ruleTester'
+import {ruleTester} from './utils/ruleTester.mts'
 
 const moduleFileName = path.resolve(
-  __dirname,
+  process.cwd(),
+  'eslint-plugin-amsterdam',
   '../src/modules/home/screens/HomeScreen.tsx',
 )
 
-const nonModuleFileName = path.resolve(__dirname, '../src/store/store.ts')
+const nonModuleFileName = path.resolve(
+  process.cwd(),
+  'eslint-plugin-amsterdam',
+  '../src/store/store.ts',
+)
 
 ruleTester.run('no-cross-module-import', rule, {
   valid: [

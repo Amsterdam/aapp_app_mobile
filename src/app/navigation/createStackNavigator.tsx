@@ -1,5 +1,5 @@
 import {ParamListBase} from '@react-navigation/native'
-// eslint-disable-next-line no-restricted-imports
+// oxlint-disable-next-line no-restricted-imports
 import {createStackNavigator as createStackNavigatorOriginal} from '@react-navigation/stack'
 import type {ComponentProps} from 'react'
 import {createDefaultScreenRouter} from '@/app/navigation/createDefaultScreenRouter'

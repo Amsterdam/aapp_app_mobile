@@ -1,4 +1,4 @@
-// eslint-disable-next-line no-restricted-imports
+// oxlint-disable-next-line no-restricted-imports
 import {useNavigation as useNavigationOriginal} from '@react-navigation/native'
 import {RootStackParams, StackNavigationProp} from '@/app/navigation/types'
 

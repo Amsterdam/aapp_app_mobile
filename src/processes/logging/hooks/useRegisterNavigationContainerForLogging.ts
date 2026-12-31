@@ -11,7 +11,7 @@ import {ExceptionLogKey} from '@/processes/logging/types'
 import {createCustomDimensionsFromRouteParams} from '@/processes/piwik/utils/createCustomDimensionsFromRouteParams'
 import {getTitleFromParams} from '@/processes/piwik/utils/getTitleFromParams'
 import {useAppInsights} from '@/providers/appinsights.provider'
-// eslint-disable-next-line no-restricted-imports
+// oxlint-disable-next-line no-restricted-imports
 import {PiwikContext} from '@/providers/piwik.context'
 
 const MAX_RECENT_ROUTE_LENGTH = 200

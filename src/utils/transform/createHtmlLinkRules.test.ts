@@ -64,7 +64,7 @@ describe('createHtmlLinkRules', () => {
       null as unknown as ReadonlyArray<HtmlLinkRule>,
     )
 
-    expect(() => onDocument(new Document([]))).toThrow()
+    expect(() => onDocument(new Document([]))).toThrow('length')
   })
 
   test.each([null, undefined])('throws when a rule find value is %s', find => {
@@ -72,7 +72,7 @@ describe('createHtmlLinkRules', () => {
     const document = new Document([new Text('Visit Amsterdam.')])
     const {onDocument} = createHtmlLinkRules([rule])
 
-    expect(() => onDocument(document)).toThrow()
+    expect(() => onDocument(document)).toThrow('source')
   })
 
   test('Allows replacing matched text with an empty string', () => {

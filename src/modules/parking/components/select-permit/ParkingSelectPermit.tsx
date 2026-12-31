@@ -1,3 +1,4 @@
+import type {Text} from 'react-native'
 import {NavigationButton} from '@/components/ui/buttons/NavigationButton'
 import {Box} from '@/components/ui/containers/Box'
 import {SomethingWentWrong} from '@/components/ui/feedback/SomethingWentWrong'
@@ -14,7 +15,7 @@ import {isEmptyObject} from '@/utils/object'
 
 export const ParkingSelectPermit = () => {
   const {navigate} = useNavigation()
-  const focusRef = useSetBottomSheetElementFocus()
+  const focusRef = useSetBottomSheetElementFocus<Text>()
 
   const parkingAccounts = useParkingAccounts()
 

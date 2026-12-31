@@ -2,10 +2,11 @@
  * It seems to be required when using crypto-js with RN; see https://github.com/brix/crypto-js/pull/259#issuecomment-799973769
  */
 import 'react-native-get-random-values'
+// oxlint-disable-next-line e18e/ban-dependencies
 import {encode} from 'base-64'
-// eslint-disable-next-line depend/ban-dependencies
+// oxlint-disable-next-line e18e/ban-dependencies
 import {SHA256, enc} from 'crypto-js'
-// eslint-disable-next-line no-restricted-imports
+// oxlint-disable-next-line no-restricted-imports
 import {getUniqueIdSync} from 'react-native-device-info'
 
 export const encryptWithSHA256 = (

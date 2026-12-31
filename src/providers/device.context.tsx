@@ -8,7 +8,7 @@ export type Device = {
   isTallPhone: boolean
 } & ScaledSize
 
-export const initialValue: Device = {
+const initialValue: Device = {
   fontScale: 1,
   height: 640,
   isLandscape: false,

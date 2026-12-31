@@ -17,6 +17,7 @@ import {persistor} from '@/store/persistor'
 import {lightColorTokens} from '@/themes/tokens/color-light'
 import '@/processes/logging'
 
+// oxlint-disable-next-line amsterdam/exported-component-requires-stories
 export const App = () => (
   <AppInsightsProvider>
     <SafeAreaProvider

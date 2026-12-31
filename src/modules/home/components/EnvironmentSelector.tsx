@@ -95,7 +95,13 @@ export const EnvironmentSelector = () => {
                 dispatch(setEnvironment(env))
                 dispatch(setCustomEnvironment(custom))
                 dispatch(setShouldShowOnboarding(false))
-                removeAllSecureItems().then(devLog).catch(devError)
+
+                try {
+                  devLog(await removeAllSecureItems())
+                } catch (error) {
+                  devError(error)
+                }
+
                 await persistor.flush()
                 RNRestart.Restart()
               }}

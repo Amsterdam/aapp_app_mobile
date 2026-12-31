@@ -23,7 +23,7 @@ export const useGetPermits = (skip = false) => {
     }
 
     return filterPermits(fixPermitNames(data))
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
   }, [data, fulfilledTimeStamp])
 
   useEffect(() => {

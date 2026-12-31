@@ -1,28 +1,25 @@
-import {TSESTree} from '@typescript-eslint/utils'
+import type {ESTree} from '@oxlint/plugins'
 import {createRule} from './utils/createRule.mts'
-import type {NoOptions} from './utils/noOptions'
 
 const messages = {
   preferCoercedAnd:
     'Prefer a coerced logical AND expression over a ternary that returns null in JSX.',
 }
 
-type MessageIds = keyof typeof messages
-
-const requiresParenthesesAfterDoubleBang = (node: TSESTree.Expression) =>
+const requiresParenthesesAfterDoubleBang = (node: ESTree.Expression) =>
   ![
-    TSESTree.AST_NODE_TYPES.Identifier,
-    TSESTree.AST_NODE_TYPES.MemberExpression,
-    TSESTree.AST_NODE_TYPES.CallExpression,
-    TSESTree.AST_NODE_TYPES.ChainExpression,
-    TSESTree.AST_NODE_TYPES.ThisExpression,
-    TSESTree.AST_NODE_TYPES.Literal,
+    'Identifier',
+    'MemberExpression',
+    'CallExpression',
+    'ChainExpression',
+    'ThisExpression',
+    'Literal',
   ].includes(node.type)
 
-const requiresParenthesesAsAndRightOperand = (node: TSESTree.Expression) =>
-  node.type === TSESTree.AST_NODE_TYPES.ConditionalExpression
+const requiresParenthesesAsAndRightOperand = (node: ESTree.Expression) =>
+  node.type === 'ConditionalExpression'
 
-export const rule = createRule<NoOptions, MessageIds>({
+export const rule = createRule({
   name: 'jsx-prefer-coerced-and-over-null-ternary',
   meta: {
     type: 'suggestion',
@@ -39,9 +36,8 @@ export const rule = createRule<NoOptions, MessageIds>({
   create: context => {
     const {sourceCode} = context
 
-    const isNullLiteral = (expression: TSESTree.Expression) =>
-      expression.type === TSESTree.AST_NODE_TYPES.Literal &&
-      expression.value === null
+    const isNullLiteral = (expression: ESTree.Expression) =>
+      expression.type === 'Literal' && expression.value === null
 
     const isWrappedInParentheses = (sourceText: string) => {
       const trimmedSourceText = sourceText.trim()
@@ -87,11 +83,11 @@ export const rule = createRule<NoOptions, MessageIds>({
       return parenthesesDepth === 0
     }
 
-    const isInsideJsxAttribute = (node: TSESTree.Node | undefined) => {
-      let currentNode = node
+    const isInsideJsxAttribute = (node: ESTree.Node | undefined) => {
+      let currentNode: ESTree.Node | null | undefined = node
 
       while (currentNode) {
-        if (currentNode.type === TSESTree.AST_NODE_TYPES.JSXAttribute) {
+        if (currentNode.type === 'JSXAttribute') {
           return true
         }
 
@@ -101,14 +97,14 @@ export const rule = createRule<NoOptions, MessageIds>({
       return false
     }
 
-    const checkJSXExpression = (node: TSESTree.JSXExpressionContainer) => {
+    const checkJSXExpression = (node: ESTree.JSXExpressionContainer) => {
       if (isInsideJsxAttribute(node.parent)) {
         return
       }
 
       const expression = node.expression
 
-      if (expression.type !== TSESTree.AST_NODE_TYPES.ConditionalExpression) {
+      if (expression.type !== 'ConditionalExpression') {
         return
       }
 
@@ -123,8 +119,7 @@ export const rule = createRule<NoOptions, MessageIds>({
           const testSourceText = sourceCode.getText(expression.test)
           const consequentSourceText = sourceCode.getText(expression.consequent)
           const shouldPreserveLogicalAndTest =
-            expression.test.type ===
-              TSESTree.AST_NODE_TYPES.LogicalExpression &&
+            expression.test.type === 'LogicalExpression' &&
             expression.test.operator === '&&'
           const coercedCondition = shouldPreserveLogicalAndTest
             ? testSourceText

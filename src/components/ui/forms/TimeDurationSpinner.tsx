@@ -103,7 +103,7 @@ export const TimeDurationSpinner = ({
         },
       )
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
   }, [initialHours, initialMinutes, rotation])
   const startAngle = useSharedValue(0)
   const velocity = useSharedValue(0)

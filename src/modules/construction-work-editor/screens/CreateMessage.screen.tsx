@@ -40,13 +40,13 @@ export const CreateMessageScreen = ({navigation, route}: Props) => {
   useEffect(() => {
     dispatch(
       setProject({
-        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+        // oxlint-disable-next-line typescript/ban-ts-comment
         // @ts-ignore
         id: projectId,
         title: projectTitle,
       }),
     )
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    // oxlint-disable-next-line typescript/ban-ts-comment
     // @ts-ignore
     dispatch(setCurrentProjectId(projectId))
   }, [dispatch, projectId, projectTitle])

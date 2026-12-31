@@ -8,7 +8,7 @@ import {useCallback, useEffect} from 'react'
 export const useAsync = (fn: () => Promise<void>, deps: unknown[]) => {
   const asyncFn = useCallback(() => {
     void fn()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps react/use-memo
   }, deps)
 
   useEffect(asyncFn, [asyncFn])

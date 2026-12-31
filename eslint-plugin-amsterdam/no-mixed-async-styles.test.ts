@@ -1,5 +1,5 @@
 import {rule} from './no-mixed-async-styles.mts'
-import {ruleTester} from './utils/ruleTester'
+import {ruleTester} from './utils/ruleTester.mts'
 
 ruleTester.run('no-mixed-async-styles', rule, {
   valid: [
@@ -40,6 +40,7 @@ ruleTester.run('no-mixed-async-styles', rule, {
     {
       languageOptions: {
         parserOptions: {
+          lang: 'ts',
           ecmaFeatures: {
             jsx: false,
           },
@@ -152,6 +153,7 @@ ruleTester.run('no-mixed-async-styles', rule, {
     {
       languageOptions: {
         parserOptions: {
+          lang: 'ts',
           ecmaFeatures: {
             jsx: false,
           },

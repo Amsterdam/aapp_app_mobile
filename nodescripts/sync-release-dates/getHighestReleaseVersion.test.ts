@@ -11,15 +11,21 @@ describe('getHighestReleaseVersion', () => {
   })
 
   it('should throw when an entry in the provided array is not valid', () => {
-    expect(() => getHighestReleaseVersion(['1.99'])).toThrow()
-    expect(() => getHighestReleaseVersion([''])).toThrow()
-    expect(() => getHighestReleaseVersion([])).toThrow()
+    expect(() => getHighestReleaseVersion(['1.99'])).toThrow(
+      'Invalid release version: 1.99',
+    )
+    expect(() => getHighestReleaseVersion([''])).toThrow(
+      'Invalid release version:',
+    )
+    expect(() => getHighestReleaseVersion([])).toThrow('major')
     expect(() =>
       getHighestReleaseVersion([undefined as unknown as string]),
-    ).toThrow()
-    expect(() =>
-      getHighestReleaseVersion([null as unknown as string]),
-    ).toThrow()
-    expect(() => getHighestReleaseVersion([123 as unknown as string])).toThrow()
+    ).toThrow('Invalid release version: undefined')
+    expect(() => getHighestReleaseVersion([null as unknown as string])).toThrow(
+      'Invalid release version: null',
+    )
+    expect(() => getHighestReleaseVersion([123 as unknown as string])).toThrow(
+      'Invalid release version: 123',
+    )
   })
 })

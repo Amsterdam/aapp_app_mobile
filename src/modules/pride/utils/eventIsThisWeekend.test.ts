@@ -129,7 +129,9 @@ describe('eventIsThisWeekend', () => {
   it('throws when event is null', () => {
     jest.setSystemTime(new Date('2026-07-06T12:00:00.000Z'))
 
-    expect(() => eventIsThisWeekend(null as unknown as PrideEvent)).toThrow()
+    expect(() => eventIsThisWeekend(null as unknown as PrideEvent)).toThrow(
+      'date_start',
+    )
   })
 
   it('throws when event is undefined', () => {
@@ -137,6 +139,6 @@ describe('eventIsThisWeekend', () => {
 
     expect(() =>
       eventIsThisWeekend(undefined as unknown as PrideEvent),
-    ).toThrow()
+    ).toThrow('date_start')
   })
 })

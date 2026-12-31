@@ -1,47 +1,46 @@
-import {TSESLint, TSESTree} from '@typescript-eslint/utils'
+import type {ESTree, Fix, Fixer, SourceCode} from '@oxlint/plugins'
 import {createRule} from './utils/createRule.mts'
+import type {ImportClause} from './utils/oxlintAstTypes.mts'
 
 const messages = {
   noTypeImportForFunctionComponent:
     'Use a value import for function component "{{name}}".',
 }
 
-type Options = []
-type MessageIds = keyof typeof messages
 type ComponentImportSpecifier =
-  | TSESTree.ImportDefaultSpecifier
-  | TSESTree.ImportSpecifier
-type NamedImportSpecifier = TSESTree.ImportSpecifier
+  | ESTree.ImportDefaultSpecifier
+  | ESTree.ImportSpecifier
+type NamedImportSpecifier = ESTree.ImportSpecifier
 type TrackedImport = {
-  declaration: TSESTree.ImportDeclaration
+  declaration: ESTree.ImportDeclaration
   specifier: ComponentImportSpecifier
 }
 
 const getJsxIdentifierName = (
-  node: TSESTree.JSXTagNameExpression | null | undefined,
+  node: ESTree.JSXElementName | null | undefined,
 ): string | null => {
   if (!node) {
     return null
   }
 
-  if (node.type === TSESTree.AST_NODE_TYPES.JSXIdentifier) {
+  if (node.type === 'JSXIdentifier') {
     return node.name
   }
 
-  if (node.type === TSESTree.AST_NODE_TYPES.JSXMemberExpression) {
+  if (node.type === 'JSXMemberExpression') {
     return getJsxIdentifierName(node.object)
   }
 
   return null
 }
 
-const getImportName = (specifier: TSESTree.ImportClause): string | null => {
-  if (specifier.type === TSESTree.AST_NODE_TYPES.ImportDefaultSpecifier) {
+const getImportName = (specifier: ImportClause): string | null => {
+  if (specifier.type === 'ImportDefaultSpecifier') {
     return 'default'
   }
 
-  if (specifier.type === TSESTree.AST_NODE_TYPES.ImportSpecifier) {
-    return specifier.imported.type === TSESTree.AST_NODE_TYPES.Identifier
+  if (specifier.type === 'ImportSpecifier') {
+    return specifier.imported.type === 'Identifier'
       ? specifier.imported.name
       : null
   }
@@ -50,35 +49,34 @@ const getImportName = (specifier: TSESTree.ImportClause): string | null => {
 }
 
 const isTypeOnlyImport = (
-  node: TSESTree.ImportDeclaration,
-  specifier: TSESTree.ImportClause,
+  node: ESTree.ImportDeclaration,
+  specifier: ImportClause,
 ): boolean =>
   node.importKind === 'type' ||
   ('importKind' in specifier && specifier.importKind === 'type')
 
 const isComponentImport = (
-  specifier: TSESTree.ImportClause,
+  specifier: ImportClause,
 ): specifier is ComponentImportSpecifier => {
   const importName = getImportName(specifier)
 
   return (
-    (specifier.type === TSESTree.AST_NODE_TYPES.ImportDefaultSpecifier ||
-      specifier.type === TSESTree.AST_NODE_TYPES.ImportSpecifier) &&
+    (specifier.type === 'ImportDefaultSpecifier' ||
+      specifier.type === 'ImportSpecifier') &&
     Boolean(importName && /^[A-Z]/.test(specifier.local.name))
   )
 }
 
 const isNamedImportSpecifier = (
-  specifier: TSESTree.ImportClause,
-): specifier is NamedImportSpecifier =>
-  specifier.type === TSESTree.AST_NODE_TYPES.ImportSpecifier
+  specifier: ImportClause,
+): specifier is NamedImportSpecifier => specifier.type === 'ImportSpecifier'
 
 const renderImportSpecifier = (
   specifier: ComponentImportSpecifier | NamedImportSpecifier,
-  sourceCode: Readonly<TSESLint.SourceCode>,
+  sourceCode: Readonly<SourceCode>,
   isTypeOnly = false,
 ): string => {
-  if (specifier.type === TSESTree.AST_NODE_TYPES.ImportDefaultSpecifier) {
+  if (specifier.type === 'ImportDefaultSpecifier') {
     return specifier.local.name
   }
 
@@ -92,15 +90,14 @@ const renderImportSpecifier = (
 }
 
 const buildImportDeclaration = (
-  specifiers: readonly TSESTree.ImportClause[],
+  specifiers: readonly ImportClause[],
   sourceText: string,
   importKind: 'type' | 'value',
-  sourceCode: Readonly<TSESLint.SourceCode>,
+  sourceCode: Readonly<SourceCode>,
   typeOnlySpecifiers: readonly NamedImportSpecifier[] = [],
 ): string => {
   const defaultSpecifier = specifiers.find(
-    specifier =>
-      specifier.type === TSESTree.AST_NODE_TYPES.ImportDefaultSpecifier,
+    specifier => specifier.type === 'ImportDefaultSpecifier',
   )
   const namedSpecifiers = specifiers.filter(isNamedImportSpecifier)
   const clauses: string[] = []
@@ -130,11 +127,11 @@ const buildImportDeclaration = (
 }
 
 const createFix = (
-  fixer: TSESLint.RuleFixer,
-  declaration: TSESTree.ImportDeclaration,
+  fixer: Fixer,
+  declaration: ESTree.ImportDeclaration,
   offendingSpecifiers: readonly ComponentImportSpecifier[],
-  sourceCode: Readonly<TSESLint.SourceCode>,
-): TSESLint.RuleFix | TSESLint.RuleFix[] | null => {
+  sourceCode: Readonly<SourceCode>,
+): Fix | Fix[] | null => {
   if (offendingSpecifiers.length === 0) {
     return null
   }
@@ -183,7 +180,7 @@ const createFix = (
   )
 }
 
-export const rule = createRule<Options, MessageIds>({
+export const rule = createRule({
   name: 'no-type-import-for-function-component',
   meta: {
     type: 'problem',
@@ -202,7 +199,7 @@ export const rule = createRule<Options, MessageIds>({
     const typeOnlyComponentImports = new Map<string, TrackedImport>()
     const usedComponentNames = new Set<string>()
 
-    const markTypeOnlyComponentUsage = (node: TSESTree.JSXOpeningElement) => {
+    const markTypeOnlyComponentUsage = (node: ESTree.JSXOpeningElement) => {
       const componentName = getJsxIdentifierName(node.name)
 
       if (!componentName || !typeOnlyComponentImports.has(componentName)) {
@@ -213,7 +210,7 @@ export const rule = createRule<Options, MessageIds>({
     }
 
     return {
-      ImportDeclaration: (node: TSESTree.ImportDeclaration) => {
+      ImportDeclaration: (node: ESTree.ImportDeclaration) => {
         for (const specifier of node.specifiers) {
           if (
             !isTypeOnlyImport(node, specifier) ||
@@ -231,7 +228,7 @@ export const rule = createRule<Options, MessageIds>({
       JSXOpeningElement: markTypeOnlyComponentUsage,
       'Program:exit': () => {
         const offendingImportsByDeclaration = new Map<
-          TSESTree.ImportDeclaration,
+          ESTree.ImportDeclaration,
           ComponentImportSpecifier[]
         >()
 

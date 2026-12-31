@@ -21,7 +21,7 @@ describe('getLiveblogLastEntriesPerDay', () => {
   it('throws when items is null', () => {
     expect(() =>
       getLiveblogLastEntriesPerDay(null as unknown as LiveblogItem[]),
-    ).toThrow()
+    ).toThrow('reduce')
   })
 
   it('returns an empty set for an empty array', () => {

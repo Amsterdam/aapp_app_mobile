@@ -64,9 +64,9 @@ const prepareHeaders: PrepareHeaders = (headers, {getState}) => {
 }
 
 type DynamicBaseQueryArguments = FetchArgs & {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  // oxlint-disable-next-line typescript/no-explicit-any
   afterError?: AfterBaseQueryErrorFn<any>
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  // oxlint-disable-next-line typescript/no-explicit-any
   afterSuccess?: AfterBaseQuerySuccessFn<any>
   prepareHeaders?: PrepareHeaders
   slug: ApiSlug

@@ -1,5 +1,5 @@
 import {useState, useRef, useEffect} from 'react'
-// eslint-disable-next-line no-restricted-imports
+// oxlint-disable-next-line no-restricted-imports
 import {Marker, type LatLng} from 'react-native-maps'
 import Animated, {
   useSharedValue,

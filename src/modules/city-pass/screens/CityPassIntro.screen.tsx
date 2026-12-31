@@ -27,7 +27,7 @@ export const CityPassIntroScreen = () => {
       )
     }
     // only remove secure items on first render
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
   }, [])
 
   return (

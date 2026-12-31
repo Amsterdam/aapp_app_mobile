@@ -7,7 +7,7 @@ import {ParkingPermitScope, type ParkingAccount} from '@/modules/parking/types'
 
 type Props = {
   accounts: Record<string, ParkingAccount>
-  focusRef: RefObject<Text>
+  focusRef: RefObject<Text | null>
 }
 
 export const ParkingSelectPermitAccounts = ({accounts, focusRef}: Props) =>

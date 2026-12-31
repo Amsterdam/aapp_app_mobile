@@ -1,4 +1,4 @@
-import {TSESTree} from '@typescript-eslint/utils'
+import type {ESTree} from '@oxlint/plugins'
 import {createRule} from './utils/createRule.mts'
 
 const messages = {
@@ -31,10 +31,10 @@ export const rule = createRule({
       return {}
     }
 
-    const checkNode = (expression: TSESTree.Expression) => {
+    const checkNode = (expression: ESTree.Expression) => {
       if (
-        expression.type === TSESTree.AST_NODE_TYPES.CallExpression &&
-        expression.callee.type === TSESTree.AST_NODE_TYPES.Identifier &&
+        expression.type === 'CallExpression' &&
+        expression.callee.type === 'Identifier' &&
         TRIGGER_HOOKS.has(expression.callee.name)
       ) {
         context.report({
@@ -46,7 +46,7 @@ export const rule = createRule({
     }
 
     return {
-      ImportDeclaration: (node: TSESTree.ImportDeclaration) => {
+      ImportDeclaration: (node: ESTree.ImportDeclaration) => {
         const [source] = TRIGGER_HOOK_REGEX.exec(node.source.value) ?? []
 
         if (source) {

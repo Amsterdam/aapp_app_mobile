@@ -17,8 +17,8 @@ Here’s a brief description of each command in the scripts list of package.json
 11. **`ios:phone:dev`:** Runs the iOS app on a connected device in development mode (`DevDebug`) using the `AmsterdamApp Test` scheme.
 12. **`ios:phone:simulator:dev`:** Runs the iOS app in development mode on an iPhone SE simulator using the `AmsterdamApp Test` scheme.
 13. **`ios:phone:prod`:** Runs the iOS app in production debug mode using the `AmsterdamApp` scheme.
-14. **`lint`:** Runs ESLint to check for linting issues in JavaScript, TypeScript, and JSON files.
-15. **`lint:fix`:** Runs ESLint to automatically fix linting issues in JavaScript, TypeScript, and JSON files.
+14. **`lint`:** Runs Oxlint for JavaScript and TypeScript, then ESLint for JSON files. ESLint excludes source files because Oxlint handles their syntax and rules.
+15. **`lint:fix`:** Runs Oxlint to automatically fix JavaScript and TypeScript issues, then ESLint to fix JSON issues.
 16. **`postinstall`:** Applies patches to dependencies after installation using `patch-package`.
 17. **`prepare`:** Prepares the environment for `husky` by setting up Git hooks.
 18. **`redux:devtools`:** Starts Redux DevTools on port 8000 and opens it with Electron.

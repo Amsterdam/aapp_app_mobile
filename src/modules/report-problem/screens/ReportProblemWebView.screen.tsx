@@ -274,7 +274,7 @@ export const ReportProblemWebViewScreen = ({navigation}: Props) => {
         SaveDetailsBottomSheetContent,
       [ReportProblemBottomsheetVariants.updateDetails]:
         UpdateDetailsBottomSheetContent,
-      // eslint-disable-next-line react/no-unstable-nested-components
+      // oxlint-disable-next-line react/no-unstable-nested-components
       [ReportProblemBottomsheetVariants.prefillDetails]: () => (
         <PrefillDetailsBottomSheetContent callback={prefillDetailsCallback} />
       ),

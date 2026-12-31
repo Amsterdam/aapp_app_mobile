@@ -1,4 +1,4 @@
-// eslint-disable-next-line no-restricted-imports
+// oxlint-disable-next-line no-restricted-imports
 import {addEventListener} from '@react-native-community/netinfo'
 import {useState, useEffect, memo} from 'react'
 import {StyleSheet, View} from 'react-native'

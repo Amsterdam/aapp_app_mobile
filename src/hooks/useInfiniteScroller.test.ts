@@ -475,7 +475,7 @@ describe('useInfiniteScroller', () => {
           {page_size: 2},
         ),
       ),
-    ).toThrow()
+    ).toThrow('useInfiniteQuery')
   })
 
   it.each([

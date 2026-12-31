@@ -66,14 +66,14 @@ describe('transformStringContent', () => {
         transformStringContent(content as unknown as string, [
           {find: /Amsterdam/, replace: 'Rotterdam'},
         ]),
-      ).toThrow()
+      ).toThrow('replace')
     },
   )
 
   test('throws when transformRules is null', () => {
     expect(() =>
       transformStringContent('Amsterdam', null as unknown as []),
-    ).toThrow()
+    ).toThrow('reduce')
   })
 
   test.each([

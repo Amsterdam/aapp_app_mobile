@@ -1,4 +1,4 @@
-/* eslint-disable react-refresh/only-export-components */
+/* oxlint-disable react/only-export-components */
 import {
   APPLICATION_INSIGHTS_INSTRUMENTATION_KEY_DEV,
   APPLICATION_INSIGHTS_INSTRUMENTATION_KEY_TEST,

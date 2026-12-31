@@ -1,7 +1,7 @@
 import os from 'node:os'
 import path from 'node:path'
 import {rule} from './exported-component-requires-stories.mts'
-import {ruleTester} from './utils/ruleTester'
+import {ruleTester} from './utils/ruleTester.mts'
 
 const missingStoriesFilename = path.join(
   os.tmpdir(),
@@ -9,7 +9,8 @@ const missingStoriesFilename = path.join(
   'Component.tsx',
 )
 const existingStoriesFilename = path.resolve(
-  __dirname,
+  process.cwd(),
+  'eslint-plugin-amsterdam',
   '../src/components/ui/buttons/Button.tsx',
 )
 

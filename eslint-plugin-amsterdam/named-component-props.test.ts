@@ -1,5 +1,5 @@
 import {rule} from './named-component-props.mts'
-import {ruleTester} from './utils/ruleTester'
+import {ruleTester} from './utils/ruleTester.mts'
 
 ruleTester.run('named-component-props', rule, {
   valid: [

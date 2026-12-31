@@ -1,7 +1,7 @@
 import {Config} from 'jest'
 import alias from './.config/alias.js'
 
-// eslint-disable-next-line no-process-env
+// oxlint-disable-next-line no-process-env
 process.env.TZ = 'UTC+1'
 
 const aliasJest = Object.fromEntries(
@@ -23,7 +23,7 @@ const config: Config = {
     'mts',
     'mtsx',
   ],
-  // testMatch: ['**/?(*.)+(spec|test).[tj]s', '**/?(*.)+(spec|test).mts'],
+  testMatch: ['**/?(*[.-])+(spec|test).?(m)[tj]s?(x)'],
   transform: {
     '^.+\\.(js|jsx|ts|tsx|mts|mtsx)$': 'babel-jest',
   },

@@ -1,4 +1,4 @@
-// eslint-disable-next-line no-restricted-imports
+// oxlint-disable-next-line no-restricted-imports
 import {useNetInfo} from '@react-native-community/netinfo'
 import {skipToken} from '@reduxjs/toolkit/query'
 import {useMemo} from 'react'

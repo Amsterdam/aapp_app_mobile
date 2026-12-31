@@ -1,5 +1,5 @@
 import {rule} from './prefer-multiline-eslint-test-strings.mts'
-import {ruleTester} from './utils/ruleTester'
+import {ruleTester} from './utils/ruleTester.mts'
 
 const templateDelimiter = '`'
 const newlineEscapeSequence = String.raw`\n`

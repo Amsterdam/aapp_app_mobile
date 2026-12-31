@@ -1,4 +1,4 @@
-/* eslint-disable sonarjs/no-nested-functions */
+/* oxlint-disable sonarjs/no-nested-functions */
 
 import {useEffect, useMemo, useRef, useState} from 'react'
 import {EmitterSubscription, EventSubscription} from 'react-native'
@@ -318,7 +318,7 @@ export const useCreateChat = ({
         listener.current = null
       })
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
   }, [conversationId, developerName, organizationId, url])
 
   return {

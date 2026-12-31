@@ -27,8 +27,9 @@ export const ProjectsTextSearchField = () => {
    * With a debounce function to limit the number of requests to the backend.
    * Sets ‘is searching’ to ‘true’ if search text is not empty.
    */
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+  // oxlint-disable-next-line react/exhaustive-deps
   const storeSearchTextInState = useCallback(
+    // oxlint-disable-next-line react/use-memo
     debounce((text: string) => {
       if (text.length > 0 && text.trim().length < 3) {
         return

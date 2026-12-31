@@ -30,7 +30,7 @@ export const useIsReduceMotionEnabled = (
       isReduceMotionEnabled = value
       callback?.(value)
     })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
   }, deps)
 
   return isReduceMotionEnabled

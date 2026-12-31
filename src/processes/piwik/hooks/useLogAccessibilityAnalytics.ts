@@ -57,7 +57,7 @@ export const useLogAccessibilityAnalytics = () => {
     })
 
     // intentionally do this only once, when the Piwik initialization is ready
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
   }, [ready])
 
   useEffect(() => {
