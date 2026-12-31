@@ -162,8 +162,10 @@ describe('parking token renewal', () => {
     await request({}, baseQueryApi, {})
 
     if (alert) {
+      // oxlint-disable-next-line jest/no-conditional-expect
       expect(logout).toHaveBeenCalledWith(dispatch, state, alert)
     } else {
+      // oxlint-disable-next-line jest/no-conditional-expect
       expect(logout).toHaveBeenCalledWith(dispatch, state)
     }
 

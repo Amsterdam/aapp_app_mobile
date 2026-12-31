@@ -1,14 +1,11 @@
 import {execSync} from 'node:child_process'
-import {TSESTree} from '@typescript-eslint/utils'
+import type {ESTree} from '@oxlint/plugins'
 import {createRule} from './utils/createRule.mts'
-import type {NoOptions} from './utils/noOptions'
 
 const messages = {
   todoCommentForCurrentBranchMustBeResolved:
     'Comments containing TODO with the current branch ticket must be resolved and removed from this branch.',
 }
-
-type MessageIds = keyof typeof messages
 
 const todoMarker = 'TODO'
 const branchTicketPattern = /\bam-\d+\b/gi
@@ -45,7 +42,7 @@ const getGitBranchName = () => {
   let branchName: string | undefined
 
   try {
-    // eslint-disable-next-line sonarjs/no-os-command-from-path
+    // oxlint-disable-next-line sonarjs/no-os-command-from-path
     branchName = execSync('git branch --show-current', {
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
@@ -119,7 +116,7 @@ const getCurrentBranchTicketCodes = (settings: BranchSettings) => {
 }
 
 const hasTodoForCurrentBranchTicket = (
-  comment: TSESTree.Comment,
+  comment: ESTree.Comment,
   currentBranchTicketCodes: string[],
 ) => {
   const commentText = comment.value.trim()
@@ -139,7 +136,7 @@ const hasTodoForCurrentBranchTicket = (
   )
 }
 
-export const rule = createRule<NoOptions, MessageIds>({
+export const rule = createRule({
   name: 'todo-comment-for-current-branch-must-be-resolved',
   meta: {
     type: 'suggestion',

@@ -10,7 +10,7 @@ export function debounce<T extends unknown[]>(
     }
 
     timeoutID = setTimeout(() => {
-      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // oxlint-disable-next-line typescript/ban-ts-comment
       // @ts-ignore
       fn.apply(this, args)
     }, ms)

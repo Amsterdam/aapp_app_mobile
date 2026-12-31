@@ -1,63 +1,58 @@
-import {TSESLint, TSESTree} from '@typescript-eslint/utils'
+import type {ESTree, Context, Fix, Fixer, SourceCode} from '@oxlint/plugins'
 import {createRule} from './utils/createRule.mts'
+import type {Parameter, TypeNode} from './utils/oxlintAstTypes.mts'
 
 const messages = {
   noCombinedTypeForComponentProps:
     'Use a single named props type for component "{{name}}" instead of an inline or combined type annotation.',
 }
 
-type Options = []
-type MessageIds = keyof typeof messages
 type DisallowedComponentPropsType =
-  | TSESTree.TSIntersectionType
-  | TSESTree.TSUnionType
-  | TSESTree.TSTypeLiteral
+  | ESTree.TSIntersectionType
+  | ESTree.TSUnionType
+  | ESTree.TSTypeLiteral
 type FunctionLikeComponentNode =
-  | TSESTree.ArrowFunctionExpression
-  | TSESTree.FunctionDeclaration
-  | TSESTree.FunctionExpression
-type ReportTarget = FunctionLikeComponentNode | TSESTree.VariableDeclarator
+  | ESTree.ArrowFunctionExpression
+  | ESTree.Function
+type ReportTarget = FunctionLikeComponentNode | ESTree.VariableDeclarator
 type TypeNameDeclaration =
-  | TSESTree.TSInterfaceDeclaration
-  | TSESTree.TSTypeAliasDeclaration
+  | ESTree.TSInterfaceDeclaration
+  | ESTree.TSTypeAliasDeclaration
 type ComponentDeclarationNode =
-  | TSESTree.ExportDefaultDeclaration
-  | TSESTree.ExportNamedDeclaration
-  | TSESTree.FunctionDeclaration
-  | TSESTree.VariableDeclaration
+  | ESTree.ExportDefaultDeclaration
+  | ESTree.ExportNamedDeclaration
+  | ESTree.Function
+  | ESTree.VariableDeclaration
 
 const reactFunctionComponentTypeNames = new Set(['FC', 'FunctionComponent'])
 
 const isDisallowedComponentPropsType = (
-  node: TSESTree.TypeNode | undefined,
+  node: TypeNode | undefined,
 ): node is DisallowedComponentPropsType =>
-  node?.type === TSESTree.AST_NODE_TYPES.TSIntersectionType ||
-  node?.type === TSESTree.AST_NODE_TYPES.TSUnionType ||
-  node?.type === TSESTree.AST_NODE_TYPES.TSTypeLiteral
+  node?.type === 'TSIntersectionType' ||
+  node?.type === 'TSUnionType' ||
+  node?.type === 'TSTypeLiteral'
 
 const isComponentName = (name: string): boolean => /^[A-Z]/.test(name)
 
 const isScopeBoundary = (
-  node: TSESTree.Node | undefined,
-): node is TSESTree.Program | TSESTree.BlockStatement =>
-  node?.type === TSESTree.AST_NODE_TYPES.Program ||
-  node?.type === TSESTree.AST_NODE_TYPES.BlockStatement
+  node: ESTree.Node | undefined,
+): node is ESTree.Program | ESTree.BlockStatement =>
+  node?.type === 'Program' || node?.type === 'BlockStatement'
 
 const isExportDeclaration = (
-  node: TSESTree.Node | undefined,
-): node is
-  | TSESTree.ExportDefaultDeclaration
-  | TSESTree.ExportNamedDeclaration =>
-  node?.type === TSESTree.AST_NODE_TYPES.ExportDefaultDeclaration ||
-  node?.type === TSESTree.AST_NODE_TYPES.ExportNamedDeclaration
+  node: ESTree.Node | undefined,
+): node is ESTree.ExportDefaultDeclaration | ESTree.ExportNamedDeclaration =>
+  node?.type === 'ExportDefaultDeclaration' ||
+  node?.type === 'ExportNamedDeclaration'
 
 const isTypeNameDeclaration = (
-  node: TSESTree.Node,
+  node: ESTree.Node,
 ): node is TypeNameDeclaration =>
-  node.type === TSESTree.AST_NODE_TYPES.TSInterfaceDeclaration ||
-  node.type === TSESTree.AST_NODE_TYPES.TSTypeAliasDeclaration
+  node.type === 'TSInterfaceDeclaration' ||
+  node.type === 'TSTypeAliasDeclaration'
 
-const getTypeDeclarationName = (node: TSESTree.Node): string | null => {
+const getTypeDeclarationName = (node: ESTree.Node): string | null => {
   if (isTypeNameDeclaration(node)) {
     return node.id.name
   }
@@ -72,7 +67,7 @@ const getTypeDeclarationName = (node: TSESTree.Node): string | null => {
 }
 
 const scopeHasTypeWithName = (
-  boundaryNode: TSESTree.Program | TSESTree.BlockStatement,
+  boundaryNode: ESTree.Program | ESTree.BlockStatement,
   typeName: string,
 ): boolean =>
   boundaryNode.body.some(
@@ -80,7 +75,7 @@ const scopeHasTypeWithName = (
   )
 
 const getPropsTypeName = (
-  boundaryNode: TSESTree.Program | TSESTree.BlockStatement,
+  boundaryNode: ESTree.Program | ESTree.BlockStatement,
   componentName: string,
   isExportedComponent: boolean,
 ): string | null => {
@@ -96,18 +91,18 @@ const getPropsTypeName = (
 }
 
 const isReactFunctionComponentReference = (
-  node: TSESTree.TSTypeReference,
+  node: ESTree.TSTypeReference,
 ): boolean => {
-  if (node.typeName.type === TSESTree.AST_NODE_TYPES.Identifier) {
+  if (node.typeName.type === 'Identifier') {
     return reactFunctionComponentTypeNames.has(node.typeName.name)
   }
 
-  if (node.typeName.type === TSESTree.AST_NODE_TYPES.ThisExpression) {
+  if (node.typeName.type === 'ThisExpression') {
     return false
   }
 
   return (
-    node.typeName.left.type === TSESTree.AST_NODE_TYPES.Identifier &&
+    node.typeName.left.type === 'Identifier' &&
     node.typeName.left.name === 'React' &&
     reactFunctionComponentTypeNames.has(node.typeName.right.name)
   )
@@ -116,13 +111,13 @@ const isReactFunctionComponentReference = (
 const getComponentNameFromFunction = (
   node: FunctionLikeComponentNode,
 ): string | null => {
-  if (node.type === TSESTree.AST_NODE_TYPES.FunctionDeclaration && node.id) {
+  if (node.type === 'FunctionDeclaration' && node.id) {
     return isComponentName(node.id.name) ? node.id.name : null
   }
 
   if (
-    node.parent?.type === TSESTree.AST_NODE_TYPES.VariableDeclarator &&
-    node.parent.id.type === TSESTree.AST_NODE_TYPES.Identifier &&
+    node.parent?.type === 'VariableDeclarator' &&
+    node.parent.id.type === 'Identifier' &&
     isComponentName(node.parent.id.name)
   ) {
     return node.parent.id.name
@@ -132,29 +127,28 @@ const getComponentNameFromFunction = (
 }
 
 const hasTypeAnnotation = (
-  node: TSESTree.Parameter,
-): node is Exclude<TSESTree.Parameter, TSESTree.TSParameterProperty> & {
-  typeAnnotation: TSESTree.TSTypeAnnotation
+  node: Parameter,
+): node is Exclude<Parameter, ESTree.TSParameterProperty> & {
+  typeAnnotation: ESTree.TSTypeAnnotation
 } => 'typeAnnotation' in node && node.typeAnnotation != null
 
 const getComponentDeclarationNode = (
   node: ReportTarget,
 ): ComponentDeclarationNode | null => {
-  if (node.type === TSESTree.AST_NODE_TYPES.FunctionDeclaration) {
+  if (node.type === 'FunctionDeclaration') {
     return isExportDeclaration(node.parent) ? node.parent : node
   }
 
   const variableDeclarator =
-    node.type === TSESTree.AST_NODE_TYPES.VariableDeclarator
+    node.type === 'VariableDeclarator'
       ? node
-      : node.parent?.type === TSESTree.AST_NODE_TYPES.VariableDeclarator
+      : node.parent?.type === 'VariableDeclarator'
         ? node.parent
         : null
 
   if (
     !variableDeclarator ||
-    variableDeclarator.parent?.type !==
-      TSESTree.AST_NODE_TYPES.VariableDeclaration
+    variableDeclarator.parent?.type !== 'VariableDeclaration'
   ) {
     return null
   }
@@ -166,18 +160,18 @@ const getComponentDeclarationNode = (
 
 const getDeclarationBoundary = (
   declarationNode: ComponentDeclarationNode,
-): TSESTree.Program | TSESTree.BlockStatement | null =>
+): ESTree.Program | ESTree.BlockStatement | null =>
   isScopeBoundary(declarationNode.parent) ? declarationNode.parent : null
 
 const isExportedComponentDeclaration = (
   declarationNode: ComponentDeclarationNode,
 ): boolean => isExportDeclaration(declarationNode)
 
-const getIndentation = (node: TSESTree.Node): string =>
+const getIndentation = (node: ESTree.Node): string =>
   ' '.repeat(node.loc.start.column)
 
 const getInsertionIndex = (
-  sourceCode: Readonly<TSESLint.SourceCode>,
+  sourceCode: Readonly<SourceCode>,
   declarationNode: ComponentDeclarationNode,
 ): number => {
   const leadingComments = sourceCode.getCommentsBefore(declarationNode)
@@ -210,13 +204,13 @@ const getInsertionIndex = (
 
 const getTypeParameterDeclaration = (
   targetNode: ReportTarget,
-): TSESTree.TSTypeParameterDeclaration | undefined => {
+): ESTree.TSTypeParameterDeclaration | undefined => {
   if ('typeParameters' in targetNode && targetNode.typeParameters) {
     return targetNode.typeParameters
   }
 
   if (
-    targetNode.type === TSESTree.AST_NODE_TYPES.VariableDeclarator &&
+    targetNode.type === 'VariableDeclarator' &&
     targetNode.init &&
     'typeParameters' in targetNode.init &&
     targetNode.init.typeParameters
@@ -228,7 +222,7 @@ const getTypeParameterDeclaration = (
 }
 
 const getTypeParameterDeclarationText = (
-  sourceCode: Readonly<TSESLint.SourceCode>,
+  sourceCode: Readonly<SourceCode>,
   targetNode: ReportTarget,
 ): string => {
   const typeParameterDeclaration = getTypeParameterDeclaration(targetNode)
@@ -268,12 +262,12 @@ const getTypeParameterUsageText = (targetNode: ReportTarget): string => {
 }
 
 const createFix = (
-  fixer: TSESLint.RuleFixer,
-  sourceCode: Readonly<TSESLint.SourceCode>,
+  fixer: Fixer,
+  sourceCode: Readonly<SourceCode>,
   targetNode: ReportTarget,
   componentName: string,
   propsTypeNode: DisallowedComponentPropsType,
-): TSESLint.RuleFix[] | null => {
+): Fix[] | null => {
   const declarationNode = getComponentDeclarationNode(targetNode)
 
   if (!declarationNode) {
@@ -319,9 +313,7 @@ const createFix = (
 
 const reportIfCombinedPropsAnnotation = (
   node: FunctionLikeComponentNode,
-  context: Readonly<
-    import('@typescript-eslint/utils').TSESLint.RuleContext<MessageIds, Options>
-  >,
+  context: Readonly<Context>,
 ): void => {
   const componentName = getComponentNameFromFunction(node)
 
@@ -351,13 +343,11 @@ const reportIfCombinedPropsAnnotation = (
 }
 
 const reportIfCombinedReactFunctionComponentProps = (
-  node: TSESTree.VariableDeclarator,
-  context: Readonly<
-    import('@typescript-eslint/utils').TSESLint.RuleContext<MessageIds, Options>
-  >,
+  node: ESTree.VariableDeclarator,
+  context: Readonly<Context>,
 ): void => {
   if (
-    node.id.type !== TSESTree.AST_NODE_TYPES.Identifier ||
+    node.id.type !== 'Identifier' ||
     !isComponentName(node.id.name) ||
     !node.id.typeAnnotation
   ) {
@@ -368,7 +358,7 @@ const reportIfCombinedReactFunctionComponentProps = (
   const annotatedType = node.id.typeAnnotation.typeAnnotation
 
   if (
-    annotatedType.type !== TSESTree.AST_NODE_TYPES.TSTypeReference ||
+    annotatedType.type !== 'TSTypeReference' ||
     !isReactFunctionComponentReference(annotatedType)
   ) {
     return
@@ -389,7 +379,7 @@ const reportIfCombinedReactFunctionComponentProps = (
   })
 }
 
-export const rule = createRule<Options, MessageIds>({
+export const rule = createRule({
   name: 'named-component-props',
   meta: {
     type: 'suggestion',

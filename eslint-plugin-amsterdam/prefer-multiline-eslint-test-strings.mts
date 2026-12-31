@@ -1,21 +1,19 @@
-import {TSESTree} from '@typescript-eslint/utils'
+import type {ESTree} from '@oxlint/plugins'
 import {createRule} from './utils/createRule.mts'
-import type {NoOptions} from './utils/noOptions'
+import type {Literal, Property} from './utils/oxlintAstTypes.mts'
 
 const messages = {
   preferMultilineEslintTestString:
     'Write multiline ESLint test fixture strings as multiline template literals instead of using newline escape sequences.',
 }
 
-type MessageIds = keyof typeof messages
-
-const hasStringKey = (property: TSESTree.Property, keyName: string) => {
+const hasStringKey = (property: Property, keyName: string) => {
   if (!property.computed) {
-    if (property.key.type === TSESTree.AST_NODE_TYPES.Identifier) {
+    if (property.key.type === 'Identifier') {
       return property.key.name === keyName
     }
 
-    if (property.key.type === TSESTree.AST_NODE_TYPES.Literal) {
+    if (property.key.type === 'Literal') {
       return property.key.value === keyName
     }
   }
@@ -23,11 +21,11 @@ const hasStringKey = (property: TSESTree.Property, keyName: string) => {
   return false
 }
 
-const isFixtureProperty = (property: TSESTree.Property) =>
+const isFixtureProperty = (property: Property) =>
   hasStringKey(property, 'code') || hasStringKey(property, 'output')
 
-const isRuleTesterRunCallee = (callee: TSESTree.Expression) => {
-  if (callee.type !== TSESTree.AST_NODE_TYPES.MemberExpression) {
+const isRuleTesterRunCallee = (callee: ESTree.Expression) => {
+  if (callee.type !== 'MemberExpression') {
     return false
   }
 
@@ -35,29 +33,28 @@ const isRuleTesterRunCallee = (callee: TSESTree.Expression) => {
     return false
   }
 
-  if (callee.object.type !== TSESTree.AST_NODE_TYPES.Identifier) {
+  if (callee.object.type !== 'Identifier') {
     return false
   }
 
   return (
     callee.object.name === 'ruleTester' &&
-    callee.property.type === TSESTree.AST_NODE_TYPES.Identifier &&
+    callee.property.type === 'Identifier' &&
     callee.property.name === 'run'
   )
 }
 
 const isSupportedFixtureValue = (
-  node: TSESTree.Node,
-): node is TSESTree.Literal | TSESTree.TemplateLiteral =>
-  node.type === TSESTree.AST_NODE_TYPES.Literal ||
-  node.type === TSESTree.AST_NODE_TYPES.TemplateLiteral
+  node: ESTree.Node,
+): node is Literal | ESTree.TemplateLiteral =>
+  node.type === 'Literal' || node.type === 'TemplateLiteral'
 
-const isRuleTesterRunCall = (node: TSESTree.Node | undefined): boolean => {
-  let currentNode = node
+const isRuleTesterRunCall = (node: ESTree.Node | undefined): boolean => {
+  let currentNode: ESTree.Node | null | undefined = node
 
   while (currentNode) {
     if (
-      currentNode.type === TSESTree.AST_NODE_TYPES.CallExpression &&
+      currentNode.type === 'CallExpression' &&
       isRuleTesterRunCallee(currentNode.callee)
     ) {
       return true
@@ -73,23 +70,17 @@ const escapeTemplateLiteralText = (text: string) =>
   text.replaceAll('\\', '\\\\').replaceAll('`', '\\`').replaceAll('${', '\\${')
 
 const usesEscapedNewline = (
-  node: TSESTree.Literal | TSESTree.TemplateLiteral,
-  sourceCode: Readonly<{getText(node: TSESTree.Node): string}>,
+  node: Literal | ESTree.TemplateLiteral,
+  sourceCode: Readonly<{getText(node: ESTree.Node): string}>,
 ) => {
-  if (
-    node.type === TSESTree.AST_NODE_TYPES.Literal &&
-    typeof node.value === 'string'
-  ) {
+  if (node.type === 'Literal' && typeof node.value === 'string') {
     return (
       node.value.includes('\n') &&
       sourceCode.getText(node).includes(String.raw`\n`)
     )
   }
 
-  if (
-    node.type === TSESTree.AST_NODE_TYPES.TemplateLiteral &&
-    node.expressions.length === 0
-  ) {
+  if (node.type === 'TemplateLiteral' && node.expressions.length === 0) {
     const quasi = node.quasis[0]
 
     return (
@@ -104,7 +95,7 @@ const usesEscapedNewline = (
 const buildTemplateLiteral = (text: string) =>
   `\`${escapeTemplateLiteralText(text)}\``
 
-export const rule = createRule<NoOptions, MessageIds>({
+export const rule = createRule({
   name: 'prefer-multiline-eslint-test-strings',
   meta: {
     type: 'suggestion',
@@ -132,7 +123,7 @@ export const rule = createRule<NoOptions, MessageIds>({
       }
 
       const multilineText =
-        node.value.type === TSESTree.AST_NODE_TYPES.Literal
+        node.value.type === 'Literal'
           ? node.value.value
           : node.value.quasis[0].value.cooked
 

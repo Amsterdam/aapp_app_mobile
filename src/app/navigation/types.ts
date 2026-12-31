@@ -1,9 +1,9 @@
 import {
   Route,
-  // eslint-disable-next-line no-restricted-imports
+  // oxlint-disable-next-line no-restricted-imports
   type NavigationProp as NavigationPropOriginal,
   type ParamListBase,
-  // eslint-disable-next-line no-restricted-imports
+  // oxlint-disable-next-line no-restricted-imports
   type RouteProp as RoutePropOriginal,
 } from '@react-navigation/native'
 import {
@@ -72,7 +72,7 @@ export type HeaderContentOptions = {
 }
 
 export type StackNavigationRouteConfig<R> = {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  // oxlint-disable-next-line typescript/no-explicit-any
   component: ComponentType<any>
   name: keyof R
   options?: StackNavigationOptions & HeaderContentOptions

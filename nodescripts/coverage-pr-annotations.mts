@@ -14,7 +14,7 @@ type CoverageData = {
 
 // --- CONFIG ---
 const COVERAGE_FILE = join(process.cwd(), 'coverage', 'coverage-final.json')
-// eslint-disable-next-line no-process-env
+// oxlint-disable-next-line no-process-env
 const GITHUB_TOKEN = process.env.GH_TOKEN as string
 
 if (!GITHUB_TOKEN) {

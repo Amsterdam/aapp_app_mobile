@@ -74,7 +74,7 @@ export const getNextOpening = (
   visitingHours: VisitingHour[],
   exceptions: ExceptionDate[],
   now: Temporal.ZonedDateTime = toZonedDateTime(),
-  // eslint-disable-next-line sonarjs/cognitive-complexity
+  // oxlint-disable-next-line sonarjs/cognitive-complexity
 ): {dayLabel: string; timeLabel: string} | null => {
   // Check today and the next 7 days
   for (let i = 0; i <= 7; i++) {

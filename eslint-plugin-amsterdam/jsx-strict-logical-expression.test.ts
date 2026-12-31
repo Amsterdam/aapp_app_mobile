@@ -1,5 +1,5 @@
 import {rule} from './jsx-strict-logical-expression.mts'
-import {ruleTester} from './utils/ruleTester'
+import {ruleTester} from './utils/ruleTester.mts'
 
 ruleTester.run('jsx-strict-logical-expression', rule, {
   valid: [

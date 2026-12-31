@@ -41,7 +41,7 @@ describe('getForecast', () => {
         undefined as unknown as Parameters<typeof getForecast>[0],
         validResponse,
       ),
-    ).toThrow()
+    ).toThrow('with')
   })
   it('maps a valid response into forecast items', () => {
     expect(

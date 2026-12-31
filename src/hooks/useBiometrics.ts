@@ -75,7 +75,7 @@ export const useBiometrics = ({
     if (autoTrigger) {
       void authenticate()
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
   }, [autoTrigger])
 
   return {authenticated, authenticate, failed}

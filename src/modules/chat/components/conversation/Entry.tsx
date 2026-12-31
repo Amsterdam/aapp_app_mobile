@@ -26,9 +26,9 @@ type Props = {
 const options: Record<
   ConversationEntryFormat,
   {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    // oxlint-disable-next-line typescript/no-explicit-any
     Component?: FC<{isLast: boolean; isLastOfGroup: boolean; message: any}>
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    // oxlint-disable-next-line typescript/no-explicit-any
     LastComponent?: FC<{isLast: boolean; isLastOfGroup: boolean; message: any}>
     agentInfo?: boolean
   }

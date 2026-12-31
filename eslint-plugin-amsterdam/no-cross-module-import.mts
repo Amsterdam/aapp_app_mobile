@@ -1,13 +1,12 @@
 import path from 'node:path'
-import {TSESLint, TSESTree} from '@typescript-eslint/utils'
+import type {ESTree, Visitor} from '@oxlint/plugins'
 import moduleVisitorImport from 'eslint-module-utils/moduleVisitor'
 import pkgUpImport from 'eslint-module-utils/pkgUp'
-import type {Literal, Node} from 'estree'
 import {createRule} from './utils/createRule.mts'
-import type {NoOptions} from './utils/noOptions'
+import type {Literal} from './utils/oxlintAstTypes.mts'
 
 type ModuleVisitor = (
-  visitor: (source: Node, importer: unknown) => unknown,
+  visitor: (source: ESTree.Node, importer: unknown) => unknown,
   options?: {
     amd?: boolean
     commonjs?: boolean
@@ -25,8 +24,6 @@ const messages = {
     'Imports between modules are not allowed (from "{{sourceModuleName}}" to "{{targetModuleName}}")',
 }
 
-type MessageIds = keyof typeof messages
-
 const hasDefaultExport = <TValue,>(
   value: unknown,
 ): value is {default: TValue} =>
@@ -43,7 +40,7 @@ const pkgUp = resolveDefaultExport(
 )
 
 const isStringLiteral = (
-  source: Node,
+  source: ESTree.Node,
 ): source is Literal & {raw: string; value: string} =>
   source.type === 'Literal' &&
   typeof source.value === 'string' &&
@@ -124,7 +121,7 @@ const resolveImportPath = (
   return null
 }
 
-export const rule = createRule<NoOptions, MessageIds>({
+export const rule = createRule({
   name: 'no-cross-module-import',
   meta: {
     type: 'problem',
@@ -133,11 +130,11 @@ export const rule = createRule<NoOptions, MessageIds>({
     },
     messages,
     schema: [],
+    defaultOptions: [],
   },
-  defaultOptions: [],
   create: context =>
     moduleVisitor(
-      (source: Node) => {
+      (source: ESTree.Node) => {
         if (!isStringLiteral(source)) {
           return
         }
@@ -196,7 +193,7 @@ export const rule = createRule<NoOptions, MessageIds>({
         }
 
         context.report({
-          node: source as unknown as TSESTree.StringLiteral,
+          node: source,
           messageId: 'noCrossModuleImport',
           data: {
             sourceModuleName: toUnixPath(sourceModuleName),
@@ -205,5 +202,5 @@ export const rule = createRule<NoOptions, MessageIds>({
         })
       },
       {commonjs: true},
-    ) as TSESLint.RuleListener,
+    ) as Visitor,
 })

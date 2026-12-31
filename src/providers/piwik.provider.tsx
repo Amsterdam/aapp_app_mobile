@@ -6,7 +6,7 @@ import {
 } from '@/processes/logging/hooks/useTrackException'
 import {initPiwik} from '@/processes/piwik/init'
 import {PiwikError} from '@/processes/piwik/types'
-// eslint-disable-next-line no-restricted-imports
+// oxlint-disable-next-line no-restricted-imports
 import {type PiwikContextType, PiwikContext} from '@/providers/piwik.context'
 
 type Props = {

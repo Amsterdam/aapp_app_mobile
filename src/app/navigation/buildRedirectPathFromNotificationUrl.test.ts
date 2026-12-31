@@ -19,7 +19,7 @@ describe('buildRedirectPathFromNotificationUrl', () => {
   it('should return in-app deeplink to notification module with external link as param if valid externalLink is provided', () => {
     const validLink = 'https://mijn.amsterdam.nl'
     const validLink2 = 'https://d'
-    // eslint-disable-next-line sonarjs/no-clear-text-protocols
+    // oxlint-disable-next-line sonarjs/no-clear-text-protocols
     const validLink3 = 'http://amsterdam.nl'
 
     expect(buildRedirectPathFromNotificationUrl(validLink)).toMatch(

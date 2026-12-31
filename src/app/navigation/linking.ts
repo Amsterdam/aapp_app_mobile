@@ -99,7 +99,7 @@ export const createLinking = (
 
     if (state) {
       state = clientModules.reduce(
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        // oxlint-disable-next-line typescript/no-explicit-any
         (currentState, module: ModuleClientConfig<any, any>) => {
           if (typeof module.postProcessLinking !== 'function') {
             return currentState

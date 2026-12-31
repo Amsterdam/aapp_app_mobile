@@ -19,7 +19,7 @@ export const NumberSearchAnimation = ({children}: PropsWithChildren) => {
       toValue: 0,
       useNativeDriver: false,
     }).start()
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  }, []) // oxlint-disable-line react/exhaustive-deps
 
   return (
     <>

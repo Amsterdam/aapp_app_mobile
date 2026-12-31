@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/no-empty-function */
-
 export class ApplicationInsights {
   readonly config = {}
   readonly appInsights = {}

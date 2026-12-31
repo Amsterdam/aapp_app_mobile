@@ -3,7 +3,13 @@ import {
   rule,
   testUtilities,
 } from './todo-comment-for-current-branch-must-be-resolved.mts'
-import {ruleTester} from './utils/ruleTester'
+import {ruleTester} from './utils/ruleTester.mts'
+
+jest.mock('node:child_process', () => ({
+  execSync: jest.fn(),
+}))
+
+const mockedExecSync = jest.mocked(execSync)
 
 const noTicketBranchSettings = {
   currentBranchName: 'chore/no-ticket-branch',
@@ -68,12 +74,6 @@ const value = 1`,
 })
 
 // Test the caching behavior of the getCurrentBranchName function:
-
-jest.mock('node:child_process', () => ({
-  execSync: jest.fn(),
-}))
-
-const mockedExecSync = jest.mocked(execSync)
 
 describe('todo-comment-for-current-branch-must-be-resolved git branch cache', () => {
   let currentTime = 0

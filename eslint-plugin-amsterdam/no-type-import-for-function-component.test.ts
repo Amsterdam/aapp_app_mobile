@@ -1,5 +1,5 @@
 import {rule} from './no-type-import-for-function-component.mts'
-import {ruleTester} from './utils/ruleTester'
+import {ruleTester} from './utils/ruleTester.mts'
 
 ruleTester.run('no-type-import-for-function-component', rule, {
   valid: [

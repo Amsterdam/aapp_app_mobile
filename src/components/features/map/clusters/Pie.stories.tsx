@@ -12,7 +12,7 @@ const COLORS = ['red', 'blue', 'yellow', 'pink']
 const randomPieData = (): {color: string; percentage: number}[] => {
   if (COLORS.length === 0) return []
 
-  // eslint-disable-next-line sonarjs/pseudo-random
+  // oxlint-disable-next-line sonarjs/pseudo-random
   const weights = COLORS.map(() => Math.random())
   const total = weights.reduce((a, b) => a + b, 0)
 

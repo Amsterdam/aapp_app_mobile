@@ -17,15 +17,12 @@ const ruleFiles = fs
 const rules = Object.fromEntries(
   ruleFiles.map(file => [
     path.basename(file, '.mts'),
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
+    // oxlint-disable-next-line typescript/no-unsafe-member-access
     require('./' + file).rule,
   ]),
 )
 
 const meta = {name: 'amsterdam'}
-
-// TODO: remove this export when this plugin is no longer with eslint, but only with oxlint (https://gemeente-amsterdam.atlassian.net/browse/AM-1161)
-export {rules, meta}
 
 // oxlint-disable-next-line import-x/no-default-export
 export default {rules, meta}

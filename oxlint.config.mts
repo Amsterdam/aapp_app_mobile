@@ -1,5 +1,15 @@
 import sonarjs from 'eslint-plugin-sonarjs'
 import {defineConfig} from 'oxlint'
+import {eslintPluginTestOverrides} from './oxlint-overrides/eslint-plugin-test.overrides.mts'
+import {javascriptOverrides} from './oxlint-overrides/javascript.overrides.mts'
+import {nativeModulesOverrides} from './oxlint-overrides/native-modules.overrides.mts'
+import {nodeScriptsOverrides} from './oxlint-overrides/nodescripts.overrides.mts'
+import {providersOverrides} from './oxlint-overrides/providers.overrides.mts'
+import {salesforceMessagingOverrides} from './oxlint-overrides/salesforce-messaging.overrides.mts'
+import {storybookStoriesOverrides} from './oxlint-overrides/storybook-stories.overrides.mts'
+import {storybookOverrides} from './oxlint-overrides/storybook.overrides.mts'
+import {testsOverrides} from './oxlint-overrides/tests.overrides.mts'
+import {typescriptOverrides} from './oxlint-overrides/typescript.overrides.mts'
 import {getRulesFromPluginConfig} from './oxlint.utils.mts'
 
 const sonarjsRecommendedLegacyRules = getRulesFromPluginConfig(
@@ -9,11 +19,20 @@ const sonarjsRecommendedLegacyRules = getRulesFromPluginConfig(
 
 // oxlint-disable-next-line import/no-default-export
 export default defineConfig({
-  plugins: ['typescript', 'unicorn', 'oxc', 'react', 'import'],
+  plugins: ['typescript', 'unicorn', 'oxc', 'react', 'import', 'node', 'jest'],
   jsPlugins: [
     './eslint-plugin-amsterdam/index.mts',
+    '@react-native/eslint-plugin',
+    '@e18e/eslint-plugin',
+    'eslint-plugin-react-native',
     'eslint-plugin-storybook',
     'eslint-plugin-sonarjs',
+    'eslint-plugin-typescript-sort-keys',
+    {
+      // only imported for the jsx-sort-props rule
+      name: 'react-js',
+      specifier: 'eslint-plugin-react',
+    },
   ],
   categories: {
     correctness: 'error',
@@ -22,13 +41,52 @@ export default defineConfig({
   rules: {
     ...sonarjsRecommendedLegacyRules,
     'dot-notation': 'warn',
+    eqeqeq: ['warn', 'always', {null: 'ignore'}],
+    'jest/require-to-throw-message': 'warn',
+    'eslint/no-console': 'error',
+    'eslint/func-style': ['warn', 'expression', {allowTypeAnnotation: true}],
+    'react/exhaustive-deps': ['error', {additionalHooks: '(useAsync)'}],
+    'react/rules-of-hooks': 'error',
+    'react/jsx-no-comment-textnodes': 'error',
+    'react/no-did-mount-set-state': 'warn',
+    'react/no-did-update-set-state': 'warn',
+    'react/no-unstable-nested-components': 'warn',
+    'react/self-closing-comp': 'warn',
+    'react/preserve-manual-memoization': 'warn', // TODO: Fix occurrences and remove rule/set rule to 'error' https://gemeente-amsterdam.atlassian.net/browse/AM-1253
     'react/immutability': 'warn', // TODO: Fix occurrences and remove rule/set rule to 'error' https://gemeente-amsterdam.atlassian.net/browse/AM-1253
+    'react/only-export-components': 'warn',
     'react/set-state-in-effect': 'warn', // TODO: Fix occurrences and remove rule/set rule to 'error' https://gemeente-amsterdam.atlassian.net/browse/AM-1253
     'react/purity': 'warn', // TODO: Fix occurrences and remove rule/set rule to 'error' https://gemeente-amsterdam.atlassian.net/browse/AM-1253
     'react/static-components': 'warn', // TODO: Fix occurrences and remove rule/set rule to 'error' https://gemeente-amsterdam.atlassian.net/browse/AM-1253
     'react/refs': 'warn', // TODO: Fix occurrences and remove rule/set rule to 'error' https://gemeente-amsterdam.atlassian.net/browse/AM-1253
-    'typescript/no-unsafe-assignment': 'error',
-    'typescript/no-empty-function': 'warn',
+    'react-js/jsx-sort-props': ['error', {ignoreCase: true}],
+    'react-native/no-raw-text': [
+      'error',
+      {
+        skip: [
+          'Phrase',
+          'Paragraph',
+          'InlineLink',
+          'ExternalInlineLink',
+          'AccessibleText',
+        ],
+      },
+    ],
+    'amsterdam/prefer-arrow-functions': [
+      'error',
+      {
+        returnStyle: 'implicit',
+      },
+    ],
+    'react-native/no-single-element-style-arrays': 'warn',
+    'react-native/no-inline-styles': 'warn',
+    '@react-native/no-deep-imports': 'warn',
+    'e18e/ban-dependencies': 'warn',
+    'jest/no-disabled-tests': 'warn',
+    'jest/no-focused-tests': 'warn',
+    'jest/no-identical-title': 'warn',
+    'jest/valid-expect': 'warn',
+    'no-empty-function': 'warn',
     'typescript/no-meaningless-void-operator': 'off',
     'typescript/no-useless-default-assignment': 'off',
     'sonarjs/no-misleading-array-reverse': 'off', // not (yet) supported in Hermes
@@ -56,8 +114,61 @@ export default defineConfig({
     'amsterdam/no-navigation-hooks-in-screens': 'error',
     'amsterdam/todo-comment-for-current-branch-must-be-resolved': 'error',
     'amsterdam/no-mixed-async-styles': 'warn',
+    'amsterdam/padding-line-between-statements': [
+      'warn',
+      {
+        blankLine: 'always',
+        prev: '*',
+        next: ['block', 'block-like', 'return'],
+      },
+      {
+        blankLine: 'always',
+        prev: ['block', 'block-like'],
+        next: '*',
+      },
+      {
+        blankLine: 'always',
+        prev: ['const', 'let', 'var'],
+        next: '*',
+      },
+      {
+        blankLine: 'any',
+        prev: ['const', 'let', 'var'],
+        next: ['const', 'let', 'var'],
+      },
+    ],
     'amsterdam/no-cross-module-import': 'error',
-    'no-process-env': 'error',
+    'node/handle-callback-err': 'warn',
+    'node/no-mixed-requires': 'warn',
+    'node/no-new-require': 'warn',
+    'node/no-path-concat': 'warn',
+    'node/no-process-env': 'error',
+    'no-regex-spaces': 'warn',
+    'no-alert': 'warn',
+    'no-div-regex': 'warn',
+    'no-extend-native': ['warn', {exceptions: []}],
+    'no-extra-bind': 'warn',
+    'no-fallthrough': [
+      'warn',
+      {allowEmptyCase: false, reportUnusedFallthroughComment: false},
+    ],
+    'no-implied-eval': 'warn',
+    'no-labels': ['warn', {allowLoop: false, allowSwitch: false}],
+    'no-lone-blocks': 'warn',
+    'no-new': 'warn',
+    'no-object-constructor': 'warn',
+    'no-new-func': 'error',
+    'no-new-wrappers': 'warn',
+    'no-proto': 'warn',
+    'no-return-assign': ['warn', 'except-parens'],
+    'no-script-url': 'warn',
+    'no-self-compare': 'warn',
+    'no-sequences': ['warn', {allowInParentheses: true}],
+    radix: 'warn',
+    yoda: ['warn', 'never', {exceptRange: false, onlyEquality: false}],
+    'no-label-var': 'warn',
+    'no-array-constructor': 'warn',
+    'no-bitwise': ['warn', {allow: [], int32Hint: false}],
     'no-shadow': 'error',
     'no-void': ['error', {allowAsStatement: true}],
     'import/namespace': 'off',
@@ -82,6 +193,11 @@ export default defineConfig({
           {
             name: '@react-native-community/netinfo',
             message: 'Get the internet state from the internet redux slice.',
+          },
+          {
+            name: 'react-native-date-picker',
+            importNames: ['default'],
+            message: 'Import DatePicker from @/components/ui/forms',
           },
           {
             name: 'dayjs',
@@ -148,76 +264,21 @@ export default defineConfig({
         ],
       },
     ],
-    'restrict-template-expressions': 'error',
   },
   env: {
     builtin: true,
   },
   overrides: [
-    {
-      files: ['eslint-plugin-amsterdam/*.test.ts'],
-      rules: {
-        'amsterdam/prefer-multiline-eslint-test-strings': 'warn',
-      },
-    },
-    {
-      files: [
-        'react-native-block-screenshot/**/*',
-        'react-native-salesforce-messaging-in-app/**/*',
-      ],
-      rules: {
-        'import/no-default-export': 'off',
-        'amsterdam/no-relative-file-import': 'off',
-        'no-restricted-imports': 'off',
-      },
-    },
-    {
-      files: ['.storybook/**/*', '*.stories.tsx'],
-      rules: {
-        'import/no-default-export': 'off',
-        'no-restricted-imports': 'off',
-        'sonarjs/no-identical-functions': 'off',
-        'amsterdam/no-relative-file-import': 'off',
-      },
-    },
-    {
-      files: ['*.stories.tsx'],
-      rules: {
-        'storybook/await-interactions': 'warn',
-        'storybook/context-in-play-function': 'error',
-        'storybook/csf-component': 'error',
-        'storybook/default-exports': 'warn',
-        'storybook/hierarchy-separator': 'warn',
-        'storybook/meta-inline-properties': 'error',
-        'storybook/meta-satisfies-type': 'warn',
-        'storybook/no-redundant-story-name': 'warn',
-        'storybook/no-renderer-packages': 'error',
-        'storybook/no-stories-of': 'error',
-        'storybook/no-title-property-in-meta': 'warn',
-        'storybook/no-uninstalled-addons': 'error',
-        'storybook/prefer-pascal-case': 'warn',
-        'storybook/story-exports': 'error',
-        'storybook/use-storybook-expect': 'warn',
-        'storybook/use-storybook-testing-library': 'warn',
-      },
-    },
-    // Jest
-    {
-      files: ['*.test.ts', '*.test.tsx', '*.test.mts', '*.test.mtsx'],
-      rules: {
-        'no-restricted-imports': 'off',
-        'typescript/ban-ts-comment': 'off',
-        'sonarjs/no-duplicate-string': 'off',
-        'typescript/no-magic-numbers': 'off',
-        'sonarjs/no-undefined-argument': 'off',
-      },
-    },
-    {
-      files: ['eslint-plugin-amsterdam/*.test.ts'],
-      rules: {
-        'amsterdam/prefer-multiline-eslint-test-strings': 'warn',
-      },
-    },
+    nodeScriptsOverrides,
+    javascriptOverrides,
+    typescriptOverrides,
+    providersOverrides,
+    eslintPluginTestOverrides,
+    nativeModulesOverrides,
+    salesforceMessagingOverrides,
+    storybookOverrides,
+    storybookStoriesOverrides,
+    testsOverrides,
   ],
   ignorePatterns: [
     '**/*.d.ts',

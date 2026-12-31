@@ -21,8 +21,8 @@
     "ios:phone:simulator:dev": "expo run:ios --simulator 'iPhone SE (3rd generation)' --configuration 'DevDebug' --scheme 'AmsterdamApp Test'",
     "ios:phone:prod": "expo run:ios --configuration 'Debug' --scheme 'AmsterdamApp'",
     "ios:deeplink:construction-work-editor": "npx uri-scheme open \"amsterdam://construction-work-editor\" --ios",
-    "lint": "oxlint && eslint . --ext .js,.jsx,.ts,.tsx,.json",
-    "lint:fix": "oxlint --fix && eslint . --ext .js,.jsx,.ts,.tsx,.json --fix",
+    "lint": "oxlint && eslint . --ext .json",
+    "lint:fix": "oxlint --fix && eslint . --ext .json --fix",
     "postinstall": "patch-package",
     "prepare": "husky",
     "start": "expo start",
@@ -114,12 +114,15 @@
     "@babel/core": "^7.25.2",
     "@babel/preset-env": "^7.25.3",
     "@babel/runtime": "^7.26.10",
+    "@e18e/eslint-plugin": "^0.8.1",
+    "@eslint/json": "^2.1.2",
     "@expo/cli": "^57.0.11",
+    "@oxlint/plugins": "^1.98.0",
     "@react-native-community/cli": "20.1.3",
     "@react-native-community/cli-platform-android": "20.1.3",
     "@react-native-community/cli-platform-ios": "20.1.3",
     "@react-native/babel-preset": "0.86.3",
-    "@react-native/eslint-config": "0.86.3",
+    "@react-native/eslint-plugin": "0.86.3",
     "@react-native/jest-preset": "0.86.3",
     "@react-native/metro-config": "0.86.3",
     "@react-native/typescript-config": "0.86.3",
@@ -137,22 +140,14 @@
     "@types/react": "^19.2.14",
     "@types/react-native-dotenv": "^0.2.2",
     "@types/react-test-renderer": "^19.1.0",
-    "@typescript-eslint/eslint-plugin": "^8.65.0",
-    "@typescript-eslint/parser": "^8.65.0",
-    "@typescript-eslint/rule-tester": "^8.65.0",
-    "@typescript-eslint/utils": "^8.65.0",
-    "@typescript/native": "npm:typescript@^7.0.2",
+    "@typescript/native": "npm:typescript@^7.1.2",
     "babel-jest": "^30.4.1",
-    "eslint": "^8.57.1",
-    "eslint-plugin-amsterdam": "file:./eslint-plugin-amsterdam",
-    "eslint-plugin-depend": "^1.5.0",
-    "eslint-plugin-jest": "^29.15.2",
-    "eslint-plugin-jsonc": "^2.21.1",
-    "eslint-plugin-prefer-arrow-functions": "3.3.2",
+    "eslint": "^10.17.0",
+    "eslint-module-utils": "^2.14.0",
+    "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-native": "^5.0.0",
-    "eslint-plugin-react-refresh": "^0.4.7",
-    "eslint-plugin-sonarjs": "^4.0.3",
-    "eslint-plugin-storybook": "10.4.0",
+    "eslint-plugin-sonarjs": "^4.2.3",
+    "eslint-plugin-storybook": "10.4.6",
     "eslint-plugin-typescript-sort-keys": "^3.3.0",
     "hermes-parser": "^0.25.1",
     "husky": "^9.1.6",
@@ -160,11 +155,10 @@
     "jest-junit": "^17.0.0",
     "jest-matcher-deep-close-to": "^3.0.2",
     "jest-trx-results-processor": "^3.0.2",
-    "jsonc-eslint-parser": "^3.1.0",
     "lint-staged": "^17.0.4",
-    "oxfmt": "^0.72.0",
-    "oxlint": "^1.78.0",
-    "oxlint-tsgolint": "^7.0.2001",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "oxlint-tsgolint": "^7.1.2000",
     "patch-package": "^8.0.1",
     "path": "^0.12.7",
     "react-dom": "19.2.3",
@@ -181,10 +175,8 @@
     "vite-plugin-svgr": "^5.2.0"
   },
   "optionalDependencies": {
-    "@esbuild/darwin-arm64": "0.28.1",
-    "@esbuild/darwin-x64": "0.28.1",
-    "@rollup/rollup-darwin-arm64": "4.59.0",
-    "@rollup/rollup-darwin-x64": "4.59.0"
+    "@esbuild/darwin-arm64": "0.28.2",
+    "@esbuild/darwin-x64": "0.28.2"
   },
   "publishConfig": {
     "executableFiles": [
@@ -215,10 +207,23 @@
   },
   "overrides": {
     "eslint-plugin-typescript-sort-keys": {
+      "eslint": "$eslint",
       "typescript": "npm:@typescript/typescript6@^6.0.2"
     },
     "tsconfck": {
       "typescript": "npm:@typescript/typescript6@^6.0.2"
+    },
+    "eslint-plugin-react": {
+      "eslint": "$eslint"
+    },
+    "eslint-plugin-react-native": {
+      "eslint": "$eslint"
+    },
+    "@babel/eslint-parser": {
+      "eslint": "$eslint"
+    },
+    "react-native-asset": {
+      "xcode": "4.0.0"
     }
   },
   "volta": {

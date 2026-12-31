@@ -1,5 +1,5 @@
 import {rule} from './todo-comment-requires-ticket.mts'
-import {ruleTester} from './utils/ruleTester'
+import {ruleTester} from './utils/ruleTester.mts'
 
 ruleTester.run('todo-comment-requires-ticket', rule, {
   valid: [

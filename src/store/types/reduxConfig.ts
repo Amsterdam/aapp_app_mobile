@@ -5,9 +5,9 @@ import {ReduxKey} from '@/store/types/reduxKey'
 type SliceCaseReducersWithReset<T> = SliceCaseReducers<T> & {reset: () => void}
 
 export type ReduxConfig<
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  // oxlint-disable-next-line typescript/no-explicit-any
   CaseReducers extends SliceCaseReducersWithReset<any> =
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    // oxlint-disable-next-line typescript/no-explicit-any
     SliceCaseReducersWithReset<any>,
 > = {
   /**
@@ -30,6 +30,6 @@ export type ReduxConfig<
   /**
    * A redux slice for this module.
    */
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  // oxlint-disable-next-line typescript/no-explicit-any
   slice: Slice<any, CaseReducers>
 }

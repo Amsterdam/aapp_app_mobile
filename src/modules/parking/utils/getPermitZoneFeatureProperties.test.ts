@@ -47,7 +47,9 @@ describe('getPermitZoneFeatureProperties', () => {
       )
 
       if (fillColor === undefined) {
+        // oxlint-disable-next-line jest/no-conditional-expect
         expect(properties.fill).toBeUndefined()
+        // oxlint-disable-next-line jest/no-conditional-expect
         expect(properties.stroke).toBeUndefined()
       }
 

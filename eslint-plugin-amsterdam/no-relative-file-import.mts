@@ -1,13 +1,12 @@
 import path from 'node:path'
-import {TSESLint, TSESTree} from '@typescript-eslint/utils'
+import type {ESTree, Visitor} from '@oxlint/plugins'
 import moduleVisitorImport from 'eslint-module-utils/moduleVisitor'
 import pkgUpImport from 'eslint-module-utils/pkgUp'
-import type {Literal, Node} from 'estree'
 import {createRule} from './utils/createRule.mts'
-import type {NoOptions} from './utils/noOptions'
+import type {Literal} from './utils/oxlintAstTypes.mts'
 
 type ModuleVisitor = (
-  visitor: (source: Node, importer: unknown) => unknown,
+  visitor: (source: ESTree.Node, importer: unknown) => unknown,
   options?: {
     amd?: boolean
     commonjs?: boolean
@@ -23,8 +22,6 @@ type DefaultExport<TValue> = TValue | {default: TValue}
 const messages = {
   noRelativeFileImport: 'No relative file import',
 }
-
-type MessageIds = keyof typeof messages
 
 const hasDefaultExport = <TValue,>(
   value: unknown,
@@ -42,13 +39,13 @@ const pkgUp = resolveDefaultExport(
 )
 
 const isStringLiteral = (
-  source: Node,
+  source: ESTree.Node,
 ): source is Literal & {raw: string; value: string} =>
   source.type === 'Literal' &&
   typeof source.value === 'string' &&
   typeof source.raw === 'string'
 
-export const rule = createRule<NoOptions, MessageIds>({
+export const rule = createRule({
   name: 'no-relative-file-import',
   meta: {
     type: 'suggestion',
@@ -62,7 +59,7 @@ export const rule = createRule<NoOptions, MessageIds>({
   },
   create: context =>
     moduleVisitor(
-      (source: Node) => {
+      (source: ESTree.Node) => {
         if (!isStringLiteral(source)) {
           return
         }
@@ -80,7 +77,7 @@ export const rule = createRule<NoOptions, MessageIds>({
         const result = filePath.replace(packageJsonPath + '/src', '@')
 
         if (source.value.startsWith('.') && result.startsWith('@')) {
-          const literalSource = source as unknown as TSESTree.StringLiteral
+          const literalSource = source
 
           context.report({
             node: literalSource,
@@ -94,5 +91,5 @@ export const rule = createRule<NoOptions, MessageIds>({
         }
       },
       {commonjs: true},
-    ) as TSESLint.RuleListener,
+    ) as Visitor,
 })

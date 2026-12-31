@@ -1,13 +1,11 @@
-import {TSESTree} from '@typescript-eslint/utils'
+import type {ESTree} from '@oxlint/plugins'
 import {createRule} from './utils/createRule.mts'
-import type {NoOptions} from './utils/noOptions'
 
 const messages = {
   mixedAsyncStyles:
     'This {{currentStyle}} usage is mixed with {{otherStyles}} in the same block. Prefer a single async style per block.',
 }
 
-type MessageIds = keyof typeof messages
 type AsyncStyle = 'async/await' | 'Promise constructor' | 'promise chaining'
 
 const asyncStyleOrder: AsyncStyle[] = [
@@ -17,7 +15,7 @@ const asyncStyleOrder: AsyncStyle[] = [
 ]
 
 type AsyncUsage = {
-  reportNode: TSESTree.Node
+  reportNode: ESTree.Node
   style: AsyncStyle
 }
 
@@ -27,17 +25,17 @@ type TrackedScope = {
 
 const promiseChainingMethods = new Set(['then', 'catch', 'finally'])
 
-const isTransparentTypeScriptWrapper = (node: TSESTree.Node) =>
-  node.type === TSESTree.AST_NODE_TYPES.TSAsExpression ||
-  node.type === TSESTree.AST_NODE_TYPES.TSTypeAssertion ||
-  node.type === TSESTree.AST_NODE_TYPES.TSNonNullExpression
+const isTransparentTypeScriptWrapper = (node: ESTree.Node) =>
+  node.type === 'TSAsExpression' ||
+  node.type === 'TSTypeAssertion' ||
+  node.type === 'TSNonNullExpression'
 
-const isDirectlyAwaited = (node: TSESTree.Node) => {
+const isDirectlyAwaited = (node: ESTree.Node) => {
   let currentNode = node
   let currentParent = node.parent
 
   while (
-    currentParent !== undefined &&
+    currentParent != null &&
     isTransparentTypeScriptWrapper(currentParent)
   ) {
     currentNode = currentParent
@@ -45,15 +43,15 @@ const isDirectlyAwaited = (node: TSESTree.Node) => {
   }
 
   return (
-    currentParent?.type === TSESTree.AST_NODE_TYPES.AwaitExpression &&
+    currentParent?.type === 'AwaitExpression' &&
     currentParent.argument === currentNode
   )
 }
 
-const isTrackedBlockStatement = (node: TSESTree.BlockStatement) =>
-  node.parent?.type === TSESTree.AST_NODE_TYPES.FunctionDeclaration ||
-  node.parent?.type === TSESTree.AST_NODE_TYPES.FunctionExpression ||
-  node.parent?.type === TSESTree.AST_NODE_TYPES.ArrowFunctionExpression
+const isTrackedBlockStatement = (node: ESTree.BlockStatement) =>
+  node.parent?.type === 'FunctionDeclaration' ||
+  node.parent?.type === 'FunctionExpression' ||
+  node.parent?.type === 'ArrowFunctionExpression'
 
 const formatStyles = (styles: AsyncStyle[]) => {
   if (styles.length === 1) {
@@ -73,29 +71,25 @@ const sortAsyncStyles = (styles: AsyncStyle[]) =>
       asyncStyleOrder.indexOf(leftStyle) - asyncStyleOrder.indexOf(rightStyle),
   )
 
-// eslint-disable-next-line sonarjs/cognitive-complexity
-const getAsyncUsage = (node: TSESTree.Node): AsyncUsage | null => {
-  if (node.type === TSESTree.AST_NODE_TYPES.AwaitExpression) {
+// oxlint-disable-next-line sonarjs/cognitive-complexity
+const getAsyncUsage = (node: ESTree.Node): AsyncUsage | null => {
+  if (node.type === 'AwaitExpression') {
     return {
       reportNode: node,
       style: 'async/await',
     }
   }
 
-  if (
-    node.type === TSESTree.AST_NODE_TYPES.ForOfStatement &&
-    node.await === true
-  ) {
+  if (node.type === 'ForOfStatement' && node.await === true) {
     return {
       reportNode: node,
       style: 'async/await',
     }
   }
 
-  if (node.type === TSESTree.AST_NODE_TYPES.NewExpression) {
+  if (node.type === 'NewExpression') {
     const isPromiseConstructor =
-      node.callee.type === TSESTree.AST_NODE_TYPES.Identifier &&
-      node.callee.name === 'Promise'
+      node.callee.type === 'Identifier' && node.callee.name === 'Promise'
 
     if (!isPromiseConstructor) {
       return null
@@ -111,8 +105,8 @@ const getAsyncUsage = (node: TSESTree.Node): AsyncUsage | null => {
     }
   }
 
-  if (node.type === TSESTree.AST_NODE_TYPES.CallExpression) {
-    if (node.callee.type !== TSESTree.AST_NODE_TYPES.MemberExpression) {
+  if (node.type === 'CallExpression') {
+    if (node.callee.type !== 'MemberExpression') {
       return null
     }
 
@@ -120,7 +114,7 @@ const getAsyncUsage = (node: TSESTree.Node): AsyncUsage | null => {
       return null
     }
 
-    if (node.callee.property.type !== TSESTree.AST_NODE_TYPES.Identifier) {
+    if (node.callee.property.type !== 'Identifier') {
       return null
     }
 
@@ -137,7 +131,7 @@ const getAsyncUsage = (node: TSESTree.Node): AsyncUsage | null => {
   return null
 }
 
-export const rule = createRule<NoOptions, MessageIds>({
+export const rule = createRule({
   name: 'no-mixed-async-styles',
   meta: {
     type: 'suggestion',
@@ -189,7 +183,7 @@ export const rule = createRule<NoOptions, MessageIds>({
       reportMixedAsyncStyles(trackedScope.usages)
     }
 
-    const trackAsyncUsage = (node: TSESTree.Node) => {
+    const trackAsyncUsage = (node: ESTree.Node) => {
       const trackedScope = scopeStack.at(-1)
 
       if (trackedScope === undefined) {
@@ -219,12 +213,12 @@ export const rule = createRule<NoOptions, MessageIds>({
         }
       },
       ArrowFunctionExpression: node => {
-        if (node.body.type !== TSESTree.AST_NODE_TYPES.BlockStatement) {
+        if (node.body.type !== 'BlockStatement') {
           enterTrackedScope()
         }
       },
       'ArrowFunctionExpression:exit': node => {
-        if (node.body.type !== TSESTree.AST_NODE_TYPES.BlockStatement) {
+        if (node.body.type !== 'BlockStatement') {
           exitTrackedScope()
         }
       },

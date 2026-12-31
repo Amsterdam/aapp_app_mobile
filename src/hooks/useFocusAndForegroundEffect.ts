@@ -6,7 +6,7 @@ export const useFocusAndForegroundEffect = (
   callback: () => void,
   deps: DependencyList,
 ): void => {
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+  // oxlint-disable-next-line react/exhaustive-deps react/use-memo
   const onCallback = useCallback(callback, deps)
 
   useFocusEffect(onCallback)

@@ -16,8 +16,8 @@ First, identify one concrete, testable behavior. If the request is ambiguous, as
 Then implement the rule using these repository conventions:
 
 - add one `.mts` rule file and one matching `.test.ts` file in eslint-plugin-amsterdam
-- use `eslint-plugin-amsterdam/utils/createRule.mts`
-- use `eslint-plugin-amsterdam/utils/ruleTester.ts`
+- use `eslint-plugin-amsterdam/utils/createRule.mts`, which wraps Oxlint's `defineRule`
+- use `eslint-plugin-amsterdam/utils/ruleTester.mts`
 - follow the naming, structure, and `messageId` style of nearby rules
 - derive the filename from the rule name in kebab-case
 - export the rule as `rule`

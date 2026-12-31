@@ -1,9 +1,10 @@
 import path from 'node:path'
 import {rule} from './no-relative-file-import.mts'
-import {ruleTester} from './utils/ruleTester'
+import {ruleTester} from './utils/ruleTester.mts'
 
 const filename = path.resolve(
-  __dirname,
+  process.cwd(),
+  'eslint-plugin-amsterdam',
   '../src/modules/example/screens/ExampleScreen.tsx',
 )
 

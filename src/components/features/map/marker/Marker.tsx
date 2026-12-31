@@ -1,6 +1,6 @@
 import {memo, type Ref} from 'react'
 import {
-  // eslint-disable-next-line no-restricted-imports
+  // oxlint-disable-next-line no-restricted-imports
   Marker as MarkerRN,
   type MapMarker,
   type MapMarkerProps,

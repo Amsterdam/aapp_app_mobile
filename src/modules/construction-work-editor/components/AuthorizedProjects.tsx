@@ -105,7 +105,7 @@ export const AuthorizedProjects = ({initialMetrics}: Props) => {
       renderItem={({item}) => (
         <ListItem
           navigation={navigation}
-          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+          // oxlint-disable-next-line typescript/ban-ts-comment
           // @ts-ignore
           project={item}
         />

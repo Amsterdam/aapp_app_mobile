@@ -10,7 +10,7 @@ import type {ServiceMapResponseIcon} from '@/modules/service/exports/types'
 
 export type Filter = {
   filter_key: string
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  // oxlint-disable-next-line typescript/no-explicit-any
   filter_value: any
   label: string
 }

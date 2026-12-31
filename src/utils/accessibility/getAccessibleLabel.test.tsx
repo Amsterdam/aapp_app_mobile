@@ -1,4 +1,4 @@
-/* eslint-disable react-native/no-raw-text */
+/* oxlint-disable react-native/no-raw-text */
 import {type ReactNode} from 'react'
 import {
   accessibleText,

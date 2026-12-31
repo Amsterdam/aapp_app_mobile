@@ -1,27 +1,26 @@
-import {TSESTree} from '@typescript-eslint/utils'
+import type {ESTree} from '@oxlint/plugins'
 import {createRule} from './utils/createRule.mts'
-import type {NoOptions} from './utils/noOptions'
+import type {ObjectLiteralElementLike} from './utils/oxlintAstTypes.mts'
 
 const messages = {
   noSpreading: 'Explicit spreading is forbidden',
 }
 
-type MessageIds = keyof typeof messages
-type SpreadableProperty = TSESTree.Property & {
+type SpreadableProperty = ESTree.ObjectProperty & {
   computed: false
-  key: TSESTree.Identifier
-  value: TSESTree.Identifier
+  key: Extract<ESTree.PropertyKey, {type: 'Identifier'}>
+  value: Extract<ESTree.Expression, {type: 'Identifier'}>
 }
 
 const isSpreadableProperty = (
-  property: TSESTree.ObjectLiteralElementLike,
+  property: ObjectLiteralElementLike,
 ): property is SpreadableProperty =>
-  property.type === TSESTree.AST_NODE_TYPES.Property &&
+  property.type === 'Property' &&
   property.computed === false &&
-  property.key.type === TSESTree.AST_NODE_TYPES.Identifier &&
-  property.value.type === TSESTree.AST_NODE_TYPES.Identifier
+  property.key.type === 'Identifier' &&
+  property.value.type === 'Identifier'
 
-export const rule = createRule<NoOptions, MessageIds>({
+export const rule = createRule({
   name: 'jsx-no-explicit-spread',
   meta: {
     type: 'suggestion',
@@ -35,7 +34,7 @@ export const rule = createRule<NoOptions, MessageIds>({
   },
   create: context => ({
     JSXSpreadAttribute: node => {
-      if (node.argument.type !== TSESTree.AST_NODE_TYPES.ObjectExpression) {
+      if (node.argument.type !== 'ObjectExpression') {
         return
       }
 

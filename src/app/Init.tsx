@@ -12,6 +12,7 @@ import {useModules} from '@/hooks/useModules'
 
 type Props = {children: ReactNode}
 
+// oxlint-disable-next-line amsterdam/exported-component-requires-stories
 export const Init = ({children}: Props) => {
   const {enabledModules} = useModules()
 

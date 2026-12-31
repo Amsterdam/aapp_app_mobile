@@ -16,21 +16,21 @@ export const isLocalApp = appFlavour === AppFlavour.local
 
 export const devInfo = (...args: unknown[]) => {
   if (isLocalApp) {
-    // eslint-disable-next-line no-console
+    // oxlint-disable-next-line no-console
     console.info(...args)
   }
 }
 
 export const devLog = (...args: unknown[]) => {
   if (isLocalApp) {
-    // eslint-disable-next-line no-console
+    // oxlint-disable-next-line no-console
     console.log(...args)
   }
 }
 
 export const devError = (...args: unknown[]) => {
   if (isLocalApp) {
-    // eslint-disable-next-line no-console
+    // oxlint-disable-next-line no-console
     console.error(...args)
   }
 }

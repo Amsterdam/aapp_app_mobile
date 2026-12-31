@@ -1,4 +1,4 @@
-// eslint-disable-next-line no-restricted-imports
+// oxlint-disable-next-line no-restricted-imports
 import {Pressable, StyleSheet} from 'react-native'
 import Animated, {
   useAnimatedStyle,

@@ -722,7 +722,7 @@ const moduleIcons = (clientModules?.reduce(
 ) ?? {}) as MergeIconNames<(typeof clientModules)[number]['icons']>
 
 type MergeIconNames<T extends object | undefined | void> = {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  // oxlint-disable-next-line typescript/no-explicit-any
   [k in T extends any ? keyof T : never]: Partial<
     Record<SvgIconVariant, SvgIconConfig>
   >

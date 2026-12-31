@@ -1,4 +1,4 @@
-/* eslint-disable sonarjs/redundant-type-aliases */
+/* oxlint-disable sonarjs/redundant-type-aliases */
 
 import {ProgressStatus} from '@/components/ui/progressSteps/types'
 import type {ProjectsItem} from '@/modules/construction-work/exports/ProjectsItem'

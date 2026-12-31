@@ -1,5 +1,5 @@
 import type {StoreEnhancer} from '@reduxjs/toolkit'
-/* eslint-disable @typescript-eslint/no-require-imports */
+/* oxlint-disable typescript/no-require-imports */
 import {Platform} from 'react-native'
 import {getDeviceNameSync} from 'react-native-device-info'
 import {SHA256EncryptedDeviceId} from '@/utils/encryption'

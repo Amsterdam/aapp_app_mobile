@@ -1,7 +1,7 @@
 import {rule} from './jsx-no-explicit-spread.mts'
-import {ruleTester} from './utils/ruleTester'
+import {ruleTester} from './utils/ruleTester.mts'
 
-const errors = [{messageId: 'noSpreading'}] as const
+const errors = [{messageId: 'noSpreading'}]
 
 ruleTester.run('jsx-no-explicit-spread', rule, {
   valid: [

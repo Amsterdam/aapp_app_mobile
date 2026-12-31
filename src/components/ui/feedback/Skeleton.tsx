@@ -27,7 +27,7 @@ export const Skeleton = ({children, isLoading}: Props) => {
           <SkeletonPlaceholder
             backgroundColor={skeleton.background}
             highlightColor={skeleton.highlight}
-            // eslint-disable-next-line sonarjs/no-all-duplicated-branches
+            // oxlint-disable-next-line sonarjs/no-all-duplicated-branches
             speed={isReduceMotionEnabled ? 0 : 0}>
             <SkeletonPlaceholder.Item
               height="100%"
